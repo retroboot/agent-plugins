@@ -157,8 +157,8 @@ Split along an observable result, so each part still has an Outcome of its own. 
 - **Refactor:** Slice 1 adds characterization tests for the behaviour-preservation contract — the
   prd's characterization rows — and changes no behaviour. Every later slice depends on it.
 - **Greenfield:** Slice 1 is a walking skeleton: the thinnest end-to-end path through every layer
-  of the chosen stack, with the verify command from `context.md` running green. Every later slice
-  depends on it.
+  of the chosen stack, with the checks `context.md` §4 names (CI and the factory's checks) passing
+  on its PR. Every later slice depends on it.
 - **Migration and Rewrite:** every slice's Contracts ends with a **Rollback:** line saying how that
   slice is undone, following the rollback approach in `design.md`. A Rewrite's cutover, from
   `design.md`'s **Cutover**, is its own slice, after the slices that reach parity.

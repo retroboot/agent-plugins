@@ -130,7 +130,11 @@ filled in; expected no output from either.
 
 **Record only:** the reader sees the pack as `{base}` has it, so check that copy. Build this
 round's tree now (Phase 3, **Build each reader's tree**, for reader `a`), run both checks in a subshell,
-`(cd "{tree}" && …)`, and keep the tree: Phase 3 uses it rather than building another.
+`(cd "{tree}" && …)`, and keep the tree: Phase 3 uses it rather than building another. A pack
+written before `planning-skill-autonomy` ADR-001 has a `### Verify` heading after Stop conditions,
+which was valid when it was published: a **Headings** line that reads
+`… headings Outcome|Acceptance|Contracts|Stop conditions|Verify|Pattern to follow|Suggested path|Files`
+is that layout, not a finding.
 
 Every finding is a blocking item, recorded in the coming round's Questions table as an author
 finding, Id `A1`, `A2` …, so the round shows it. Fix it now, unless the mode is Record only or the

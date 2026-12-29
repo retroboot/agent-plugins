@@ -33,6 +33,8 @@ Checked on the branch's working tree (cut from `main` at `23043cf`) before any e
 |---|---|---|---|
 | Files: `skills/cold-read/SKILL.md` (Phase 2) | Phase 3's reader prompt also changed: it allowed shell commands only "under a Verify heading" | Left as it was, a reader would still teach that a slice's commands sit under Verify | n |
 | Files: no `templates/prd.md` | Its guidance said criterion IDs are referenced "by progress files" | Progress files no longer list IDs; the clause went | n |
+| `not_doing`: leave slice's Greenfield wording ("the verify command from `context.md` running green") | Changed to "the checks `context.md` §4 names (CI and the factory's checks) passing on its PR" | `context.md` §4 no longer holds a command, so the old wording pointed at nothing | n |
+| Contracts: `cold-read` Phase 2 runs **Headings** unchanged | Its **Record only** paragraph now says the eight-heading layout with `### Verify` after Stop conditions is a pre-ADR-001 pack's layout, not a finding | Without it, a Record-only read of a published pack such as `planning-redesign` reported every slice as a blocking defect; the new-pack check is unchanged | n |
 
 ## Decisions
 
@@ -47,9 +49,9 @@ Checked on the branch's working tree (cut from `main` at `23043cf`) before any e
 
 ## Discoveries
 
-- A Record-only cold-read of a pack written before this slice now reports each slice's
-  `### Verify` heading through the seven-heading **Headings** check. Published packs are records
-  and are not rewritten; read those reports as expected.
+- A Record-only cold-read of a pack written before this slice still gets a **Headings** line for
+  each slice with `### Verify`; `cold-read` Phase 2 now reads that exact layout as valid, not as a
+  finding. Any other heading difference in an old pack is still reported.
 - This pack's own `plan.md` slices carry five headings (no guide headings), so the same check
   reports them too.
 - `roles/trust-reviewer.md` line 20 still says "test commands (the Test engineer)", and its T5
