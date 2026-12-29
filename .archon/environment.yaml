@@ -1,0 +1,17 @@
+# How this repo is tested on the build machine, where Archon's agents build it. Read by the
+# factory's stages and by the owner's assistant. Names only: no secret values.
+weight: light
+tools: [bash, git, jq, awk]
+needs: []
+services: []
+env: []
+commands:
+  # The structural checks in docs/verification.md, run by the loader that file documents under
+  # "Bootstrapping .agent-plugins.json on a fresh checkout". Reading the loader from there keeps
+  # one copy of it; .agent-plugins.json, which normally holds it, is gitignored.
+  test: >-
+    eval "$(awk '/^## Bootstrapping/ { b = 1; next } b && /^```/ { if (f) exit; f = 1; next } b && f' docs/verification.md)"
+parallel: safe
+notes: >-
+  The product is Markdown and JSON skill text; there is no build and no test runner. A change to
+  any SKILL.md or to marketplace.json is a behaviour change: run the test command on it.

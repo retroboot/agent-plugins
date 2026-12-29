@@ -224,6 +224,8 @@ The product here is JSON and Markdown, so verification is structural. Fifteen ch
 
 Because JSON and Markdown *are* the product in this repo, a change to `marketplace.json` or any `SKILL.md` is a behavior change, not a docs change. Do not skip verification on it.
 
+CI (`.github/workflows/verify.yml`) runs the same checks on every pull request and on `main`. It has no `.agent-plugins.json`, so it reads the loader from `docs/verification.md`'s **Bootstrapping** section and runs it, and so does the `test` command in `.archon/environment.yaml`, which Archon's software factory uses when it builds this repo (settings in `.archon/packs/`, policies in `.archon/factory/policy/`). There is still one copy of the loader.
+
 ## Running Multiple Instances
 
 When running multiple instances of the plugin, set the `CONTAINER_NETWORK` environment variable in your `.env` file to reference the Docker network created by Docker Compose. The network name follows the pattern `{directory_name}_default`, where `directory_name` is the folder containing the compose file — not the project name. For example, if your compose file is located in `/path/to/agent-plugin/docker-compose.yml`, add the following to your `.env` file:
