@@ -9,7 +9,10 @@ checkpoint or revision is done, and delete this file when the last entry goes
 ## Gate pending: <file>
 
 _Guidance: one per stage file (`context.md`, `prd.md`, `design.md`, `plan.md`) written and not yet
-shown at its checkpoint. Keep `Fix not re-checked` only while a fix waits for its re-check._
+shown at its checkpoint, one per `proposed` ADR (`decisions/ADR-<NNN>-<title>.md`) not yet
+answered, and `README.md Route` for a Route question the developer stopped on. List the
+recommended option first in Options, marked `(recommended)`. Keep `Fix not re-checked` only while a
+fix waits for its re-check._
 
 - **Drafting line:** <the drafting line>
 - **Notices:** <each trust and fallback line, or "None.">
@@ -17,7 +20,7 @@ shown at its checkpoint. Keep `Fix not re-checked` only while a fix waits for it
 
 | Id | Question | Options | Blocking |
 |---|---|---|---|
-| <G… or D… Id> | <the role's wording, with file and section> | <the options the pack leaves open> | <yes \| no> |
+| <G… or D… Id> | <the role's wording, with file and section> | <recommended option (recommended); each other option> | <yes \| no> |
 
 ## Spec pending: <Id>
 

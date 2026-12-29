@@ -36,7 +36,7 @@ What the prd needs beyond the phase's own rules:
 - **N2** Every belief the prd rests on that the pack does not prove is an Assumptions row, with a
   check a reader could run, and its **Probe** cell reads `not probed yet`.
 - **N3** A rule that rests on a value nothing in the pack fixes (a key, a clock, a limit, a
-  wording), which only the developer can choose, is an open point, not a criterion.
+  wording) is an open point with a recommended option, not a criterion.
 - **N4** Cite `context.md` by section for every existing behaviour a criterion relies on; a
   criterion `context.md` contradicts is kept and raised as a blocking open point.
 

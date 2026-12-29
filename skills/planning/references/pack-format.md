@@ -30,7 +30,7 @@ docs/plans/<slug>/
   handoff.md       transient: work in flight between runs, only while an entry is pending
 ```
 
-- **Slug.** Kebab-case, derived from the topic, confirmed at Route. If it collides with an existing
+- **Slug.** Kebab-case, derived from the topic, decided at Route. If it collides with an existing
   folder under `docs/plans/`, append `-2`. After Publish the slug is fixed.
 - **ADR numbers** are per pack, start at 001, and are never reused.
 - **`handoff.md`** holds **Gate pending** and **Spec pending** entries, written and removed by
@@ -54,11 +54,12 @@ Decision and Consequences.
 | Who made the decision | Status | Proposed by |
 |---|---|---|
 | The developer stated it outright | `accepted` | `developer` |
-| The author made it; shown at the `spec` checkpoint (a "contested" ADR) | `proposed` | `author (<skill>)`, the skill that wrote it |
+| The author made it and it is obvious (`gates.md` **Obvious and not obvious**) | `accepted` | `author (<skill>); decided as obvious: <reason>` |
+| The author made it and it is not obvious; asked at the `spec` ADR checkpoint (a "contested" ADR) | `proposed` | `author (<skill>)`, the skill that wrote it |
 | The developer approved a proposed ADR | `accepted (developer, <date>)` | unchanged, plus `; accepted by the developer at <checkpoint>` (or `in <where>` outside one) |
 | The author wrote it from a developer answer outside a `spec` checkpoint (a `cold-read` question) | `accepted (developer, <date>)` | `author (<skill>); accepted by the developer in <where>`, such as `in cold-read round 2` |
 
-**Lifecycle.** A `proposed` ADR may be revised in place until the developer approves it. An
+**Lifecycle.** A `proposed` ADR may be revised in place until it is accepted. An
 accepted ADR (`accepted` or `accepted (developer, <date>)`) is **never edited**. To change or
 reverse it, write a new ADR whose Context names the one it changes, and append one clause to the
 old ADR's Status line, the only edit an accepted ADR ever takes:
@@ -67,7 +68,8 @@ old ADR's Status line, the only edit an accepted ADR ever takes:
 - `; superseded by ADR-NNN` when the new ADR replaces it outright.
 
 Append the clause only once the new ADR is accepted: at once when it is written accepted,
-otherwise when the developer approves it. While the new ADR is `proposed`, the old one is untouched.
+otherwise when it is accepted at the `spec` ADR checkpoint. While the new ADR is `proposed`, the
+old one is untouched.
 
 A superseded ADR stays in `decisions/`, and its number is never reused. This holds for every
 skill that writes a pack, at every Status, and in a re-route (§2).
@@ -76,8 +78,8 @@ skill that writes a pack, at every Status, and in a re-route (§2).
 
 ## 2. Routing
 
-A route is a **type**, a **size** and zero or more **modifiers**, each with a one-line reason. The
-developer confirms it at the Route checkpoint.
+A route is a **type**, a **size** and zero or more **modifiers**, each with a one-line reason,
+decided at Route (`gates.md` **Obvious and not obvious**).
 
 ### Routing matrix
 
@@ -94,8 +96,8 @@ R = required, O = optional (write it only when it has real content), blank = abs
 | Greenfield | R | R | R | R | R | | R | context = chosen stack and conventions (seed for the new `CLAUDE.md`); Slice 1 = walking skeleton |
 | Rewrite | R | R | R | R | R | R | R | inventory = behaviour inventory and parity matrix; cutover plan in design |
 
-**Optional (O) files.** The skill that owns the file proposes it at its checkpoint, saying what it
-would hold. The developer decides whether it is written.
+**Optional (O) files.** The skill that owns the file writes it when the work needs it, by
+`gates.md`'s rule, and records why; a file left out is recorded with its reason too.
 
 ### Size
 
@@ -156,11 +158,11 @@ A route can grow at any checkpoint.
 - No file is ever deleted or rewritten wholesale.
 - New files are added.
 - Inside an existing file, a section may be added or revised. Record each revision in the README
-  **Open questions** until the developer approves it at the next checkpoint. For example, a Feature
+  **Open questions** until the next checkpoint that shows it passes. For example, a Feature
   re-routed to a Refactor revises the prd's Stories into a behaviour-preservation contract.
 - An accepted ADR is the exception: it is never revised. A changed decision is a new ADR that
   amends or supersedes it (§1, Lifecycle).
-- Status stays where it was. It advances only through the next approved checkpoint.
+- Status stays where it was. It advances only through the next passed checkpoint.
 - A Spike always ends by offering a re-route.
 
 ---
@@ -177,7 +179,7 @@ Sections, in order:
    meaning as in §4. `spec` writes it, for every type at size
    S, Change included.
 5. **Route**: type, size and modifiers, each with its one-line reason. `brainstorm` writes a
-   proposed Route; the wrapper rewrites it as confirmed at the Route checkpoint.
+   proposed Route; the wrapper rewrites it as decided at Route.
 6. **Read order.** Whichever skill adds a file to the pack also adds it here.
 7. **How to execute this pack**, copied verbatim from the template, with `<slug>` filled in. It
    includes the progress-file format, so a `dev`-only install needs nothing from `planner`.
@@ -192,7 +194,7 @@ row: its Pack cell gains `(closed, not planned)` after the path, its Covers cell
 | README part | Written by |
 |---|---|
 | Owner (`git config user.name`), Opened (today) | Whichever writes the README first: `brainstorm` or the wrapper's Discover skip |
-| Type, Size and Modifiers rows, and the **Route** section | Proposed by `brainstorm`; confirmed and rewritten by the wrapper at Route |
+| Type, Size and Modifiers rows, and the **Route** section | Proposed by `brainstorm`; decided and rewritten by the wrapper at Route |
 | **Slice** (size S) | `spec` |
 | Issues row | The wrapper, at Publish |
 | Status `executing`, Retro, Status `done` | `work-issue`, per rules 7 and 8 |
@@ -205,11 +207,11 @@ Status always names the **last finished phase**. Values, in order:
 | Status | Meaning | Next |
 |---|---|---|
 | `discovered` | Brainstorm finished and its brief kept | route |
-| `routed` | Route confirmed | specify |
-| `specified` | Spec files approved | slice; for a Spike, the outcome ADR |
-| `sliced` | plan.md approved; at size S, passed through when `slice` is skipped | cold read |
+| `routed` | Route decided | specify |
+| `specified` | Spec checkpoints passed | slice; for a Spike, the outcome ADR |
+| `sliced` | Slice checkpoint passed; at size S, passed through when `slice` is skipped | cold read |
 | `reviewed` | Cold read ended with zero blocking questions | approve |
-| `approved` | Developer approved for publish | publish |
+| `approved` | Approved for publish at Phase 7, after the cold-read gate | publish |
 | `published` | Issues exist and the pack PR is open or merged | execute |
 | `executing` | At least one progress file exists | — |
 | `done` | Retro written; for a Spike, the outcome ADR written with no re-route; for an XL parent, every child `done` or closed and the Retro rolled up from theirs | — |
@@ -217,14 +219,14 @@ Status always names the **last finished phase**. Values, in order:
 ```mermaid
 stateDiagram-v2
   [*] --> discovered: brainstorm keeps / discover skip
-  discovered --> routed: route confirmed
-  routed --> specified: spec checkpoint approved
-  specified --> sliced: slice approved, or skipped at size S
+  discovered --> routed: route decided
+  routed --> specified: spec checkpoints passed
+  specified --> sliced: slice checkpoint passed, or skipped at size S
   specified --> done: Spike outcome, no re-route
   routed --> done: XL parent, every child done or closed
   specified --> routed: Spike re-routed
   sliced --> reviewed: cold read passes
-  reviewed --> approved: developer approves
+  reviewed --> approved: Phase 7 after the gate
   approved --> published: issues + plan PR
   published --> executing: first slice PR
   executing --> done: last slice PR writes Retro

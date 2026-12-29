@@ -27,11 +27,14 @@ Run once per run, after the Author Checks and before the first reader, in every 
    as `dispatch.md` **Completeness check** says, re-dispatching a role alone in a new tree when its report is
    incomplete. Then remove the tree.
 5. **Triage** every finding as `dispatch.md` **Triage** says.
-6. **Ask** every developer-only finding of the pass, the Trust reviewer's blocking Questionnaire
-   rows included, as one **Developer batch** (below), before any fix.
+6. **Ask** every developer-only finding of the pass, as one **Developer batch** (below), before
+   any fix. A Trust reviewer's blocking Questionnaire row is among them only when triage marks it
+   developer-only (`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Obvious and not
+   obvious**); otherwise the author decides it, its Resolution records the decision and its reason,
+   and it stays blocking until step 7 fixes it.
 7. **Fix** each blocking finding the author can fix now, and each answered one, by the rules of
    Phase 5 **Fix the pack**, so the pack the readers see already holds the fix. Take the
-   **Snapshot** below first. A deferred item is **held**.
+   **Snapshot** below first. An item left unanswered is **held**.
 8. **Re-check** the fixes as the section below says, before any reader is dispatched.
 
 Display: `Panel: {role} {model} — {f} findings ({b} blocking){, …} | fixed {x}, held {h}`.
@@ -39,20 +42,25 @@ Display: `Panel: {role} {model} — {f} findings ({b} blocking){, …} | fixed {
 ## Developer batch
 
 Every developer-only item reaches the developer in **one message**: at most one batch before the
-first reader (the panel pass's), and one per reader round. Nothing is asked twice: an item the
-developer deferred stays unanswered for the rest of the run. A batch with no items sends no message.
+first reader (the panel pass's), and one per reader round. Nothing is asked twice: an item left
+unanswered (the developer stopped) stays unanswered for the rest of the run. A batch with no items
+sends no message.
 
-- **Collect**, before the first reader: every finding of the panel pass that triage marked
-  developer-only, and every Questionnaire row marked blocking, from all its roles. For a reader
+- **Collect**, before the first reader: each Questions or Contradictions row of the last round in
+  `cold-read.md` marked `developer-only` whose Resolution records it **Not answered**, keeping its
+  Id (so a resumed run asks it again; it never reaches a reader prompt, Phase 1), and every finding
+  of the panel pass that triage marked developer-only, Questionnaire rows included. For a reader
   round: every developer-only item the round's readers raised; every developer-only finding a
-  re-check held for this batch (**Re-check**); and the **Sibling scan**'s findings that triage
-  marks developer-only, with its Questionnaire rows marked blocking. Never an item already deferred:
-  a reader item asking what a deferred item asks is that item, recorded with its Id, still **Not
-  answered**.
-  Merge duplicates: two roles asking the same thing are one item, listed with both Ids.
+  re-check held for this batch (**Re-check**); and the **Sibling scan**'s findings that triage marks
+  developer-only, Questionnaire rows included. Never an item already left unanswered in this run:
+  a reader item asking what one asks is that item, recorded with its Id, still **Not answered**.
+  Merge duplicates as they are collected: two items asking the same thing, by Id or by question,
+  are one item, listed with every Id.
 - **Send** one message listing each item with its Id, the role's or reader's wording, the file and
-  section, and the options the pack leaves open. Then wait for the answer; do not fix, dispatch or
-  send a second message in the meantime.
+  section, its real alternatives and `Recommended: {option} — {reason}` (the role's recommended
+  option, or one the author writes when it gave none). The developer answers or stops; nothing is
+  deferred. Then wait for the answer; do not fix, dispatch or send a second message in the
+  meantime.
 - **Partial answer.** Each answered item is resolved as Phase 5 **Developer-only first** says, its
   Resolution recording the answer and date. Each item left unanswered stays blocking: after a panel
   pass it is **held** and the readers are still dispatched, and the run ends `COLD READ BLOCKED`
@@ -65,9 +73,11 @@ once for the round, before the batch and before any fix, in a new tree under the
 steps 2 to 5 say. `{seed}` is a file outside the tree, in a temporary directory of its own, holding
 each such item's Id, file and section, and its text verbatim; add it to the prompt as `dispatch.md`
 **Prompt frame** says. Triage its findings as **Panel pass** step 5 says, renumber them as **Ids**
-below says, and add the developer-only ones and its blocking Questionnaire rows to the round's
-batch. They are recorded in the round that triggered the scan, the one Phase 5 is writing. A round
-whose readers raised no developer-only item, other than one already deferred, has no sibling scan.
+below says, and add the developer-only ones, Questionnaire rows included, to the round's batch. A
+blocking one triage leaves to the author is decided as **Panel pass** step 6 says and fixed in
+Phase 5 **Fix the pack**. They are recorded in the round that triggered the scan, the one Phase 5
+is writing. A round whose readers raised no developer-only item, other than one already left
+unanswered, has no sibling scan.
 
 ## Re-check
 
@@ -97,8 +107,8 @@ again in this run.
 
 **Developer-only findings of a re-check.** A developer-only finding a re-check reports, new or
 reported again, is not asked before the readers: that would be a second message. It is **held**,
-counts as Blocking for the round, and goes in the first reader round's **Developer batch**. One the
-developer already deferred stays unanswered.
+counts as Blocking for the round, and goes in the first reader round's **Developer batch**. One
+already left unanswered stays unanswered.
 
 **After a reader round: one Editor pass.** Phase 5 **Next round, or stop** runs it when it sends
 the run back to Phase 3: the Editor alone checks that round's `{diff}` before the next reader. It
@@ -121,9 +131,9 @@ as **Ids** says) and the checklist item in the Gap. Each is classed as an author
 
 - **Fixed** before the readers were dispatched: it does not block the round, since the reader saw
   the fixed pack. Its Resolution says what changed.
-- **Held** (developer-only, or a deferred answer): it counts as Blocking for the round, even if
+- **Held** (developer-only, or left unanswered): it counts as Blocking for the round, even if
   Phase 5 fixes it, because no reader has seen the fix. The readers are still dispatched, and the
-  run ends `COLD READ BLOCKED` after that round when the developer defers it.
+  run ends `COLD READ BLOCKED` after that round when it is left unanswered (stopped).
 - **Record only** mode: every panel finding is held and counts as Blocking; its fix is written as
   `Proposed: …` in its Resolution, as for author findings.
 

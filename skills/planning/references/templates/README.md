@@ -161,8 +161,8 @@ folder and the repository.
 
 ## Open questions
 
-_Guidance: anything still undecided, and every section revised by a re-route until the developer
-approves it. Write "None." when empty._
+_Guidance: anything still undecided, each actionable question with its recommendation, and every
+section revised by a re-route until the checkpoint that shows it passes. Write "None." when empty._
 
 ## Retro
 

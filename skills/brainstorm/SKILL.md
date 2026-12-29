@@ -105,8 +105,11 @@ a saved **Ruled out** entry as `references/research.md` **Phase 3 opening** says
 
 1. Restate the saved **Brief** in 2–4 sentences, and name what is already under **Ruled out** so
    it is not argued again unless the user reopens it.
-2. List the saved **Open questions**, then ask the single one that would unlock the most clarity.
-   If the README says "None.", ask what has changed since the brainstorm was kept.
+2. List the saved **Open questions**. Class each by
+   `$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Obvious and not obvious**: one the Brief
+   now settles is recorded as decided, not asked. Then ask the single remaining one that would
+   unlock the most clarity, with its recommendation. If the README says "None.", or none remains,
+   ask what has changed since the brainstorm was kept.
 
 ---
 
@@ -137,7 +140,7 @@ is kept:
 - **Brief** — the problem, the outcome wanted and the scope
 - **Ruled out** — each option considered and dropped, with the reason
 - **Key insights** — what the conversation learned that changes the plan
-- **Open questions** — what is still undecided
+- **Open questions** — what is still undecided, each with your recommended answer
 
 When resuming, start these from the saved sections and revise them as the conversation moves.
 
@@ -163,15 +166,15 @@ Propose each part with a one-line reason:
   folder's name and is not re-proposed.
 
 When resuming a pack whose Status is past `discovered`, skip this phase: its Route is already
-confirmed and is not this skill's to change.
+decided and is not this skill's to change.
 
 **Not routed.** If the conclusion is a batch of independent small items rather than one piece of
 work, say that it is not routed and recommend `ship-issue` for the items. Do not ask keep or
 discard, and write nothing: skip Phases 6 and 7, and go to Phase 8 with `BRAINSTORM NOT ROUTED`
 and `route: null`.
 
-This is a proposal, not the confirmed route. The `planning` wrapper confirms it, and may change the
-slug, at its Route checkpoint.
+This is a proposal: the `planning` wrapper decides the route from it at Route, and may change the
+slug there.
 
 Display:
 
@@ -230,7 +233,8 @@ Only a kept brainstorm reaches this phase.
      later skill adds the files it writes.
    - **How to execute this pack:** copy it verbatim from the template, replacing `<slug>` with the
      slug and changing nothing else.
-   - **Open questions** from the conversation, or "None."
+   - **Open questions** from the conversation, each actionable question written
+     `{question} — recommended: {option}, {reason}`, or "None."
    - **Retro:** copy it from the template unchanged.
 4. Remove every other `_Guidance:` line that the content above replaced.
 
@@ -242,12 +246,14 @@ it, which is also what lets the wrapper rename the folder if the slug changes at
 Edit the existing `{resume_pack}/README.md` in place; never create a second folder, and never
 rewrite a section wholesale — revise what the conversation changed and keep the rest.
 
-- Revise **Brief**, **Ruled out**, **Key insights** and **Open questions**.
+- Revise **Brief**, **Ruled out**, **Key insights** and **Open questions**, each actionable
+  question written `{question} — recommended: {option}, {reason}`, or "None." when none is left.
+  Tracking lines (`Revised by …`, `Spec pending …` and the like) keep their exact text.
 - Status `discovered`: also revise the header Type, Size and Modifiers rows and the **Route**
   section from the new proposal. Status stays `discovered`.
 - Status `routed` to `approved`: leave the header, **Route** and Status as they are. Add one line
-  per revised section to **Open questions** — `Revised by brainstorm on {date}: {section} — awaiting approval at the next checkpoint.`
-  — so it stays visible until the developer approves it.
+  per revised section to **Open questions** — `Revised by brainstorm on {date}: {section}.` — so it
+  stays visible at the next checkpoint.
 - Status `published`, `executing` or `done` never reaches this phase (Phase 6).
 - Leave every other section untouched.
 

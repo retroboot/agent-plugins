@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Write the what-and-why files a plan pack's route requires — PRD, context, decisions, design, inventory and UX — each behind a developer checkpoint
+description: Write the what-and-why files a plan pack's route requires — PRD, context, decisions, design, inventory and UX — each behind a checkpoint
 license: MIT
 compatibility: opencode
 ---
@@ -54,8 +54,10 @@ rest is the request. Read `{path}/README.md`.
   **Ruled out**, **Key insights**, **Question** and **Open questions** sections. List every other
   file already in the folder.
 - **`handoff.md`**, if present (`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Handoff**): a
-  **Gate pending** entry skips its file's drafter and re-runs only its gate; a **Spec pending** entry
-  is removed when the checkpoint that shows its revised file approves.
+  **Gate pending** entry skips its file's drafter and re-runs only its gate, and one for a
+  `proposed` ADR goes straight to the Phase 5 **ADR checkpoint** with the entry's rows, then on to
+  Phase 6; a **Spec pending** entry is removed when the checkpoint that shows its revised file
+  passes.
 
 Read `pack-format.md` §2 (routing matrix, size, modifiers, content sections, re-routing) and §3
 (README contract and Status).
@@ -64,7 +66,7 @@ Read `pack-format.md` §2 (routing matrix, size, modifiers, content sections, re
 
 | Status | Type | Mode |
 |---|---|---|
-| `discovered` | any | Not routed yet. Say `Route not confirmed: run planning to confirm the Route first.` Go to Phase 10 |
+| `discovered` | any | Not routed yet. Say `Not routed yet: run planning to route it first.` Go to Phase 10 |
 | `routed` | Spike | **Spike question** |
 | `specified` | Spike, and `decisions/` holds no `accepted` ADR | **Spike outcome** (a `proposed` outcome ADR resumes at the Phase 5 ADR checkpoint) |
 | `specified` | Spike, and `decisions/` holds an `accepted` ADR | Say `Spike outcome already recorded; re-route it with planning.` Go to Phase 10 |
@@ -80,8 +82,10 @@ From the routing matrix row for the Type, and the size table, list:
 
 - **Required:** each R entry, applying any "at M+" qualifier to the Size. Leave out README (it
   always exists) and plan (`slice` owns it, and at size S it is absent).
-- **Optional:** each O entry, apart from plan. Each is proposed at the checkpoint of the phase that
-  owns it, saying what it would hold. The developer decides; write it only on a yes.
+- **Optional:** each O entry, apart from plan. The phase that owns it writes it when the work needs
+  it (`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Obvious and not obvious**), adding the
+  reason after its Read order entry. A file left out gets one line in the README **Route** section,
+  `Not written: {file} — {reason}`, which stays even when its checkpoint has nothing to show.
 - **ux.md:** when the modifiers include `ui` and Size is M or larger.
 - **README Slice section:** at size S, for every type, Change included.
 
@@ -98,17 +102,17 @@ names what to revise, the same route (**Revise spec**), revising only the sectio
 request. **Before Phase 2, read `$CLAUDE_SKILL_DIR/references/reroute.md`**: which files and
 sections each form adds or revises, ADR numbering, and how `planning`'s `Spec pending` line relates.
 Read it too in Specify at `routed` when spec files are already in the folder (an earlier stopped
-run, or a re-routed Spike); that run still sets Status on approval. These rules apply at every
-checkpoint:
+run, or a re-routed Spike); that run still sets Status when its checkpoints pass. These rules apply
+at every checkpoint:
 
 - For each revised section, add one line to the README **Open questions**. Grown route:
-  `Revised by spec on {date}: {file} — {section}, for the re-route to {type}. Awaiting approval at the next checkpoint.`
+  `Revised by spec on {date}: {file} — {section}, for the re-route to {type}. Shown at the next checkpoint.`
   Same route:
-  `Revised by spec on {date}: {file} — {section}, {what to revise}. Awaiting approval at the next checkpoint.`
-- When the developer approves the checkpoint that shows that file, remove its lines; write "None."
-  if the list is then empty. A stop before approval leaves them in place.
+  `Revised by spec on {date}: {file} — {section}, {what to revise}. Shown at the next checkpoint.`
+- When the checkpoint that shows that file passes (no item left, or every item answered), remove
+  its lines; write "None." if the list is then empty. A stop before it passes leaves them in place.
 - A run with no request whose **Open questions** already hold `Revised by spec …` lines is a
-  resumed revision: show those sections at the checkpoints for approval.
+  resumed revision: show those sections at the checkpoints.
 - Same route: the checkpoints show only the files revised.
 - Status is not changed by a Re-route of either form (Phase 9).
 
@@ -128,8 +132,8 @@ As you read, collect every API, helper, pattern, convention and test command the
 each with its exact `path:line`. This list replaces the old "Allowed APIs" list: it is what stops
 an executor from inventing an API that does not exist.
 
-When `context.md` is required, or is optional and the developer accepts it (a Spike proposes it
-here, with the evidence it would record), the Scout drafts it, as
+When `context.md` is required, or is optional and the work needs it (Phase 1 **Optional**; for a
+Spike, when there is evidence to record), the Scout drafts it, as
 `$CLAUDE_SKILL_DIR/../planning/references/roles/dispatch.md` says: resolve `{base}` (**Base**),
 dispatch `roles/scout.md` by **Drafting frame**, with `{skill}` this file's Phase 2, and check and
 write its draft by **Draft completeness check** (with no subagent tool, **No subagent tool**).
@@ -194,8 +198,9 @@ For each story (or each preservation or regression area):
 - **Refactor:** each row is a characterization case: an input and the output the current code
   really gives, read from the code (cite its `path:line`), including at least one invalid input.
 - When a rule has only happy-path rows, add an edge or failure row. If no such case exists, do not
-  invent one: note the rule for the checkpoint, ask the developer why none applies, and record the
-  answer under the rule.
+  invent one. When why none applies is obvious (`gates.md` **Obvious and not obvious**), record the
+  reason under the rule and list it under `Decided:` at the checkpoint; otherwise it is an item in
+  the Phase 4 batch.
 
 ### README Slice, at size S
 
@@ -220,22 +225,22 @@ Then run the **acceptance gate**, the Fact-checker and the Trust reviewer in one
 
 ## Phase 4 — Acceptance Checkpoint
 
-Show the developer, in this order:
+Display, in this order:
 
 - `context.md` (if written): a short summary and its citation count, its drafting line and any
   `{base}` fallback line, its settled open points, and each held one with its Id (Phase 2);
 - the prd, or at size S the Slice's Outcome and Acceptance, or for a Spike the Question;
-- any rule left without an edge or failure row, with the question of why none applies;
+- each rule recorded with why it has no edge or failure row;
 - in a re-route, each revised section and its Open questions line;
-- each gate's Display lines, then every held item as one batch (`gates.md` **Checkpoint batch**).
+- each gate's Display lines and `Decided:` lines, then the batch (`gates.md` **Checkpoint batch**).
 
-Then ask: **approve**, **change** or **stop**. On approve, write the answers and the deferral lines,
-and remove this checkpoint's Gate pending entries (`gates.md` **Handoff**).
+When the checkpoint passes (no item, or every item answered): write the answers and the author's
+deferral lines, remove this checkpoint's Gate pending entries (`gates.md` **Handoff**) and, in a
+re-route, the shown files' revision lines from Open questions. Spike question: go to Phase 9.
+Otherwise go to Phase 5.
 
-- **Approve:** for a re-route, remove the approved files' revision lines from Open questions. Spike
-  question: go to Phase 9. Otherwise go to Phase 5.
-- **Change:** revise the files in place and show this checkpoint again.
-- **Stop:** go to Phase 10. Status is unchanged; files written so far stay on disk.
+On a stop: go to Phase 10. Status is unchanged; files written so far stay on disk, and the Gate
+pending entry keeps every unanswered item.
 
 ---
 
@@ -246,44 +251,56 @@ Every decision with at least one rejected option gets an ADR, written from `temp
 are never reused.
 
 Required for Spike (the outcome only), Migration, Greenfield and Rewrite. Optional for Change, Bug,
-Feature and Refactor: when the work has a decision with a rejected option, propose `decisions/` at
-this checkpoint with the decisions it would record; write it only on a yes. Skip this phase when
-there is none to record.
+Feature and Refactor: when the work has a decision with a rejected option, write `decisions/`
+(Phase 1 **Optional**). Skip this phase when there is none to record.
 
 Sources: the **Ruled out** section (each option there is a rejected option), choices the developer
 stated in the Brief or at Phase 4, and choices you made while writing the prd and researching.
+Class each choice you made by `gates.md` **Obvious and not obvious**:
 
-- Status `accepted` for a decision the developer stated outright; `proposed` for one you made.
-- **Proposed by** `developer` for an `accepted` one; `author (spec)` for a `proposed` one.
+- **The developer stated it outright:** Status `accepted`, **Proposed by** `developer`.
+- **You made it, and it is obvious:** Status `accepted`, **Proposed by**
+  `author (spec); decided as obvious: {reason}`. It is listed under `Decided:` at the ADR
+  checkpoint, never asked.
+- **You made it, and it is not obvious:** Status `proposed`, **Proposed by** `author (spec)`. Write
+  its **Gate pending** entry in `handoff.md` as you write it (`gates.md` **Handoff**): one row, Id
+  `ADR-NNN`, holding the question, its options with the Decision first as `(recommended)`, and
+  Blocking `yes`.
 - Options: at least two, every rejected one with its reason.
 - **Greenfield:** for each stack choice an ADR records, add the ADR's citation beside that choice's
   Brief or Ruled out citation in `context.md`.
 - **Lifecycle** (`pack-format.md` §1). Only a `proposed` ADR is revised in place. An accepted ADR
   is never edited: when a decision it records changes, write a new ADR whose Context names it.
-  Once the new ADR is accepted — at once when the developer stated it, otherwise at the checkpoint's
-  Approve or Change — append to the old one's Status line `; amended by ADR-NNN, {what it changes}`,
-  or `; superseded by ADR-NNN` when the new one replaces it. List both paths in `files`.
+  Once the new ADR is accepted — at once when it is written `accepted` (developer-stated or
+  obvious), otherwise when its answer at the ADR checkpoint accepts it — append to the old one's
+  Status line `; amended by ADR-NNN, {what it changes}`, or `; superseded by ADR-NNN` when the new
+  one replaces it. List both paths in `files`.
 
 ### Spike outcome
 
 If `decisions/` already holds a `proposed` outcome ADR, go straight to its checkpoint below; never
 write a second one. Otherwise ask the developer what the spike found, and write the outcome as the next ADR: the Context is the
 Question and timebox, the Options are what was tried or considered, and the Decision is the
-outcome. Status `accepted` when the developer states the outcome outright, otherwise `proposed`;
-Proposed by and the lifecycle as above.
+outcome. Status, Proposed by and the lifecycle follow the cases above.
 
 ### ADR checkpoint
 
-Show each `proposed` ADR, one at a time and in number order, and ask: **approve**, **change** or
-**stop**.
+First class every `proposed` ADR in `decisions/`, those an earlier run left included, as Phase 5
+does. An obvious one is rewritten `accepted`, its Proposed by
+`author (<skill>); decided as obvious: {reason}` keeping the skill that wrote it, its Lifecycle
+clause appended now, and any Gate pending entry for it removed; a not-obvious one without an entry
+gets one. Display each ADR now `accepted` by this run under `Decided:` with its reason. Then send
+every ADR still `proposed` as one batch (`gates.md` **Checkpoint batch**), each with its options
+and its Decision as the recommendation. With none proposed, nothing is asked. For each answer:
 
-- **Approve:** set its Status to `accepted (developer, {date})`, and append
-  `; accepted by the developer at the spec ADR checkpoint` to its Proposed by line. If it amends
-  or supersedes an accepted ADR, append that ADR's Status clause now (Lifecycle above).
-- **Change:** revise it in place (it is still `proposed`), or record the developer's choice as the
-  Decision with the chosen option moved and the reason for each rejection kept, accepted as in
-  Approve. Show it again if it is still `proposed`.
-- **Stop:** go to Phase 10. Status is unchanged.
+- **Accepts the Decision:** set its Status to `accepted (developer, {date})`, and append
+  `; accepted by the developer at the spec ADR checkpoint` to its Proposed by line.
+- **Chooses another option:** record it as the Decision, with the chosen option moved and the
+  reason for each rejection kept, accepted as above.
+
+Either way, if it amends or supersedes an accepted ADR, append that ADR's Status clause now
+(Lifecycle above), and remove its Gate pending entry (`gates.md` **Handoff**). On a stop: go to
+Phase 10. Status is unchanged; each unanswered ADR stays `proposed` with its entry kept.
 
 Spike outcome: when every ADR is accepted, go to Phase 9.
 
@@ -305,8 +322,8 @@ at the end of its story; Phase 8 shows it.
 
 Required for Refactor, Migration, Greenfield and Rewrite, and for Feature at size M or larger.
 Bug: required at size M or larger when the route has modifiers, so their sections always have a
-home in design.md. Otherwise optional: when the fix crosses components, propose it before writing,
-saying what it would hold, and write it only on a yes. Write it from `templates/design.md`, with
+home in design.md. Otherwise optional: write it when the fix crosses components (Phase 1
+**Optional**). Write it from `templates/design.md`, with
 each section exactly when its `pack-format.md` §2 trigger applies. **Before writing or extending
 it, read `$CLAUDE_SKILL_DIR/references/design.md`, design.md sections:** which sections to include,
 and what State machines, Test strategy, Pre-mortem, a Rewrite cutover and Migration or Rewrite
@@ -348,30 +365,31 @@ Fix anything that fails before showing it.
 Show `design.md` with its drafting line, `ux.md`, `inventory.md`, the README modifier sections and,
 at size S, the rest of the Slice — whichever were written. Also show each prd criterion Phase 6
 added, with its story, since the acceptance checkpoint never saw it. In a re-route, show each
-revised section and its Open questions line. Then ask the Architect's held open points as one batch
-(`gates.md` **Checkpoint batch**); on approve, remove the design.md Gate pending entry.
+revised section and its Open questions line. Then the `Decided:` lines and the Architect's held
+open points as the batch (`gates.md` **Checkpoint batch**).
 
-Ask: **approve**, **change** or **stop**.
+When the checkpoint passes (no item, or every item answered): write the answers and the author's
+deferral lines, re-run the Phase 7 self-check on any file an answer changed, remove the design.md
+Gate pending entry (`gates.md` **Handoff**) and, in a re-route, the shown files' revision lines from
+Open questions. Go to Phase 9.
 
-- **Approve:** for a re-route, remove the approved files' revision lines from Open questions. Go to
-  Phase 9.
-- **Change:** revise in place, re-run the Phase 7 self-check, and show this checkpoint again.
-- **Stop:** go to Phase 10. Status is unchanged.
+On a stop: go to Phase 10. Status is unchanged, and the Gate pending entry keeps every unanswered
+item.
 
-If this run wrote nothing for this checkpoint (for example a Bug at size M whose design.md was
-declined), go straight to Phase 9.
+If this run wrote nothing for this checkpoint (for example a Bug at size M with no design.md, its
+`Not written:` line in the Route section), go straight to Phase 9.
 
 ---
 
 ## Phase 9 — Read Order and Status
 
-Only reached when every checkpoint of this run was approved.
+Only reached when every checkpoint of this run passed.
 
 1. Confirm every file this run created is in the README **Read order**; add any that is missing.
 2. Status. **No skill lowers Status**, and spec writes `specified` only when the current Status is
    `routed`, the one immediately before it:
    - Specify, or Spike question, at `routed`: set the header Status to `specified`.
-   - Re-route: leave Status as it is and say `Status stays {status}: it advances only through the next approved checkpoint.`
+   - Re-route: leave Status as it is and say `Status stays {status}: it advances only through the next passed checkpoint.`
    - Spike outcome: leave Status `specified`. Say `Outcome recorded in {ADR path}. Next: planning {path} to re-route, or close the Spike.`
 
 Display: `Pack specified: {path} (Status: {status})` and the files written or extended.
@@ -394,7 +412,7 @@ Write `null` bare, never as the string `"null"`.
 
 - `files` lists every path this run wrote or extended, README included when it was extended, in
   the order written. ADRs are listed one path each. It is `[]` when nothing was written.
-- `SPEC COMPLETE` only when this run reached Phase 9, its last checkpoint approved.
+- `SPEC COMPLETE` only when this run reached Phase 9, its last checkpoint passed.
 - `SPEC STOPPED` for every other path to this phase: a stop at a checkpoint, a refused mode (no
   README, `discovered`, read-only, XL parent, Spike outcome already recorded) or a format gap.
   `pack_status` is the unchanged Status and `files` lists what was written before the stop.

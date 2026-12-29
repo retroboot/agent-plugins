@@ -37,8 +37,7 @@ same-route `Revised by spec …` line (`SKILL.md` Phase 1, Re-route).
 
 Everything in the Re-route section above holds; the checkpoints show only the files revised, and
 Phase 9 treats the run as a Re-route. A run with no request whose **Open questions** already hold
-`Revised by spec …` lines is a resumed revision: show those sections at the checkpoints for
-approval.
+`Revised by spec …` lines is a resumed revision: show those sections at the checkpoints.
 
 **The wrapper's `Spec pending` line.** `planning` writes `Spec pending after re-route on {date}.` or
 `Spec pending after spec revision: {request} on {date}.` to **Open questions** before it loads
@@ -52,4 +51,4 @@ usual.
 ## Specify with files already there
 
 Specify at `routed` follows the same rules for any spec file already in the folder (an earlier
-stopped run, or a re-routed Spike), and still sets Status on approval.
+stopped run, or a re-routed Spike), and still sets Status when its checkpoints pass.

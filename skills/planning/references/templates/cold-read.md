@@ -30,7 +30,7 @@ model as recorded, its findings and how many were blocking (cold-read `reference
 
 | Item | Resolution |
 |---|---|
-| aC1 (<role>): <two places that disagree> | <which one changed; for a Role other than `reader`, ending `Checklist line proposed for {role}: …`> |
+| aC1 (<role>[, developer-only]): <two places that disagree> | <which one changed; for a Role other than `reader`, ending `Checklist line proposed for {role}: …`> |
 
 ### Citations checked
 

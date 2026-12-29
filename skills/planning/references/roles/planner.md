@@ -38,7 +38,7 @@ What `plan.md` needs beyond the phases' own rules:
 - **L2** Every slice's Outcome is proven by CI and the factory's checks on that slice's own merge,
   with no step that needs a later slice or a person.
 - **L3** A choice the spec leaves open that changes how the work is split, such as an order or a
-  boundary between two slices, which only the developer can make, is an open point.
+  boundary between two slices, is an open point with a recommended option.
 - **L4** A criterion no slice can deliver, or a spec rule the slices cannot meet as written, is a
   blocking open point naming it; never drop it, and never contradict the spec in `plan.md`.
 

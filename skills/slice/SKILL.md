@@ -1,6 +1,6 @@
 ---
 name: slice
-description: Split a specified plan pack into ordered, PR-sized vertical slices in plan.md, with a dependency graph and a traceability table that covers every PRD criterion, behind a developer checkpoint
+description: Split a specified plan pack into ordered, PR-sized vertical slices in plan.md, with a dependency graph and a traceability table that covers every PRD criterion, behind a checkpoint
 license: MIT
 compatibility: opencode
 ---
@@ -75,14 +75,14 @@ Then, whatever the Status, by route:
   Go to Phase 7.
 - **Size XL:** the parent pack is a README only. Say `XL parent: plan each child pack with its own planning run.` Go to Phase 7.
 - **Bug at size M or larger:** plan is optional in the routing matrix, but only `plan.md` can hold
-  more than one slice. Propose it, saying so. On a no, say
-  `No plan.md: re-route the Bug to size S with planning.` and go to Phase 7.
+  more than one slice, so write it without asking (`$CLAUDE_SKILL_DIR/../planning/references/gates.md`
+  **Obvious and not obvious**), with that reason after its Read order entry.
 - **Format gap:** if the Type or Size is not in the routing tables, say
   `Format gap: {what} is not defined in pack-format.md §2; nothing was written.` and go to Phase 7.
 
 ### Re-slice
 
-`plan.md` was approved before, and the plan or the route changed since. Before Phase 2, read
+`plan.md` passed its checkpoint before, and the plan or the route changed since. Before Phase 2, read
 `$CLAUDE_SKILL_DIR/references/reslice.md`: its revision rules (also for a Slice whose `plan.md`
 exists) and the Planner's `{current}`.
 
@@ -330,46 +330,49 @@ Self-check re-runs on the fixed file before the re-check; nothing it holds is as
 
 ## Phase 5 — Checkpoint
 
-Show the developer, in this order:
+Display, in this order:
 
 - one line per slice: number, name, `Depends on`, Stories, Map, acceptance IDs, and its estimated
   label size;
 - the dependency graph, and any merge-order line;
 - the traceability table;
-- each **gap**: a PRD criterion no slice lists, with why none can, and the choice to add it to a
-  slice, or stop so `planning` **Revise spec** can drop or move it;
+- each **gap**: a PRD criterion no slice lists, with why none can;
 - each Story map step no slice touches;
 - a **size mismatch**: `Size {size} expects {range} slices; the draft has {n}.`;
 - in a Re-slice, each revised slice and its Open questions line;
-- the drafting line and the slice gate's lines, then its held items as one batch (`gates.md`
-  **Checkpoint batch**); an answer that needs a spec file changed stops as `gates.md` **Answer**
-  says.
+- the drafting line, the slice gate's lines and the `Decided:` lines.
 
-Then ask: **approve**, **change** or **stop**. Approve is offered only when there is no gap, no
-untouched map step, no size mismatch, and no blocking item unanswered or deferred. Otherwise offer
-**change**, or **stop** to take it to a `planning` step: **Re-route** for the size, or **Revise
-spec** for a gap, an untouched map step or a mismatch the prd explains.
+Then classify every gap, untouched map step, size mismatch and held item by `gates.md` **Obvious
+and not obvious** and **Held**:
 
-- **Approve:** for a Re-slice, remove the revision lines from Open questions. Remove the plan.md
-  Gate pending entry (`gates.md` **Handoff**). Go to Phase 6.
-- **Change:** revise `plan.md` in place, re-run the Phase 4 self-check, and show this checkpoint
-  again.
-- **Stop:** go to Phase 7. Status is unchanged; `plan.md` stays on disk. When a gap, untouched map
-  step or size mismatch was shown, first say
-  `Stopped: {gap | untouched map step | size mismatch} — next: planning {path} revise spec{, or planning {path} re-route for a size mismatch}.`
-  With a deferred blocking item, say `Stopped: {Id} unanswered — next: planning {path} revise spec.`
+- **Obvious, and fixable in `plan.md`:** fix it there, re-run the Phase 4 self-check, and list it
+  under `Decided:`.
+- **Obvious, and outside `plan.md`:** it takes the stop below; an answer that needs a spec file
+  changed stops as `gates.md` **Answer** says.
+- **Not obvious:** an item in the batch (`gates.md` **Checkpoint batch**); the developer answers or
+  stops.
+
+The checkpoint passes only when no gap, untouched map step, size mismatch or deferred blocking item
+is left, and every batch item is answered. Then: for a Re-slice, remove the revision lines from Open
+questions; remove the plan.md Gate pending entry (`gates.md` **Handoff**). Go to Phase 6.
+
+Otherwise, or on a stop: go to Phase 7. Status is unchanged; `plan.md` stays on disk, and the Gate
+pending entry keeps every unanswered item. When a gap, untouched map step or size mismatch is left,
+first say
+`Stopped: {gap | untouched map step | size mismatch} — next: planning {path} revise spec{, or planning {path} re-route for a size mismatch}.`
+With a deferred blocking item, say `Stopped: {Id} unanswered — next: planning {path} revise spec.`
 
 ---
 
 ## Phase 6 — Status
 
-Only reached when the checkpoint was approved.
+Only reached when the checkpoint passed.
 
 1. Confirm `plan.md` and `progress/` are in the README **Read order**; add either that is missing.
 2. Status. **No skill lowers Status**, and slice writes `sliced` only when the current Status is
    `specified`, the one immediately before it:
    - Slice at `specified`: set the header Status to `sliced`.
-   - Re-slice: leave Status as it is and say `Status stays {status}: it advances only through the next approved checkpoint.`
+   - Re-slice: leave Status as it is and say `Status stays {status}: it advances only through the next passed checkpoint.`
 
 Display: `Pack sliced: {path} (Status: {status}) — {n} slices`.
 
@@ -392,8 +395,8 @@ Write `null` bare, never as the string `"null"`.
 - `slices` is the number of slices in `plan.md` after the run, `0` when there is none. For the
   more-than-12 stop it is the drafted count, so a value over 12 means "split into child packs" and
   `plan.md` was not written or changed.
-- `SLICE COMPLETE` only when this run reached Phase 6, its checkpoint approved.
+- `SLICE COMPLETE` only when this run reached Phase 6, its checkpoint passed.
 - `SLICE STOPPED` for every other path to this phase: a stop at the checkpoint, a refused mode (no
-  README, not yet specified, read-only, Spike, size S, XL parent, Bug plan declined), a format gap or
+  README, not yet specified, read-only, Spike, size S, XL parent), a format gap or
   more than 12 slices. `pack_status` is the unchanged Status.
 - With no README at the path, `pack_status` is bare `null`.

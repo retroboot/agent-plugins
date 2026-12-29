@@ -36,8 +36,8 @@ What `design.md` needs beyond the phase's own rules:
   section; one `context.md` does not name is opened in `{tree}` and cited by `path:line`.
 - **R3** Every accepted ADR is followed, and cited where the design relies on it; a design that
   needs an ADR's decision changed is a blocking open point, never a silent departure.
-- **R4** A choice nothing in the pack settles, which only the developer can make, is an open point,
-  not a contract.
+- **R4** A choice nothing in the pack settles is an open point with a recommended option, not a
+  contract.
 
 ## Output
 

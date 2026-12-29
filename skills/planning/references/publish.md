@@ -1,9 +1,9 @@
 # Publish
 
-`planning` Phase 8. It runs only at Status `approved`, on what the developer approved in Phase 7:
-the issue titles, labels and, when one applies, the epic. Run the five steps in this order. Every
-provider command comes from the reference `session` loaded (**Create**, **Edit**, the sub-issue
-commands), and every board command from **Board operations** in
+`planning` Phase 8. It runs only at Status `approved`, on the issue list Phase 7 displayed and
+approved: the issue titles, labels and, when one applies, the epic. Run the five steps in this
+order. Every provider command comes from the reference `session` loaded (**Create**, **Edit**, the
+sub-issue commands), and every board command from **Board operations** in
 `$CLAUDE_SKILL_DIR/../init/references/config.md`.
 
 Display each line as it happens. Keep the counts for the Phase 9 summary.
