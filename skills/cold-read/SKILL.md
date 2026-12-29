@@ -328,7 +328,8 @@ skeleton:
    item of the run already proposed names that item's Id instead of proposing again. Cards change
    only through a PR the developer makes.
 3. **Contradictions:** one row each, its Item opening with its `{reader}C{n}` Id and its Role in
-   brackets (`aC1 (editor): …`), and which place changed; a Role other than `reader` ends the
+   brackets (`aC1 (editor): …`), plus `developer-only` there where it applies
+   (`aC1 (editor, developer-only): …`), and which place changed; a Role other than `reader` ends the
    Resolution with a proposal, as in step 2.
 4. **Citations checked:** each reader's citations, each prefixed with its reader's letter, and whether
    each holds.

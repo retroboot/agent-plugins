@@ -285,9 +285,13 @@ outcome. Status, Proposed by and the lifecycle follow the cases above.
 
 ### ADR checkpoint
 
-Display each ADR this run wrote `accepted`, under `Decided:` with its reason. Then send every
-`proposed` ADR as one batch (`gates.md` **Checkpoint batch**), each with its options and its
-Decision as the recommendation. With none proposed, nothing is asked. For each answer:
+First class every `proposed` ADR in `decisions/`, those an earlier run left included, as Phase 5
+does. An obvious one is rewritten `accepted`, its Proposed by
+`author (<skill>); decided as obvious: {reason}` keeping the skill that wrote it, its Lifecycle
+clause appended now, and any Gate pending entry for it removed; a not-obvious one without an entry
+gets one. Display each ADR now `accepted` by this run under `Decided:` with its reason. Then send
+every ADR still `proposed` as one batch (`gates.md` **Checkpoint batch**), each with its options
+and its Decision as the recommendation. With none proposed, nothing is asked. For each answer:
 
 - **Accepts the Decision:** set its Status to `accepted (developer, {date})`, and append
   `; accepted by the developer at the spec ADR checkpoint` to its Proposed by line.

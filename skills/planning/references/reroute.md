@@ -57,9 +57,10 @@ is read by the Phase 6 gate. A re-route to XL writes none of them: it stops at *
 
 A route can grow at any checkpoint, including the wrapper's own Route (S-03.4).
 
-1. Run Phase 3 again with the new Type, Size and Modifiers, each with its reason.
-   Never delete a pack file or rewrite one wholesale. Status stays where it is, except a Spike
-   re-route, which sets `routed` (Phase 4).
+1. Run Phase 3 again with the new Type, Size and Modifiers, each with its reason. A stop on its
+   question leaves the **Gate pending: README.md Route** entry Phase 3 writes, so a resume asks it
+   again and then goes on from step 2. Never delete a pack file or rewrite one wholesale. Status
+   stays where it is, except a Spike re-route, which sets `routed` (Phase 4).
 2. In one README edit, rewrite the header rows and the **Route** section as Phase 3 does, add the
    sections the new route needs (Repro and root cause, Child packs), keep every other section, and,
    unless the new size is XL, write the pending lines (above).

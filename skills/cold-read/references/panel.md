@@ -46,14 +46,14 @@ first reader (the panel pass's), and one per reader round. Nothing is asked twic
 unanswered (the developer stopped) stays unanswered for the rest of the run. A batch with no items
 sends no message.
 
-- **Collect**, before the first reader: each row of the last round in `cold-read.md` marked
-  `developer-only` whose Resolution records it **Not answered**, keeping its Id (so a resumed run
-  asks it again; it never reaches a reader prompt, Phase 1), and every finding of the panel pass
-  that triage marked developer-only, Questionnaire rows included. For a reader round: every
-  developer-only item the round's readers raised; every developer-only finding a re-check held for
-  this batch (**Re-check**); and the **Sibling scan**'s findings that triage marks developer-only,
-  Questionnaire rows included. Never an item already left unanswered in this run: a reader item
-  asking what one asks is that item, recorded with its Id, still **Not answered**.
+- **Collect**, before the first reader: each Questions or Contradictions row of the last round in
+  `cold-read.md` marked `developer-only` whose Resolution records it **Not answered**, keeping its
+  Id (so a resumed run asks it again; it never reaches a reader prompt, Phase 1), and every finding
+  of the panel pass that triage marked developer-only, Questionnaire rows included. For a reader
+  round: every developer-only item the round's readers raised; every developer-only finding a
+  re-check held for this batch (**Re-check**); and the **Sibling scan**'s findings that triage marks
+  developer-only, Questionnaire rows included. Never an item already left unanswered in this run:
+  a reader item asking what one asks is that item, recorded with its Id, still **Not answered**.
   Merge duplicates as they are collected: two items asking the same thing, by Id or by question,
   are one item, listed with every Id.
 - **Send** one message listing each item with its Id, the role's or reader's wording, the file and

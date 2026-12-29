@@ -9,9 +9,10 @@ checkpoint or revision is done, and delete this file when the last entry goes
 ## Gate pending: <file>
 
 _Guidance: one per stage file (`context.md`, `prd.md`, `design.md`, `plan.md`) written and not yet
-shown at its checkpoint, and one per `proposed` ADR (`decisions/ADR-<NNN>-<title>.md`) not yet
-answered. List the recommended option first in Options, marked `(recommended)`. Keep
-`Fix not re-checked` only while a fix waits for its re-check._
+shown at its checkpoint, one per `proposed` ADR (`decisions/ADR-<NNN>-<title>.md`) not yet
+answered, and `README.md Route` for a Route question the developer stopped on. List the
+recommended option first in Options, marked `(recommended)`. Keep `Fix not re-checked` only while a
+fix waits for its re-check._
 
 - **Drafting line:** <the drafting line>
 - **Notices:** <each trust and fallback line, or "None.">

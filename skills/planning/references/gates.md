@@ -84,8 +84,8 @@ What happens to each:
   `Decided: {Id or choice} — {reason}`, and goes on. It is never asked.
 - **Not obvious:** one item in its checkpoint's batch (**Checkpoint batch**), asked once, with the
   real alternatives and one recommendation. The developer answers or stops; it is never deferred.
-  A stop leaves it held where its checkpoint keeps it — a **Gate pending** entry (**Handoff**), the
-  README Status for a route part, `cold-read.md` for a cold-read item — so a resume asks it again.
+  A stop leaves it held where its checkpoint keeps it — a **Gate pending** entry (**Handoff**), or
+  `cold-read.md` for a cold-read item — so a resume asks it again.
 - **Roles do not classify.** A drafting or reviewing role marks a point blocking and gives a
   recommended option. The Facilitator classifies, at **Triage** and at the checkpoint, so no
   dispatched role is given this file.
@@ -107,8 +107,10 @@ Before the batch is built, the checkpoint classifies each held item by **Obvious
   authority (**Fix**) is made and listed under `Decided:`. A fix outside it, or a re-check failure,
   is deferred by the author (**Deferral**), since the panel and the cold read meet it again; at the
   slice checkpoint, one that needs a spec file changed takes **Answer**'s Spec pending stop, and a
-  blocking one that cannot be fixed takes **Deferral**'s slice stop. An unresolved blocker never
-  passes silently: it is deferred by that rule, or the checkpoint stops.
+  blocking one that cannot be fixed takes **Deferral**'s slice stop. A blocking Questionnaire row is
+  never deferred: one the re-check reports again holds its checkpoint, which stops with its Gate
+  pending entry kept, so a resume re-runs the gate on the file as it stands. An unresolved blocker
+  never passes silently: it is deferred by these rules, or the checkpoint stops.
 
 The Scout's and the Analyst's open points and the context gate's held items wait for the
 acceptance checkpoint; the Architect's for the design checkpoint; the Planner's and the slice
@@ -142,8 +144,8 @@ answer followed by a stop writes the answered items into their files and removes
 the entry; only the unanswered rows stay, so a resume asks only those.
 
 **Deferral.** The author defers an obvious item it cannot resolve at its checkpoint (**Held**); a
-not-obvious item is never deferred. A deferred item becomes one README **Open questions** line,
-replacing "None.":
+not-obvious item and a blocking Questionnaire row are never deferred. A deferred item becomes one
+README **Open questions** line, replacing "None.":
 `Deferred at the {acceptance | design | slice} checkpoint on {date}: {Id} — {question}.` At the
 acceptance and design checkpoints a deferral does not hold the checkpoint, since the panel and the
 cold read meet the item again. At the slice checkpoint a deferred **blocking** item holds it: the
@@ -164,8 +166,9 @@ them.
 pending, and it is never the place for an answer, a fix or a deferral, which go into their files.
 
 - **Gate pending: {file}**, for `context.md`, `prd.md` (`README.md` at size S with no prd),
-  `design.md`, `plan.md` and a `proposed` `decisions/ADR-NNN-<title>.md` alike. Write it in the step
-  that writes the stage's file (for an ADR, `spec` Phase 5), and update it as the gate runs: the
+  `design.md`, `plan.md`, a `proposed` `decisions/ADR-NNN-<title>.md` and `README.md Route` (a
+  stopped `planning` Route question) alike. Write it in the step that writes the stage's file (for
+  an ADR, `spec` Phase 5; for Route, the stop), and update it as the gate runs: the
   drafting line, every trust and fallback line (**Base**, Facilitator and `not reviewed` lines),
   each held item as `Id | Question | Options | Blocking` — the recommended option first in Options,
   marked `(recommended)`, and a `|` inside any cell written `\|` — and `Fix not re-checked` from the
@@ -175,9 +178,9 @@ pending, and it is never the place for an answer, a fix or a deferral, which go 
   checkpoint leaves the entry.
 - **Resume.** A run that finds a Gate pending entry for a file dispatches no drafter for it: it
   re-runs only that file's gate, on the file as it stands, keeping the entry's Ids and held items,
-  and the re-run is the check of any `Fix not re-checked`. For `design.md` and an ADR, which have no
-  gate, it goes straight to the design checkpoint or the `spec` ADR checkpoint with the entry's lines
-  and items.
+  and the re-run is the check of any `Fix not re-checked`. For `design.md`, an ADR and Route, which
+  have no gate, it goes straight to the design checkpoint, the `spec` ADR checkpoint or `planning`
+  Phase 3 with the entry's lines and items.
 - **Spec pending: {Id}**, written by a `slice` spec-change stop (**Answer**): the item's Id, its
   file and section, the answer and the date. `planning` Resume reads `handoff.md` before the README
   pending lines and resumes this entry at Phase 4, Specify, passing the answer as `spec`'s request.

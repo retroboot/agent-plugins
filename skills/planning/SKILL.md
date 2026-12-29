@@ -113,9 +113,11 @@ Read `{path}/README.md`.
 - **Handoff note** (`references/gates.md`, **Handoff**), before everything below: when
   `{path}/handoff.md` holds a `## Spec pending: {Id}` entry, resume at Phase 4, passing its answer
   as `spec`'s request. A `## Gate pending: {file}` entry resumes at the phase that owns its file,
-  whatever the Status: Phase 4 for `context.md`, `prd.md`, `design.md`, a no-prd `README.md` or a
-  `decisions/` ADR, Phase 5 for `plan.md`. The phase skill re-runs that file's gate (an ADR or
-  `design.md` has none), its checkpoint removes the entry, and Status is unchanged.
+  whatever the Status: Phase 3 for `README.md Route`, Phase 4 for `context.md`, `prd.md`,
+  `design.md`, a no-prd `README.md` or a `decisions/` ADR, Phase 5 for `plan.md`. The phase skill
+  re-runs that file's gate (Route, an ADR and `design.md` have none), its checkpoint removes the
+  entry, and Status is unchanged. After a Route entry is answered, a pack at `discovered` goes on as
+  Route; one past it goes on as `references/reroute.md` **Re-route** step 2.
 - **XL parent:** when the Size row starts with `XL` and Status is `routed` or later, show **Child
   packs** with each child's Status (from its README, `closed` for a row marked
   `(closed, not planned)`, or `not started`). This comes before the table, so a pack re-routed to XL
@@ -232,10 +234,14 @@ Route
   {Bug: debug — {run | not available}. XL: child packs — {order. slug: covers}}
 ```
 
-A route part that is not obvious is asked once under this display, with its alternatives and a
-recommendation (`gates.md` **Checkpoint batch**): the developer answers or stops. A stop leaves the
-README as it is, at Status `discovered`, so a resume returns here with the same question (S-02.3).
-Otherwise go on without asking.
+Type, size and slug are decided, never asked. The one route part that may be asked is the `ui`
+modifier, when `references/ux-checklist.md` **When to Apply** finds it not obvious: ask it once
+under this display, with its alternatives and a recommendation (`gates.md` **Checkpoint batch**),
+and the developer answers or stops. On a stop, write a **Gate pending: README.md Route** entry to
+`handoff.md` (`gates.md` **Handoff**): one row holding the question, with the type, size and slug
+decided so far in its Question cell. Leave the README and Status as they are and stop (S-02.3).
+Resume reads the entry before the Status table and brings the same question back here, at a first
+Route or in a re-route alike; the answer removes the entry. Otherwise go on without asking.
 
 **Then** edit the README in place:
 

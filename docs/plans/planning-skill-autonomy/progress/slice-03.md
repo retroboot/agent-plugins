@@ -39,6 +39,7 @@ checkpoint batch, Gate pending entry, Deferral line and stops; no new mode, stat
 | Files: not `templates/handoff.md`, `templates/README.md` | Options guidance puts the recommendation first, `(recommended)`; the handoff names a `proposed` ADR entry; Open questions guidance no longer says "until the developer approves it" | Gate pending now covers a `proposed` ADR, so its stop has a resume | n |
 | Files: not `slice/references/reslice.md`, `spec/references/reroute.md` | "Awaiting approval" and "on approval" became "Shown at the next checkpoint" and "passes" | No checkpoint approves any more; it passes | n |
 | Files: `cold-read` Phases 4 and 5 | Phase 2's held-fix rule and Phase 1's "do not read earlier questions" note changed too | Phase 2 held a second copy of the developer-only rule; Phase 1 now names the one read that `panel.md` **Collect** makes, of the last round's unanswered developer-only rows, which never reach a reader | n |
+| Files: not `templates/cold-read.md` | Its Contradictions row shows the optional `developer-only` marker | Collect has to find a stopped developer-only contradiction | n |
 | Files: `slice` Phases 1 and 5 | Phase 7's stop list lost "Bug plan declined"; `planning`'s re-route reasons lost "a Bug's plan declined" | The Bug `plan.md` is no longer asked, so it cannot be declined | n |
 | Files: `spec` Phases 1, 2, 4, 5, 7 and 8 | Phase 3's missing-edge-row question changed too, and both skills' frontmatter descriptions say "behind a checkpoint" rather than "behind a developer checkpoint" | Phase 3 asked unconditionally; the descriptions described a checkpoint that always asked | n |
 
@@ -52,8 +53,17 @@ checkpoint batch, Gate pending entry, Deferral line and stops; no new mode, stat
 - **Deferral is the author's.** Its format and consequences stay; it is applied by the author to an
   obvious item it cannot resolve at the checkpoint (a held fix outside its write authority, a
   re-check failure), never to a not-obvious one.
-- **A not-obvious route part is asked under the Route display** and held by Status `discovered`, so
-  Route has no confirm/change/stop and the question still has a place to wait.
+- **Only the `ui` modifier can be asked at Route** (the slice's UI-modifier contract). Type, size
+  and slug are always decided. A stop on that question writes a **Gate pending: README.md Route**
+  entry, so a resume brings it back on a first Route and in a re-route at `reviewed` or `approved`
+  alike, and the `handoff.md` refusal holds Approve and Publish meanwhile. Status alone could not
+  hold it in a re-route, because Status is already past `discovered` there.
+- **The ADR checkpoint classes every `proposed` ADR on disk**, including ADRs an earlier run left,
+  so an older pack's routine author ADR is recorded as obvious and not asked.
+- **A blocking Questionnaire row is never deferred.** When the re-check reports it again, its
+  checkpoint stops with the Gate pending entry kept, so the gate runs again on a resume.
+- **A developer-only contradiction carries the marker in its Item** (`aC1 (editor,
+  developer-only)`), and panel **Collect** reads Contradictions rows as well as Questions rows.
 - **A `proposed` ADR gets a Gate pending entry** with Id `ADR-NNN`, and a resume goes straight to
   the ADR checkpoint — the existing entry kind, extended to one more file.
 - **The `Proposed by brainstorm; not yet confirmed.` marker stays word for word**: packs at
