@@ -78,26 +78,42 @@ This runs at every complexity, `simple` included, because preflight cannot be sk
    `origin/{integration}` now answer the question, the stop still holds: take the blocked path
    again without further work. When it is answered, set the progress file's Status to
    `in-progress`, record the answer as a decision, and continue.
-3. **The slice is the plan.** Its Outcome, Acceptance, Contracts, Stop conditions and Verify are
-   mandatory. Pattern to follow, Suggested path and Files are guidance: you may leave them if every
-   mandatory item still holds, and record why as a deviation. Write no separate plan.
+3. **The slice is the plan.** Its Outcome, Acceptance, Contracts and Stop conditions are
+   mandatory, and so is its Verify when the slice has a `### Verify` heading; **Proofs (Phase 8)**
+   says what a slice without one does. Pattern to follow, Suggested path and Files are guidance:
+   you may leave them if every mandatory item still holds, and record why as a deviation. Write no
+   separate plan.
 
 Display `Plan: pack slice {slice_number}` in place of `Plan: ready`, and skip the rest of Phase 6.
 
 ## Proofs (Phase 8)
 
-Also run every command in the slice's **Verify** and show its real output. Then collect a proof, to
-be written in Phase 10, for each of these:
+Only the slice section loaded in Phase 3 decides this: does it have a `### Verify` heading? A
+mention of Verify in prose, in another slice or in the README rules does not count.
 
-- every acceptance ID the slice lists, PRD criteria (`S-NN.k`) and slice-local ones (`N.k`) alike;
-- every example row in `prd.md` **Rules and examples** whose ID extends one of those criteria
-  (`S-NN.k.eN` under `S-NN.k`). A criterion the slice limits ("for X only") limits its rows too.
+- **No `### Verify` heading.** Run no slice Verify and collect no proofs. Phase 8's verify
+  procedure and self-review run as for any issue and are the only local check. That procedure's
+  detection, its `null` → `skipped` rule and its failure rules apply unchanged, so a repo with no
+  verify command reports `skipped` and the slice still goes on to its PR. A missing Verify or a
+  missing proof is never a failure: CI and the factory's checks on the PR are the proof, and merge
+  waits on them.
+- **A `### Verify` heading.** After Phase 8's procedure, also run every command in it, in order,
+  and show its real output. A `skipped` result from that procedure never skips the slice's Verify.
+  A command whose outcome differs from the one the slice expects means the slice is not done: go
+  back to Phase 7. An expected non-zero exit, such as a grep that must find nothing, is the
+  expected outcome, not a failure. Then collect a proof, to be written in Phase 10, for each of
+  these:
 
-A proof is a test that names the ID or, where the repo has no test runner, a verification step at
-the level the design's **Test strategy** gives the row: a structural check or grep, or a recorded
-dry run that reads the changed files against the row's Given and names the phase, file and line
-that produce its Then. An ID without a proof means the slice is not done: go back to Phase 7. If it
-cannot hold without changing a contract, that is a stop under Phase 7's rules.
+  - every acceptance ID the slice lists, PRD criteria (`S-NN.k`) and slice-local ones (`N.k`)
+    alike;
+  - every example row in `prd.md` **Rules and examples** whose ID extends one of those criteria
+    (`S-NN.k.eN` under `S-NN.k`). A criterion the slice limits ("for X only") limits its rows too.
+
+  A proof is a test that names the ID or, where the repo has no test runner, a verification step
+  at the level the design's **Test strategy** gives the row: a structural check or grep, or a
+  recorded dry run that reads the changed files against the row's Given and names the phase, file
+  and line that produce its Then. An ID without a proof means the slice is not done: go back to
+  Phase 7. If it cannot hold without changing a contract, that is a stop under Phase 7's rules.
 
 ## Pack files (Phase 10)
 
@@ -106,9 +122,12 @@ Before staging, write the pack files below, then add each one you wrote to the l
 1. **The progress file,** `docs/plans/{pack_slug}/progress/slice-NN.md` (`NN` is `slice_number`
    zero-padded to two digits). Its sections and their order come from the executed pack's README
    rule 7, never from any other source. Status `done`, the issue, PR `this PR` (the PR is opened in
-   Phase 11 and is found from the branch), the executor model if known, and the date. Then the
-   Phase 6 preflight, the Phase 8 proofs with one row per criterion ID and example ID, and the
-   deviations, decisions and discoveries noted since Phase 6. Omit **Blocked on**.
+   Phase 11 and is found from the branch), the executor model if known, and the date. `done` is
+   your completion record, written here before the PR exists. It does not claim the slice is
+   proven: with no Verify, CI and the factory's checks on the PR are the proof. Then the Phase 6
+   preflight; the Phase 8 proofs, one row per criterion ID and example ID, only when rule 7 lists
+   an **Acceptance** section for them; and the deviations, decisions and discoveries noted since
+   Phase 6. Omit **Blocked on**.
 2. **README Status.** If it is `published`, set it to `executing`.
 3. **Last slice.** Read `progress/slice-NN.md` with `git show origin/{integration}:…` for every
    other slice listed in `plan.md`. If all of them say `done`, this is the last slice; at size S
