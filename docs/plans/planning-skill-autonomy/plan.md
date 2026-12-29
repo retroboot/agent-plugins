@@ -35,6 +35,9 @@ collecting proofs, and still runs Verify and records proofs for a slice that has
 - **S-01.2**
 - **S-01.3**
 - **S-01.4**
+- **1.1** The repository's verify command passes in CI (check 4 included: no new line shared
+  with `work-pr`), and the review finds both branches (Verify present, Verify absent) stated in
+  Phase 8 and `pack-mode.md`, with the shared verify procedure and its skip rules unchanged.
 
 ### Contracts
 
@@ -50,11 +53,12 @@ collecting proofs, and still runs Verify and records proofs for a slice that has
   PR; it does not claim the slice is proven. CI and the factory's checks on the PR are the proof,
   and merge waits on them as it does today.
 
-### Tests
+### Stop conditions
 
-The repository's verify command passes in CI (check 4 included: no new line shared with
-`work-pr`), and the review finds both branches (Verify present, Verify absent) stated in Phase 8 and
-`pack-mode.md`, with the shared verify procedure and its skip rules unchanged.
+- Stop if a path or symbol `context.md` cites for this slice has drifted (preflight, README
+  rule 2).
+- Stop if Phase 8's shared verify procedure would have to change to accept a slice with no
+  Verify: the plan keeps it unchanged.
 
 ### Files
 
@@ -82,6 +86,11 @@ context, its README rules say CI and the factory's checks are the proof, and ADR
 - **S-02.5**
 - **S-02.6**
 - **S-02.7**
+- **2.1** The repository's verify command passes, check 14 included, with `docs/verification.md`
+  unchanged; a grep of the templates (`context.md` included), `pack-format.md` §2 to §5, `spec`
+  and `slice` finds no `### Verify` heading, Verify requirement, expected-output or dry-run
+  instruction for a new pack; `cold-read` Phase 2 still names the `slice` **Headings** and
+  **Trace** commands.
 
 ### Contracts
 
@@ -100,13 +109,11 @@ context, its README rules say CI and the factory's checks are the proof, and ADR
   the factory's checks run and where, not commands and expected output for a slice to run.
 - **Old ADR:** one Status clause appended, nothing else.
 
-### Tests
+### Stop conditions
 
-The repository's verify command passes, check 14 included, with `docs/verification.md` unchanged;
-a grep of the templates (`context.md` included), `pack-format.md` §2 to §5, `spec` and `slice`
-finds no `### Verify` heading, Verify requirement, expected-output or dry-run instruction for a new
-pack; `cold-read` Phase 2 still names the `slice` **Headings** and **Trace**
-commands.
+- Stop if a path or symbol `context.md` cites for this slice has drifted (preflight, README
+  rule 2).
+- Stop if dropping Verify would need `docs/verification.md` (check 14) to change.
 
 ### Files
 
@@ -138,6 +145,10 @@ included, is decided, recorded with its reason and passed.
 - **S-03.5**
 - **S-03.6**
 - **S-03.7**
+- **3.1** The repository's verify command passes in CI (check 7: phase headings still run 1..N);
+  the review finds the definition once in `gates.md`, each decision site named above pointing to
+  it, no confirm/change/stop left on the route or at Phase 7, and no defer offered for a not-
+  obvious item.
 
 ### Contracts
 
@@ -173,11 +184,12 @@ included, is decided, recorded with its reason and passed.
   but only a not-obvious one goes to the developer; an obvious one is decided by the author,
   recorded with its reason and fixed.
 
-### Tests
+### Stop conditions
 
-The repository's verify command passes in CI (check 7: phase headings still run 1..N); the review
-finds the definition once in `gates.md`, each decision site named above pointing to it, no
-confirm/change/stop left on the route or at Phase 7, and no defer offered for a not-obvious item.
+- Stop if a path or symbol `context.md` cites for this slice has drifted (preflight, README
+  rule 2).
+- Stop if a decision site cannot apply the `gates.md` rule without a new mode, state or question
+  class.
 
 ### Files
 
@@ -213,6 +225,10 @@ slice, a merge or the pack's close.
 - **S-04.3**
 - **S-04.4**
 - **S-04.5**
+- **4.1** The repository's verify command passes in CI; the review finds the section in `pack-
+  format.md` and both templates, the Publish step with its labels and its warn-and-continue
+  failure, the Resume rows that file a missing entry, and the not-a-slice sentences in `ship-
+  issue` and `pack-mode.md`.
 
 ### Contracts
 
@@ -233,12 +249,12 @@ slice, a merge or the pack's close.
   as today. `init/references/labels.md` is not changed (`init` is out of scope).
 - **Executors:** `ship-issue` and `pack-mode.md` count only `## Slice N` headings.
 
-### Tests
+### Stop conditions
 
-The repository's verify command passes in CI; the review finds the section in `pack-format.md`
-and both templates, the Publish step with its labels and its warn-and-continue failure, the
-Resume rows that file a missing entry, and the not-a-slice sentences in `ship-issue` and
-`pack-mode.md`.
+- Stop if a path or symbol `context.md` cites for this slice has drifted (preflight, README
+  rule 2).
+- Stop if `ship-issue` or `pack-mode.md` would need to read a label or tracker state to keep a
+  Human steps entry out of the queue.
 
 ### Files
 
@@ -270,8 +286,7 @@ screenshot or proof record. Anything found is a new issue against the skill that
 
 **Covers:** Slices 2, 3 and 4. It blocks none of them and no merge.
 
-**Filing:** this pack is published before Slice 4 teaches Publish this section, so its Publish
-leaves H1's `Issue:` line empty, and nothing reads it meanwhile. H1 is not needed until Slices 2
-to 4 merge: the first `planning docs/plans/planning-skill-autonomy` run after Slice 4 merges files
-it through Slice 4's Resume retry (Status `executing`), labelled `verification`, never `factory`,
-with no `Plan:` or `Depends on` line.
+**Filing:** whoever files this pack's slice issues files H1 at the same time, labelled
+`verification`, never `factory`, with no `Plan:` or `Depends on` line, and writes its reference on
+the `Issue:` line above. If it is left unfiled, the first `planning docs/plans/planning-skill-autonomy`
+run after Slice 4 merges files it through Slice 4's Resume retry (Status `executing`).

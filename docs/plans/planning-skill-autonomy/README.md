@@ -50,8 +50,41 @@ None.
 
 ## How to execute this pack
 
-Each build slice is one issue and one pull request, built by the factory and proven by its tests in
-CI and the factory's checks. Verification slices are done by a person, alongside the build; they
-never block it. Here the one verification item is Human step H1 in `plan.md`: its own issue,
-labelled `verification` and never `factory`, outside the slice queue, filed by the first
-`planning docs/plans/planning-skill-autonomy` run after Slice 4 merges.
+These rules are the contract for this pack. They follow the template's rules with the changes this
+pack makes (ADR-001): slices carry no **Verify**, and CI and the factory's checks on each PR are
+the proof. Slice 1 runs under them before the skills it changes do.
+
+1. **Work one slice at a time.** A slice is one issue and one PR. Its issue body carries a line
+   `Plan: docs/plans/planning-skill-autonomy · Slice: N`.
+2. **Preflight before editing.** Confirm that every path and symbol `context.md` cites, and that
+   your slice touches, still exists as described. Record anything that differs in your slice's
+   progress file as a deviation. If the difference touches your slice's **Contracts**, stop.
+3. **Mandatory beats guide.** In `plan.md`, every slice's **Outcome**, **Acceptance**,
+   **Contracts** and **Stop conditions** are mandatory. **Files** is guidance. A slice has no
+   **Verify**; its absence is not a gap.
+4. **Acceptance is shown by CI and the factory's checks.** Each criterion is a statement about the
+   skills' text. The repository's verify command, run in CI and by the factory, and the PR review
+   show it holds. Run the repository's verify procedure before the PR as for any issue; record no
+   per-criterion proof.
+5. **Stop conditions are hard stops.** When one triggers, stop, leave the branch intact, write the
+   blocking question into your progress file with status `blocked`, and report. Do not work around it.
+6. **Do not silently edit the plan.** If the PRD, an ADR or another slice turns out to be wrong,
+   record it as a deviation. If it changes a contract, that is a stop.
+7. **Write your progress file** at `progress/slice-NN.md` (`NN` is the slice number, zero-padded)
+   and commit it in the same PR as the slice. Give it these sections, in order:
+   - **Header:** Status (`in-progress`, `blocked` or `done`), Issue, PR, Executor model if known,
+     Date. `done` is the executor's completion record; the PR's checks are the proof.
+   - **Preflight:** each citation checked, and whether it holds.
+   - **Deviations:** a table of plan said / reality / why / contract affected (y/n).
+   - **Decisions:** choices the plan left open.
+   - **Discoveries:** what the next slice or the retro should know.
+   - **Blocked on:** only when blocked; the question and the stop condition that triggered.
+
+   If this README's Status is `published`, change it to `executing` in the same commit.
+8. **Close the pack when you finish the last slice.** If every other slice's progress file says
+   `done`, add a **Retro** section to this README in the same PR and set **Status** to `done`. An
+   open Human steps entry does not hold this.
+
+A **Human steps** entry is done by a person, alongside the build: it is not a slice, is never
+queued, and never blocks a slice or a merge. This pack has one, H1 in `plan.md`: its own issue,
+labelled `verification` and never `factory`, with no `Plan:` or `Depends on` line.
