@@ -1,0 +1,12 @@
+# Settings for the software factory pack (retroboot/archon-software-factory) on this repo.
+# Anything not set here keeps the pack's default. Every value is a string.
+settings:
+  # Each stage reads the pack's default policy first, then the project file named here;
+  # the project's line wins where they differ.
+  build_policy: .archon/factory/policy/build.md
+  review_policy: .archon/factory/policy/review.md
+  # The backlog drain ranks open issues and asks before ordering its picks.
+  drain: ask
+  # What the drain ranks against: the priorities document the owner's assistant keeps
+  # (the hermes-priorities workflow). It lives on the build machine, outside the repo.
+  drain_policy: /home/chad/.archon/workspaces/retroboot/agent-plugins/state/priorities/priorities.md

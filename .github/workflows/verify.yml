@@ -1,0 +1,24 @@
+name: verify
+
+# Runs the repository's structural checks (docs/verification.md) on every pull request and on
+# main. The command is the loader documented in that file under "Bootstrapping
+# .agent-plugins.json on a fresh checkout", read from there so there is one copy of it.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Structural checks
+        run: |
+          cmd=$(awk '/^## Bootstrapping/ { b = 1; next } b && /^```/ { if (f) exit; f = 1; next } b && f' docs/verification.md)
+          [ -n "$cmd" ] || { echo "no loader found in docs/verification.md"; exit 1; }
+          eval "$cmd"
