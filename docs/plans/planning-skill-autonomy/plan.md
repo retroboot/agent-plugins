@@ -225,10 +225,10 @@ slice, a merge or the pack's close.
 - **S-04.3**
 - **S-04.4**
 - **S-04.5**
-- **4.1** The repository's verify command passes in CI; the review finds the section in `pack-
-  format.md` and both templates, the Publish step with its labels and its warn-and-continue
-  failure, the Resume rows that file a missing entry, and the not-a-slice sentences in `ship-
-  issue` and `pack-mode.md`.
+- **4.1** The repository's verify command passes in CI; the review finds the section in
+  `pack-format.md` and both templates, the Publish step with its labels and its warn-and-continue
+  failure, the Resume rows that file a missing entry, and the not-a-slice sentences in
+  `ship-issue` and `pack-mode.md`.
 
 ### Contracts
 
