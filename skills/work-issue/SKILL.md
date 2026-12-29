@@ -283,11 +283,12 @@ run-and-show-real-output rule, the skip criteria, and the reporting format.
 - Is there anything obviously wrong, missing, or broken?
 - Fix what you find.
 
-**Pack slice (conditional).** Skip this when the issue carries no marker. Also run every command in
-the slice's **Verify** and show its real output, then collect a proof for every acceptance ID and
-example row as **Proofs (Phase 8)** in [`references/pack-mode.md`](references/pack-mode.md) defines
-them. An ID without a proof means the slice is not done: go back to Phase 7. If it cannot hold
-without changing a contract, that is a stop under Phase 7's rules.
+**Pack slice (conditional).** Skip this when the issue carries no marker. If the slice section has
+a `### Verify` heading, you must also run every command in it, even when the procedure above
+skipped, and collect the proofs that **Proofs (Phase 8)** in
+[`references/pack-mode.md`](references/pack-mode.md) defines; a failing command or a missing proof
+leaves the slice not done. If it has no such heading, run no slice Verify and collect no proofs:
+the procedure and self-review above are the local check, and neither absence is a failure.
 
 ---
 
