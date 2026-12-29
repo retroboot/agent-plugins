@@ -3,19 +3,19 @@
 `slice`'s **Re-slice** mode (`SKILL.md` Phase 1). Read it before Phase 2 of any Re-slice, and of a
 Slice at `specified` when `plan.md` already exists.
 
-`plan.md` was approved before, and the plan or the route changed since (for example a re-route, or
-a cold-read finding). Work through every phase as in Slice, against the `plan.md` already there:
+`plan.md` passed its checkpoint before, and the plan or the route changed since (for example a
+re-route, or a cold-read finding). Work through every phase as in Slice, against the `plan.md` already there:
 
 - Never delete it or rewrite it wholesale. Revise it slice by slice, and the traceability table and
   graph with them. Issues are not published yet, so slices may be renumbered.
 - For each revised slice, add one line to the README **Open questions**:
-  `Revised by slice on {date}: plan.md — Slice {N}, {reason}. Awaiting approval at the next checkpoint.`
-  On approval at Phase 5, remove those lines; write "None." if the list is then empty. A stop
+  `Revised by slice on {date}: plan.md — Slice {N}, {reason}. Shown at the next checkpoint.`
+  When Phase 5 passes, remove those lines; write "None." if the list is then empty. A stop
   leaves them in place.
 - Status is not changed by this run (Phase 6).
 
 Slice at `specified` follows the same revision rules when `plan.md` already exists (an earlier
-stopped run), and still sets Status on approval.
+stopped run), and still sets Status when Phase 5 passes.
 
 ## The Planner's `{current}`
 

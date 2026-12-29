@@ -28,8 +28,9 @@ Rules that hold in every phase:
   pack on disk with Status naming the last finished phase, and `planning docs/plans/<slug>` picks it
   up from there.
 - **Each checkpoint lives in the skill that does the phase.** The wrapper sequences the phases and
-  holds only the Route and Approve checkpoints. It writes only the README parts `pack-format.md` §3
-  gives it: the Discover-skip README, the confirmed Type, Size, Modifiers and **Route**, the Bug's
+  holds only Route and Approve, which decide and display rather than ask (`references/gates.md`
+  **Obvious and not obvious**). It writes only the README parts `pack-format.md` §3
+  gives it: the Discover-skip README, the decided Type, Size, Modifiers and **Route**, the Bug's
   **Repro and root cause**, an XL parent's **Child packs**, the `progress/` Read order entry at size
   S, the Issues row, the Status values for Route, a skipped phase, Approve and Publish, and an XL
   parent's closed-child mark, Retro and `done` at **XL close** (`pack-format.md` §3).
@@ -70,7 +71,7 @@ skill's own completion and read only these fields:
 - **`SPEC STOPPED`, `SLICE STOPPED` or `COLD READ STOPPED`:** a stop, not a failure. Do not advance.
   Show the developer the reason the skill gave (its last message before the JSON) and the unchanged
   Status. Files written so far stay on disk. Where the reason asks for a re-route (`slice`: over 12
-  slices, a size mismatch, or a Bug's plan declined), offer **Re-route**; where it asks to revise
+  slices or a size mismatch), offer **Re-route**; where it asks to revise
   the spec (`slice`: a gap, an untouched map step, or a size mismatch), offer **Revise spec** (both
   in `reroute.md`); otherwise end with `Resume: planning {path}`. A `COLD READ STOPPED` round does
   not count as a cold read.
@@ -112,9 +113,9 @@ Read `{path}/README.md`.
 - **Handoff note** (`references/gates.md`, **Handoff**), before everything below: when
   `{path}/handoff.md` holds a `## Spec pending: {Id}` entry, resume at Phase 4, passing its answer
   as `spec`'s request. A `## Gate pending: {file}` entry resumes at the phase that owns its file,
-  whatever the Status: Phase 4 for `context.md`, `prd.md`, `design.md` or a no-prd `README.md`,
-  Phase 5 for `plan.md`. The phase skill re-runs that file's gate, its checkpoint removes the entry,
-  and Status is unchanged.
+  whatever the Status: Phase 4 for `context.md`, `prd.md`, `design.md`, a no-prd `README.md` or a
+  `decisions/` ADR, Phase 5 for `plan.md`. The phase skill re-runs that file's gate (an ADR or
+  `design.md` has none), its checkpoint removes the entry, and Status is unchanged.
 - **XL parent:** when the Size row starts with `XL` and Status is `routed` or later, show **Child
   packs** with each child's Status (from its README, `closed` for a row marked
   `(closed, not planned)`, or `not started`). This comes before the table, so a pack re-routed to XL
@@ -163,22 +164,25 @@ Display: `Pack: {path} | Status: {status} | Resuming at: {phase}`, or for new in
 ## Phase 2 — Discover
 
 **Discover skip (6.4).** When the input already states the problem, the outcome wanted and the
-scope — for example an issue with acceptance criteria — ask once: **Skip discovery?**
+scope — for example an issue with acceptance criteria — skip discovery without asking: the input
+settles it (`references/gates.md` **Obvious and not obvious**). Display
+`Discovery skipped: {reason}`, and write the README yourself, without loading `brainstorm`:
 
-- **Yes:** write the README yourself, and do not load `brainstorm`:
-  1. Propose a kebab-case slug from the topic. List `docs/plans/`; if the folder exists, append `-2`
-     (or the next free number).
-  2. Read `templates/README.md`. Run `git config user.name` for Owner and `date +%F` for Opened.
-  3. Write `docs/plans/{slug}/README.md` from the template, in its section order: the title line;
-     the header with Status `discovered`, Type, Size and Modifiers `not yet routed`, Issues
-     `not yet published`, Owner and Opened; **Brief** from the input (the problem, the outcome and
-     the scope, citing each issue ref); a **Route** section holding only `Not yet routed.`;
-     **Read order** item 1 only; **How to execute this pack** verbatim with `<slug>` replaced;
-     **Open questions** from the input, or "None."; **Retro** unchanged. Delete **Ruled out** and
-     **Key insights** (Discover was skipped), and **Child packs**, **Question**, **Repro and root
-     cause** and **Slice** (later phases add them). Remove every `_Guidance:` line.
-  4. Display `Pack written: docs/plans/{slug}/README.md (Status: discovered)` and go to Phase 3.
-- **No**, or the input does not state all three: load `brainstorm` below.
+1. Derive a kebab-case slug from the topic. List `docs/plans/`; if the folder exists, append `-2`
+   (or the next free number).
+2. Read `templates/README.md`. Run `git config user.name` for Owner and `date +%F` for Opened.
+3. Write `docs/plans/{slug}/README.md` from the template, in its section order: the title line;
+   the header with Status `discovered`, Type, Size and Modifiers `not yet routed`, Issues
+   `not yet published`, Owner and Opened; **Brief** from the input (the problem, the outcome and
+   the scope, citing each issue ref, closing with `Discovery skipped: {reason}.`); a **Route**
+   section holding only `Not yet routed.`; **Read order** item 1 only; **How to execute this
+   pack** verbatim with `<slug>` replaced; **Open questions** from the input, or "None.";
+   **Retro** unchanged. Delete **Ruled out** and **Key insights** (Discover was skipped), and
+   **Child packs**, **Question**, **Repro and root cause** and **Slice** (later phases add them).
+   Remove every `_Guidance:` line.
+4. Display `Pack written: docs/plans/{slug}/README.md (Status: discovered)` and go to Phase 3.
+
+When the input does not state all three, load `brainstorm` below; it asks what is missing.
 
 **Brainstorm.** Load the `brainstorm` skill with the topic, and the fetched issue text when there is
 some. It holds its own conversation and asks keep or discard. Read its result (above):
@@ -195,21 +199,25 @@ some. It holds its own conversation and asks keep or discard. Read its result (a
 ## Phase 3 — Route
 
 **Checkpoint (held here).** Read the README header and **Route** section, `pack-format.md` §2, and
-brainstorm's proposed route if there is one. Propose each part with a one-line reason (S-09.1):
+brainstorm's proposed route if there is one. Decide each part with a one-line reason (S-09.1), by
+`references/gates.md` **Obvious and not obvious**:
 
 - **Type:** one of Change, Bug, Spike, Feature, Refactor, Migration, Greenfield or Rewrite.
 - **Size:** S, M, L or XL, from the size table. A Change is always S; a Spike is `n/a`.
 - **Modifiers:** zero or more of data, integration, performance, security, ui, observability,
-  public-api and infra. "No modifiers" is valid, with its reason.
-- **Slug:** the folder's current name. The developer may change it.
+  public-api and infra, `ui` as `references/ux-checklist.md` **When to Apply** says. "No
+  modifiers" is valid, with its reason.
+- **Slug:** the folder's current name, with its reason. Rename it only on a collision
+  (`pack-format.md` §1) or when the name clearly does not fit the topic. The developer may still
+  ask for a rename later.
 
 Then, by route:
 
-- **Bug with an unknown cause (S-09.2):** recommend running `debug` before specifying. On yes, load
-  the `debug` skill with the symptom; if it is not among the session's skills, tell the developer to
-  run it and resume with `planning {path}`, then stop with Status unchanged. Keep its root-cause
-  report for the README.
-- **XL (S-09.4):** propose splitting into child packs, `docs/plans/{slug}-{part}/`, one per
+- **Bug with an unknown cause (S-09.2):** load the `debug` skill with the symptom before
+  specifying, when it is among the session's skills, and keep its root-cause report for the
+  README. When it is not, tell the developer to run it and resume with `planning {path}`, then stop
+  with Status unchanged.
+- **XL (S-09.4):** decide the split into child packs, `docs/plans/{slug}-{part}/`, one per
   subsystem or independent outcome, each sized M or L, with its order and dependencies. Never one
   pack with more than 12 slices.
 - **Not routed (S-09.3):** if routing shows a batch of independent small items, say so as Phase 1
@@ -220,22 +228,24 @@ Route
   Type:      {type} — {reason}
   Size:      {size} — {reason}
   Modifiers: {modifiers or "none"} — {reason}
-  Slug:      {slug}
-  {Bug: debug recommended — {yes/no}. XL: child packs — {order. slug: covers}}
+  Slug:      {slug} — {reason}
+  {Bug: debug — {run | not available}. XL: child packs — {order. slug: covers}}
 ```
 
-Ask: **confirm**, **change** or **stop**. Change revises the proposal and shows it again. Stop
-leaves the README as it is (S-02.3).
+A route part that is not obvious is asked once under this display, with its alternatives and a
+recommendation (`gates.md` **Checkpoint batch**): the developer answers or stops. A stop leaves the
+README as it is, at Status `discovered`, so a resume returns here with the same question (S-02.3).
+Otherwise go on without asking.
 
-**On confirm**, edit the README in place:
+**Then** edit the README in place:
 
 1. **Slug changed:** the pack is untracked, so rename the folder with
    `mv docs/plans/{old} docs/plans/{new}`, then replace `{old}` with `{new}` in the README's **How
    to execute this pack** rule 1.
 2. **Header:** Type; Size as `S — 1 slice`, `M — 2–6 slices`, `L — 7–12 slices`,
    `XL — {n} child packs`, or `n/a` for a Spike; Modifiers, or `none`.
-3. **Route section:** replace it with one bullet each for type, size and modifiers, with its reason.
-   Remove the line `Proposed by brainstorm; not yet confirmed.`, and `Not yet routed.`
+3. **Route section:** replace it with one bullet each for type, size, modifiers and slug, with its
+   reason. Remove the line `Proposed by brainstorm; not yet confirmed.`, and `Not yet routed.`
 4. **Bug:** write **Repro and root cause** from `templates/README.md`, in template order (after Brief
    and any Question; before Slice and Route): the steps to reproduce, expected versus actual, and the
    root cause, folding in the `debug` report when one was run.
@@ -255,10 +265,10 @@ and its README is committed with the first child's pack PR (Phase 8).
 ## Phase 4 — Specify
 
 Load the `spec` skill with `docs/plans/{slug}` (with `: {request}` from a `Spec pending` line or
-`handoff.md` entry). It holds the acceptance, ADR and design checkpoints and sets `specified` on
-approval. Read its result:
+`handoff.md` entry). It holds the acceptance, ADR and design checkpoints and sets `specified` when
+they pass. Read its result:
 `SPEC COMPLETE` with the expected `pack_status` goes on, after removing any `Spec pending after …`
-line from **Open questions**; a stop is handled as above (S-02.3.e1: a rejected PRD checkpoint
+line from **Open questions**; a stop is handled as above (S-02.3.e1: a stop at the PRD checkpoint
 leaves `prd.md` on disk and Status `routed`).
 
 **Size S (Change included):** `spec` writes the README's single **Slice**. Nothing else is needed
@@ -273,10 +283,10 @@ A Spike skips Slice, Cold read, Approve and Publish for itself (S-03.5).
    issues.
 2. **Spike outcome** (resume at `specified`). If `decisions/` already holds an `accepted` outcome
    ADR, go to step 3 without loading `spec`. Otherwise load `spec` again; it writes the outcome as
-   the next ADR (`proposed` ones are approved at its checkpoint). Go on only on `SPEC COMPLETE`.
+   the next ADR (a `proposed` one is asked at its checkpoint). Go on only on `SPEC COMPLETE`.
 3. **Offer a re-route** of the same pack, naming the type the outcome suggests (for example "use
    library X" suggests a Feature).
-   - **Re-route:** run the Phase 3 checkpoint for the new type, then set Status `routed` (the one
+   - **Re-route:** run Phase 3 for the new type, then set Status `routed` (the one
      lowering allowed). The Question section and the ADR stay, the ADR unedited (`pack-format.md`
      §1, Lifecycle). Continue at Phase 4.
    - **No re-route:** set Status `done` and display the outcome ADR. The pack is not published; say
@@ -290,7 +300,7 @@ A Spike skips Slice, Cold read, Approve and Publish for itself (S-03.5).
 entry to the README **Read order**, renumbering it. Go to Phase 6.
 
 Otherwise load the `slice` skill with `docs/plans/{slug}`. It holds the slice checkpoint and sets
-`sliced` on approval (a Re-slice leaves Status unchanged). On any `SLICE COMPLETE` with the
+`sliced` when it passes (a Re-slice leaves Status unchanged). On any `SLICE COMPLETE` with the
 expected `pack_status`, update the README Size row to `{size} — {slices} slices` and remove any
 `Re-slice pending after …` line from **Open questions**. A stop is handled as above; `slices` over
 12 means the draft needs child packs, so offer a re-route to XL (S-09.4).
@@ -327,16 +337,15 @@ refuse each of them, naming every entry:
 
 ## Phase 7 — Approve
 
-**Checkpoint (held here).** Publish needs Status `reviewed` (or `approved` after a re-read) and
-the Phase 6 gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README
-**Slice**, and show:
+**Held here.** Publish needs Status `reviewed` (or `approved` after a re-read) and the Phase 6
+gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README **Slice**, and show:
 
 ```text
 Approve for publish: docs/plans/{slug}
   {Epic: {title} — labels {labels}}          (only when an epic applies; publish.md)
   1. {issue title} — labels {labels} — depends on: none
   2. {issue title} — labels {labels} — depends on: Slice 1
-Ready to create {n} issue(s){ + 1 epic} in {tracker}, then open the pack PR.
+Creating {n} issue(s){ + 1 epic} in {tracker}, then the pack PR.
 ```
 
 - **Issue title:** `{pack title} — Slice {N}: {slice name}`; at size S, the pack title. Drop any
@@ -349,12 +358,10 @@ Ready to create {n} issue(s){ + 1 epic} in {tracker}, then open the pack PR.
   slice is larger).
 - **Epic:** as `publish.md` **Epic** says.
 
-Ask: **approve**, **change**, **re-slice**, **revise spec**, **re-route** or **stop**.
-
-- **Approve:** set Status `approved` (from `reviewed`). Go to Phase 8.
-- **Change:** revise titles, labels or the epic, and show this again. Nothing in the pack changes.
-- **Re-slice**, **revise spec** or **re-route:** run that step (`reroute.md`), which returns here.
-- **Stop:** Status is unchanged.
+Display it, and ask nothing: every not-obvious choice was answered at its own checkpoint
+(`references/gates.md` **Obvious and not obvious**), and the Phase 6 gate has run. At `reviewed`,
+set Status `approved`; at `approved` (a re-read), leave it. Go to Phase 8. The pack PR is where the
+person who reviews plans reads it.
 
 ---
 

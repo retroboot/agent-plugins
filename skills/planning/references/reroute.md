@@ -11,9 +11,9 @@ the right phase (`SKILL.md` Phase 1, **Resume**).
 
 | Step | Offered |
 |---|---|
-| Re-route | The Route checkpoint (Phase 3), Approve (Phase 7), after a `STOPPED` result that asks for one, and after a `COLD READ BLOCKED` whose Resolution names one |
-| Re-slice | Approve, and after a `COLD READ BLOCKED` whose Resolution names one |
-| Revise spec | Approve, after a `SLICE STOPPED` that asks for it, and after a `COLD READ BLOCKED` whose Resolution names one |
+| Re-route | After a `STOPPED` result that asks for one, and after a `COLD READ BLOCKED` whose Resolution names one |
+| Re-slice | After a `COLD READ BLOCKED` whose Resolution names one |
+| Revise spec | After a `SLICE STOPPED` that asks for it, and after a `COLD READ BLOCKED` whose Resolution names one |
 
 On a resume, do not offer one. The developer may still ask for one by name, as
 `planning docs/plans/<slug> {re-route | re-slice | revise spec}` (Phase 1). That works at Status
@@ -55,9 +55,9 @@ is read by the Phase 6 gate. A re-route to XL writes none of them: it stops at *
 
 ## Re-route
 
-A route can grow at any checkpoint, including the wrapper's own Route checkpoint (S-03.4).
+A route can grow at any checkpoint, including the wrapper's own Route (S-03.4).
 
-1. Run the Phase 3 checkpoint again with the new Type, Size and Modifiers, each with its reason.
+1. Run Phase 3 again with the new Type, Size and Modifiers, each with its reason.
    Never delete a pack file or rewrite one wholesale. Status stays where it is, except a Spike
    re-route, which sets `routed` (Phase 4).
 2. In one README edit, rewrite the header rows and the **Route** section as Phase 3 does, add the
@@ -82,7 +82,7 @@ The route and the spec hold, but the plan does not.
 ## Revise spec
 
 The route holds but the spec does not: a criterion `slice` cannot place, a Story map step no slice
-touches, or a size mismatch the prd explains. The Route checkpoint does not run: Type, Size,
+touches, or a size mismatch the prd explains. Route does not run: Type, Size,
 Modifiers, **Route** and Status stay as they are.
 
 1. Ask what to revise, in one line. Write the pending lines (above).

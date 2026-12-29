@@ -122,9 +122,9 @@ wrap it in a fence.
 
 ## Open points
 A table: Id | Question | Options | Blocking (yes/no). One row per point the file could not
-settle from the pack and the repository: a choice only the developer can make, or a claim you
-could not check. Number the ids D{letter}1, D{letter}2 …. Write "None." under the heading when
-there are none.
+settle from the pack and the repository: a choice the pack and the repository do not settle, or
+a claim you could not check. In Options, put your recommended option first, marked (recommended).
+Number the ids D{letter}1, D{letter}2 …. Write "None." under the heading when there are none.
 ```
 
 The marker lines are not a fence, so the file's own `bash` and `mermaid` fences pass through
@@ -148,8 +148,8 @@ incomplete draft, the Facilitator drafts the file itself by the card, and the dr
 An accepted draft: write the text between the markers to `{path}/{file}`, over whatever is there,
 with its Read order entry as the phase skill says. Triage each open point as **Triage** says for a
 finding. A non-blocking one the Facilitator settles in the file and lists at the checkpoint that
-shows it; a blocking or developer-only one is held for its stage's checkpoint, which lists it, with
-its Id, alongside that checkpoint's content.
+shows it; a blocking one is held for its stage's checkpoint, which classifies it by `../gates.md`
+**Obvious and not obvious** and lists it, with its Id, alongside that checkpoint's content.
 
 ## Drafting lines
 
@@ -256,8 +256,7 @@ Class every finding of the complete reports with the cold read's blocking test: 
 **Blocking** when the executor could not build the slice correctly without it. A role's `blocking`
 column is its own call; the Facilitator may re-class a finding only with a reason recorded in its
 Resolution, as `cold-read` Phase 4 does for a reader. Mark a blocking finding **developer-only**
-on the same rule as `cold-read` Phase 4: a product decision, or confirming, changing or reversing
-an ADR.
+when it is not obvious (`../gates.md` **Obvious and not obvious**).
 
 ## No subagent tool
 

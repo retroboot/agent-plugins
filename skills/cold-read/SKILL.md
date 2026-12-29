@@ -89,6 +89,8 @@ thinks through the pack as a whole.
 When `cold-read.md` exists, read only its header table and the first paragraph of each
 `## Round N` section, for the round count so far and the slices each round covered. Do not read
 the earlier questions now — what the next reader is asked must not lean on what the last one found.
+The one exception is `references/panel.md` **Collect**, which takes the last round's unanswered
+developer-only rows back to the developer, never into a reader's prompt.
 
 Display: `Pack: {path} | Status: {status} | Mode: {mode} | Slices: {count} | Earlier rounds: {n}`.
 
@@ -138,9 +140,10 @@ is that layout, not a finding.
 
 Every finding is a blocking item, recorded in the coming round's Questions table as an author
 finding, Id `A1`, `A2` …, so the round shows it. Fix it now, unless the mode is Record only or the
-fix is developer-only — one that changes what a criterion means, or drops one; hold those for
-Phase 5. A **held** finding is not excepted from the pass rule: it counts as Blocking for this
-round even if Phase 5 fixes it, because no reader has seen the fix.
+fix is developer-only: one that changes what a criterion means, or drops one, when it is not
+obvious (`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Obvious and not obvious**); hold
+those for Phase 5. A **held** finding is not excepted from the pass rule: it counts as Blocking for
+this round even if Phase 5 fixes it, because no reader has seen the fix.
 
 ### Review panel
 
@@ -241,9 +244,11 @@ Now read the earlier rounds in `cold-read.md` in full, and class every item in t
 | Author finding from Phase 2 (`A…`) | **Blocking**; already fixed, unless held in Phase 2 |
 | Panel finding from Phase 2 (`P…`) | As triaged in Phase 2 (`references/panel.md`): a blocking one is already fixed unless held; a non-blocking one keeps its Resolution |
 
-Then mark each blocking item **developer-only** when only the developer can answer it: a product
-decision (scope, a goal or non-goal, what a user sees), or confirming, changing or reversing an
-ADR. Everything else is the author's to fix.
+Then mark each blocking item **developer-only** when it is not obvious
+(`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Obvious and not obvious**). Everything else
+is the author's to fix, recording the decision and its reason in the Resolution. Confirming an
+author ADR that changes neither goal, scope nor what a user sees is the author's fix, applied in
+**Fix the pack**.
 
 **Trace each question and contradiction to a Role**, the checklist it belongs to: `fact` (Fact-checker, F), `test` (Test
 engineer, V), `editor` (Editor, E) or `trust` (Trust reviewer, T), when a line of that role card's
@@ -261,16 +266,16 @@ traced the same way (`fact` when the Fact-checker's F1 would have caught it).
 **Stop condition.** Developer-only questions are asked after the sibling scan, before any fix and
 before any further round — never carried into the next round in the hope a reader settles it. Run
 the **Sibling scan**, then send the round's **Developer batch** (`references/panel.md`
-**Collect**), each item with its wording, the file, and the options the pack leaves open. A panel
-item the developer deferred earlier in this run is not asked again: it stays **Not answered**, so
-the run ends after this round. Then, item by item:
+**Collect**), each item with its wording, the file, its real alternatives and
+`Recommended: {option} — {reason}`. An item left unanswered earlier in this run is not asked again:
+it stays **Not answered**, so the run ends after this round. Then, item by item:
 
 - **Answered:** resolve it as below, recording the developer's answer and date in the Resolution.
   A `proposed` ADR the developer confirms becomes `accepted (developer, {date})`, and its Proposed
   by line gains `; accepted by the developer in cold-read round {N}`. If it amends or supersedes an
   accepted ADR, append that ADR's Status clause now (pack-format §1). An already accepted ADR the
   developer confirms is left unchanged; the Resolution records the confirmation.
-- **Not answered** (the developer defers it or stops): it remains blocking. Record the round, then
+- **Not answered** (the developer stops): it remains blocking. Record the round, then
   go to Phase 6 without dispatching another round. The run ends `COLD READ BLOCKED`.
 
 ### Fix the pack
@@ -285,6 +290,10 @@ the first fix, take the snapshot in `references/panel.md` **Re-check**.
   in its restatement is the next round's blocker.
 - **Non-blocking:** adopt the reader's default when it is right, writing it into the pack, or record
   why the pack stands as it is. Either way the Resolution says which.
+- **An obvious `proposed` ADR** (Phase 4): rewrite its Status to `accepted` and its Proposed by
+  to `author (<skill>); decided as obvious: {reason}`, keeping the skill that wrote it, with the
+  Resolution naming this round. If it amends or supersedes an accepted ADR, append that ADR's Status
+  clause now (`pack-format.md` §1, Lifecycle).
 - **Never edit an accepted ADR** (`pack-format.md` §1, Lifecycle). An answer that changes or
   reverses one is a new ADR from the `adr.md` template, numbered after the highest in `decisions/`,
   its Context naming the old ADR. It records the developer's answer, so it is written accepted:

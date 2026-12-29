@@ -12,12 +12,13 @@ fence (see [`pack-format.md`](pack-format.md) §6). Wireframes are layout, not m
 
 ## When to Apply
 
-Propose the `ui` modifier at Route when the work changes what a user sees or touches. Signals in
-the input include:
+Add the `ui` modifier at Route when the work changes what a user sees or touches, and write that
+reason in its Route bullet. Ask it at Route only when it is not obvious (`gates.md` **Obvious and
+not obvious**). Signals in the input include:
 
 `UI`, `UX`, `frontend`, `page`, `screen`, `component`, `dashboard`, `form`, `modal`, `button`, `design`, `layout`, `responsive`, `user interface`, `view`, `widget`, `panel`, `sidebar`, `navigation`, `nav`, `menu`, `dialog`, `tooltip`, `animation`, `style`, `theme`, `color`, `icon`
 
-The developer confirms the modifier; a keyword alone never adds it.
+A keyword alone never adds it.
 
 ---
 

@@ -34,8 +34,8 @@ What `context.md` needs beyond the phase's own rules:
   has none.
 - **S2** Open each line you cite in `{tree}` before you cite it, and cite it by its path relative to
   `{tree}`, never by `{tree}` itself.
-- **S3** A claim that rests on a value nothing in the repository fixes, which only the developer can
-  choose, is an open point, not a citation.
+- **S3** A claim that rests on a value nothing in the repository fixes is an open point with a
+  recommended option, not a citation.
 - **S4** A citation that changes the meaning of the Brief (the code already does what it asks, or
   cannot) is kept, and raised as a blocking open point.
 

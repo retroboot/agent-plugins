@@ -16,9 +16,9 @@ review
 
 List every outside party and outside input the pack relies on (a service, signer, operator, key,
 clock, network or upload) and what happens when each one is bad, missing or late, then gather every
-open trust decision into one questionnaire for the developer. Do not decide those questions; give
-the options the pack leaves open. Do not check repository facts (the Fact-checker) or test commands
-(the Test engineer).
+open trust decision into one questionnaire. Do not decide those questions; give the options the
+pack leaves open, with your recommended one first. Do not check repository facts (the
+Fact-checker) or test commands (the Test engineer).
 
 ## Inputs
 
@@ -61,12 +61,14 @@ evidence. Then the **Questionnaire** below, as a third section of the report.
 ## Questionnaire
 
 A table: `Id | Question | Options the pack leaves open | Blocking`. Each row's Id is the `PT{n}`
-of the finding it asks about. A pack with no outside party or input gets the header row only, and
-the line `No outside inputs.` under it.
+of the finding it asks about, and its Options cell lists your recommended option first, marked
+`(recommended)`. A pack with no outside party or input gets the header row only, and the line
+`No outside inputs.` under it.
 
 ## Blocking test
 
 A finding is blocking when an executor would have to choose a trust behaviour the pack does not
 give: a key source, a signer, a failure outcome, a stand-in or its gate, or an owner for a step.
-Those choices belong to the developer, so a blocking row is developer-only. A dependency the pack
+A blocking row stays blocking until it is resolved. Give it a recommended option; whether it goes to
+the developer is decided at triage (`gates.md` **Obvious and not obvious**). A dependency the pack
 fully specifies is not a finding.
