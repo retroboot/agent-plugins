@@ -5,6 +5,10 @@ settings:
   # the project's line wins where they differ.
   build_policy: .archon/factory/policy/build.md
   review_policy: .archon/factory/policy/review.md
+  # Which ready changes merge without asking the owner, and the gate acting on it
+  # (shadow would only report what it would have done).
+  land_policy: .archon/factory/policy/land.md
+  land_gate: policy
   # The backlog drain ranks open issues and asks before ordering its picks.
   drain: ask
   # What the drain ranks against: the priorities document the owner's assistant keeps
