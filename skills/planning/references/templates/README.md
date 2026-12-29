@@ -50,7 +50,8 @@ root cause, folding in the `debug` report if one was run._
 ## Slice
 
 _Size S only; delete at M and larger, where `plan.md` holds the slices. `spec` writes this section.
-It is the pack's single slice, and its issue carries `Slice: 1`._
+It is the pack's single slice, and its issue carries `Slice: 1`. Outcome, Acceptance, Contracts and
+Stop conditions are mandatory; Pattern to follow, Suggested path and Files are guide._
 
 Issue: # · Depends on: none
 
@@ -82,11 +83,6 @@ invariants). Write "None new." when there are none._
 
 - Stop if a contract this slice depends on has drifted from `context.md` (preflight).
 - _Guidance: add one "Stop if …" bullet per situation the executor must not improvise through._
-
-### Verify
-
-_Guidance: exact commands in a `bash` fence, each with its expected output, then the dry-run
-scenarios for behavioural criteria._
 
 ### Pattern to follow
 
@@ -129,19 +125,22 @@ These rules are the same in every pack. They live here so an executor needs noth
 folder and the repository.
 
 1. **Work one slice at a time.** A slice is one issue and one PR. Its issue body carries a line
-   `Plan: docs/plans/<slug> · Slice: N`.
+   `Plan: docs/plans/<slug> · Slice: N`. It is proven by CI and the factory's checks on its PR,
+   which merge waits on.
 2. **Preflight before editing.** Confirm that every path and symbol `context.md` cites, and that
    your slice touches, still exists as described. Record anything that differs in your slice's
    progress file as a deviation. If the difference touches your slice's **Contracts**, stop.
-3. **Mandatory beats guide.** In `plan.md`, every slice's **Outcome**, **Acceptance**,
-   **Contracts**, **Stop conditions** and **Verify** are mandatory. **Pattern to follow**,
-   **Suggested path** and **Files** are guidance. You may leave the suggested path if every
+3. **Mandatory beats guide.** In `plan.md` (or this README's **Slice** at size S), every slice's
+   **Outcome**, **Acceptance**, **Contracts** and **Stop conditions** are mandatory. **Pattern to
+   follow**, **Suggested path** and **Files** are guidance. You may leave the suggested path if every
    mandatory item still holds. Record why in your progress file.
-4. **Trace acceptance.** Every acceptance criterion ID in your slice (for example `S-04.2`), and
-   every example row under it in the PRD's **Rules and examples** (for example `S-04.3.e1`), must be
-   shown to hold. Use a test that names the ID or, where the repo has no test runner, a verification
-   step recorded against the ID in your progress file. Follow the levels in the design's **Test
-   strategy**.
+4. **Acceptance is shown by CI and the factory's checks.** Every acceptance criterion ID in your
+   slice (for example `S-04.2`), and every example row under it in the PRD's **Rules and examples**
+   (for example `S-04.3.e1`), is shown to hold by a test or check that runs in CI or the factory's
+   checks on your PR: an existing one where it already covers the criterion, a new or changed one in
+   this PR where none does. Where the pack has a `design.md`, use the levels in its **Test
+   strategy**. Run the repository's verify procedure before the PR as for any issue; record no
+   per-criterion proof.
 5. **Stop conditions are hard stops.** When one triggers, stop, leave the branch intact, write the
    blocking question into your progress file with status `blocked`, and report. Do not work around it.
 6. **Do not silently edit the plan.** If the PRD, an ADR, `design.md` or another slice turns out to
@@ -149,9 +148,8 @@ folder and the repository.
 7. **Write your progress file** at `progress/slice-NN.md` (`NN` is the slice number, zero-padded)
    and commit it in the same PR as the slice. Give it these sections, in order:
    - **Header:** Status (`in-progress`, `blocked` or `done`), Issue, PR, Executor model if known,
-     Date.
+     Date. `done` is the executor's completion record; the PR's checks are the proof.
    - **Preflight:** each citation checked, and whether it holds.
-   - **Acceptance:** each criterion ID and example ID, and how it was shown.
    - **Deviations:** a table of plan said / reality / why / contract affected (y/n).
    - **Decisions:** choices the plan left open.
    - **Discoveries:** what the next slice or the retro should know.

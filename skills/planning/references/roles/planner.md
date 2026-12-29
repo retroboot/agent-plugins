@@ -35,8 +35,8 @@ What `plan.md` needs beyond the phases' own rules:
 
 - **L1** Every contract, stop condition and pattern a slice states cites its source: a `design.md`
   or `context.md` section, or a `path:line` opened in `{tree}`.
-- **L2** Every slice's Verify proves its Outcome on that slice's own merge, with no step that needs
-  a later slice.
+- **L2** Every slice's Outcome is proven by CI and the factory's checks on that slice's own merge,
+  with no step that needs a later slice or a person.
 - **L3** A choice the spec leaves open that changes how the work is split, such as an order or a
   boundary between two slices, which only the developer can make, is an open point.
 - **L4** A criterion no slice can deliver, or a spec rule the slices cannot meet as written, is a

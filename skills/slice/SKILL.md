@@ -23,7 +23,8 @@ Rules that hold in every phase:
 
 - **No code.** No slice contains implementation code. Contracts are tables, behaviour is prose or
   Given/When/Then, patterns are `path:line` pointers, and every fence is tagged `bash`, `sh`,
-  `mermaid` or `text` (`pack-format.md` §6). Shell commands belong only in Verify.
+  `mermaid` or `text` (`pack-format.md` §6). No file holds a command for a slice to run: CI and the
+  factory's checks prove a slice.
 - **Template.** Write `plan.md` from the template, keeping its section order. Delete an optional
   section that does not apply, never leave one empty, and remove every `_Guidance:` line the content
   replaced.
@@ -88,9 +89,9 @@ exists) and the Planner's `{current}`.
 ### Read the specification
 
 Read every spec file the pack holds, in the README Read order: `prd.md` (stories, criteria, Story
-map, Rules and examples, Failure modes, NFRs), `context.md` (citations and verify commands),
-`decisions/`, `design.md` (contracts, modifier sections, Test strategy, Pre-mortem, rollback and
-cutover), `inventory.md` and `ux.md`.
+map, Rules and examples, Failure modes, NFRs), `context.md` (citations, and what CI and the
+factory's checks run), `decisions/`, `design.md` (contracts, modifier sections, Test strategy,
+Pre-mortem, rollback and cutover), `inventory.md` and `ux.md`.
 
 List every PRD criterion ID — each bold `S-NN.k` that opens a criterion in `prd.md`:
 
@@ -129,7 +130,7 @@ the pack size L. Estimate each slice's label. Split a slice when it is `size:xl`
 - covers stories from more than one step of the Story map with no shared outcome;
 - changes more than one component that could each merge on its own;
 - needs more than one rollback, or more than one migration step;
-- has a Verify that would prove unrelated things.
+- has Acceptance criteria that would prove unrelated things.
 
 Split along an observable result, so each part still has an Outcome of its own. Re-estimate the parts.
 
@@ -139,16 +140,16 @@ Split along an observable result, so each part still has an Outcome of its own. 
   IDs it satisfies; a criterion split across slices says in each which side that slice proves, as
   "**S-04.3** (author side): …". Its example rows follow it, so they are not listed separately.
 - **Local criteria** `N.k` cover what the slice needs beyond the PRD (for example "the skill is
-  registered"). A behavioural one uses Given/When/Then; a structural one may be a plain statement
-  whose proof is a Verify command.
+  registered"). A behavioural one uses Given/When/Then; a structural one may be a plain statement;
+  neither names a command.
 - **Contracts:** each interface the slice creates or changes, as a table or a reference to a
   `design.md` table. A contract several slices use goes once in a **Shared contract** section.
 - **Pre-mortem:** each item in `design.md` that maps to "stop condition in the slice that …"
   becomes a "Stop if …" bullet in the slice that does that thing.
 - **Modifiers:** follow the order the modifier sections set — a `data` change's expand/contract
   steps and deploy order, an `infra` rollout order — one step per slice where they must ship apart.
-- **Test strategy:** each slice's Verify proves its criteria and their example rows at the level
-  `design.md` names for each row.
+- **Test strategy:** each slice's criteria and their example rows are shown by tests or checks in
+  CI or the factory's checks, at the level `design.md` names for each row.
 - **Inventory (Migration):** every usage site is covered by a slice.
 
 ### By type (4.2)
@@ -164,7 +165,7 @@ Split along an observable result, so each part still has an Outcome of its own. 
 
 ### Each slice holds
 
-The slice contract, `pack-format.md` §4, with the eight headings in order:
+The slice contract, `pack-format.md` §4, with the seven headings in order:
 
 - **Header line:** `Issue: # · Depends on: {Slice N, … or none} · Stories: {S-NN, …} · Map: {steps}`.
   The issue number stays `#` for Publish to fill. `Map:` is present only when the prd has a Story
@@ -177,9 +178,6 @@ The slice contract, `pack-format.md` §4, with the eight headings in order:
   no interface; the Rollback line for Migration and Rewrite.
 - **Stop conditions** (mandatory): keep the template's preflight bullet; add one per situation the
   executor must not improvise through, including each pre-mortem item carried here.
-- **Verify** (mandatory): exact commands in a `bash` fence, taken from `context.md` §4 or the repo,
-  each with its expected output; then the dry-run scenarios for behavioural criteria, each naming
-  the IDs it proves.
 - **Pattern to follow** (guide): `path:line` of existing work to imitate, from `context.md`, or
   opened and read in this run. A greenfield slice cites the ADR that chose the pattern.
 - **Suggested path** (guide): opens with the template's line
@@ -240,11 +238,11 @@ Renaming or moving either command, or this section, silently breaks that check: 
 Before the checkpoint, check the draft on disk. A draft that fails any check is rejected: fix it and
 check again. Never show a failing draft as ready.
 
-**Headings (S-04.2).** Every slice has the eight headings, exactly and in order. This prints
+**Headings (S-04.2).** Every slice has the seven headings, exactly and in order. This prints
 each slice whose headings differ, with the headings it has; expected no output:
 
 ```bash
-awk -v want="Outcome|Acceptance|Contracts|Stop conditions|Verify|Pattern to follow|Suggested path|Files" '
+awk -v want="Outcome|Acceptance|Contracts|Stop conditions|Pattern to follow|Suggested path|Files" '
   function chk() { if (got != want) print s ": headings " got }
   /^## / { if (s) chk(); s = ""; got = "" }
   /^## Slice / { s = $0 }
@@ -275,9 +273,10 @@ awk 'FNR == 1 { if (open) print f ": fence unclosed"; open = 0; f = FILENAME }
   END { if (open) print f ": fence unclosed" }' docs/plans/{slug}/plan.md
 ```
 
-Then read each fence: a `bash` or `sh` fence sits under a Verify heading and holds only commands,
-`mermaid` holds a diagram, `text` a tree or layout. Code in any language is rejected, whatever its
-tag — move what it meant into a contract table, a Given/When/Then, or a `path:line` pointer.
+Then read each fence: a `bash` or `sh` fence holds only shell commands, none of them a step for the
+executor to run, `mermaid` holds a diagram, `text` a tree or layout. Code in any language is
+rejected, whatever its tag — move what it meant into a contract table, a Given/When/Then, or a
+`path:line` pointer.
 
 **Trace (S-04.4).** Only a bold criterion ID counts as listing it; a mention such as "like
 S-05.3.e1" in prose does not. The first command prints each PRD criterion no slice's Acceptance

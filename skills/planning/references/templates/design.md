@@ -44,11 +44,12 @@ flow._
 ## 6. Test strategy
 
 _Always with a design. Guidance: the levels used, what each proves, and the fixtures. Then state the
-level each example row in the PRD is proven at; the slice that owns a criterion proves its rows._
+level each example row in the PRD is proven at; the slice that owns a criterion proves its rows. Every level runs in CI or the factory's checks; none
+is run by hand._
 
 | Level | Proves | How | Fixtures and test data |
 |---|---|---|---|
-| <unit \| integration \| e2e \| structural \| dry run> | <what> | <command or method> | <fixtures> |
+| <unit \| integration \| e2e \| structural \| review> | <what> | <test or check, and the CI job or factory check that runs it> | <fixtures> |
 
 ## 7. Risks
 

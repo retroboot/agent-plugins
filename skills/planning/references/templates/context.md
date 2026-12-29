@@ -26,8 +26,8 @@ _Guidance: existing helpers, patterns and conventions the slices should follow, 
 
 ## 4. How verification works here
 
-_Guidance: the exact commands that run tests, lint and any structural checks, their expected
-output, and how a behavioural criterion is proven when there is no test for it._
+_Guidance: what CI and the factory's checks run on a pull request (tests, lint, structural checks,
+review) and where each is defined, with `path:line`._
 
 ## 5. Glossary
 

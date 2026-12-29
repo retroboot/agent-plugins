@@ -85,7 +85,7 @@ R = required, O = optional (write it only when it has real content), blank = abs
 
 | Type | README | prd | context | design | decisions | inventory | plan | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Change | R | | | | O | | | README carries acceptance criteria and Verify; always size S |
+| Change | R | | | | O | | | README carries acceptance criteria and the Slice; always size S |
 | Bug | R | R at M+ | R | O | O | | O | README carries repro and root cause (from `debug` if run). Regression rules and examples live in the README at S, in the prd at M+ |
 | Spike | R | | O | | R | | | README carries the question and a timebox; the outcome is an ADR, then re-route; has no size and no rules or examples |
 | Feature | R | R | R | R at M+ | O | | R at M+ | Stories with Given/When/Then |
@@ -172,8 +172,9 @@ Sections, in order:
 1. A title line.
 2. A **header table** with Status, Type, Size, Modifiers, Issues, Owner and Opened.
 3. **Brief.**
-4. **Slice**, at size S only: Outcome, Acceptance (as rules and examples), Contracts, Stop
-   conditions and Verify, with the same meaning as in §4. `spec` writes it, for every type at size
+4. **Slice**, at size S only: Outcome, Acceptance (as rules and examples), Contracts and Stop
+   conditions (mandatory), then Pattern to follow, Suggested path and Files (guide), with the same
+   meaning as in §4. `spec` writes it, for every type at size
    S, Change included.
 5. **Route**: type, size and modifiers, each with its one-line reason. `brainstorm` writes a
    proposed Route; the wrapper rewrites it as confirmed at the Route checkpoint.
@@ -268,15 +269,16 @@ slice:
 |---|---|---|
 | `## Slice N — <name>` | — | Then one line: `Issue: #… · Depends on: Slice … · Stories: S-… · Map: <story-map steps>`. Map applies only when the PRD has a Story map |
 | `### Outcome` | mandatory | One or two sentences describing the observable result |
-| `### Acceptance` | mandatory | PRD criterion IDs this slice satisfies, plus local criteria (IDs `N.k`). A behavioural local criterion uses Given/When/Then; a structural one (a file exists, a grep is empty) may be a plain statement whose proof is a Verify command |
+| `### Acceptance` | mandatory | PRD criterion IDs this slice satisfies, plus local criteria (IDs `N.k`). A behavioural local criterion uses Given/When/Then; a structural one (a file exists, a grep is empty) may be a plain statement. Neither names a command: CI and the factory's checks on the slice's PR show each one |
 | `### Contracts` | mandatory | Interfaces this slice creates or changes, as tables (name, inputs, outputs, errors, invariants), or a reference to a design.md table. Migration and Rewrite slices end it with a **Rollback:** line |
 | `### Stop conditions` | mandatory | "Stop if …" bullets. Must include any preflight drift in a contract this slice depends on |
-| `### Verify` | mandatory | Exact commands with expected output, plus the dry-run scenarios for behavioural criteria |
 | `### Pattern to follow` | guide | `path:line` of existing work to imitate |
 | `### Suggested path` | guide | Opens with: "Default route. You may deviate if every mandatory item still holds; record why." |
 | `### Files` | guide | Expected create, modify and delete list |
 
 Mandatory items must hold. Guide items are a default route the executor may leave, recording why.
+A slice carries no command to run, no expected output and no dry run: CI and the factory's checks
+on its PR prove it, and merge waits on them.
 
 ---
 
@@ -290,7 +292,6 @@ the one executors read.
 |---|---|
 | Header | Status (`in-progress`, `blocked`, `done`), Issue, PR, Executor model if known, Date |
 | Preflight | Citations checked and their result, one line each |
-| Acceptance | Each criterion ID and example ID → how it was shown (test name, or dry-run scenario with line reference) |
 | Deviations | Table: plan said / reality / why / contract affected (y/n) |
 | Decisions | Choices the plan left open, and what was chosen |
 | Discoveries | Things the next slice or the retro should know |
@@ -300,14 +301,16 @@ the one executors read.
 stateDiagram-v2
   state "in-progress" as in_progress
   [*] --> in_progress: work-issue starts pack mode
-  in_progress --> done: verify + all proofs recorded
+  in_progress --> done: Phase 8 procedure ran, PR ready
   in_progress --> blocked: stop condition
   blocked --> in_progress: rerun after the question is answered
   done --> [*]
 ```
 
-Illegal: `blocked → done` without passing through `in-progress`, and `done` with any acceptance ID
-or example row lacking a proof.
+Illegal: `blocked → done` without passing through `in-progress`.
+
+`done` is the executor's completion record: `work-issue` Phase 8's verify procedure ran and the PR
+is ready. It is not a proof; CI and the factory's checks on the PR prove the slice.
 
 ---
 
@@ -316,7 +319,8 @@ or example row lacking a proof.
 No fenced block in a pack may hold code in a programming language. A fence's info string must be
 exactly one of:
 
-- `bash` or `sh`: shell commands, meant for Verify sections;
+- `bash` or `sh`: shell commands only. No slice carries a command to run, so a new pack rarely needs
+  one; packs written before `planning-skill-autonomy` ADR-001 hold them under Verify;
 - `mermaid`: diagrams;
 - `text`: trees, layouts and wireframes.
 

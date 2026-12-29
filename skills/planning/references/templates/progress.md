@@ -18,16 +18,6 @@ _Guidance: each `context.md` citation this slice touches, one line each, and whe
 
 - `<path:line>`: holds | differs: <how>
 
-## Acceptance
-
-_Guidance: every criterion ID and every example ID under it, and how each was shown: a test name, a
-Verify command and its output, or a dry-run scenario with the phase and line that satisfies it._
-
-| ID | How it was shown |
-|---|---|
-| S-01.1 | <proof> |
-| S-01.1.e1 | <proof> |
-
 ## Deviations
 
 | Plan said | Reality | Why | Contract affected |
