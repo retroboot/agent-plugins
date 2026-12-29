@@ -1,6 +1,6 @@
 # ADR-005 — One pack serves every executor: mandatory versus guide
 
-**Status:** accepted (developer, 2026-11-13)
+**Status:** accepted (developer, 2026-11-13); superseded by docs/plans/planning-skill-autonomy ADR-001
 
 ## Context
 A frontier model does best with outcomes and contracts and freedom in how to implement them. A

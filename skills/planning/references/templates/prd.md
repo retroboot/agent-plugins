@@ -1,8 +1,8 @@
 # PRD — <Title>
 
 _Guidance: every heading below says when it is included. Delete a section whose trigger does not
-apply to this route; never leave one empty. Criterion IDs are referenced by `plan.md` and by
-progress files: never renumber them, and add new ones at the end of a story._
+apply to this route; never leave one empty. Criterion IDs are referenced by `plan.md`: never
+renumber them, and add new ones at the end of a story._
 
 ## Problem
 

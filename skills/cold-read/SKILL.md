@@ -120,8 +120,9 @@ find docs/plans/{slug} -name '*.md' -print0 | xargs -0 awk 'FNR == 1 { if (open)
   END { if (open) print f ": fence unclosed" }'
 ```
 
-Then read each fence: a `bash` or `sh` fence sits under a Verify heading and holds only commands,
-`mermaid` a diagram, `text` a tree or layout. Code in any language is a defect whatever its tag.
+Then read each fence: a `bash` or `sh` fence holds only shell commands, none of them a step for the
+executor to run, `mermaid` a diagram, `text` a tree or layout. Code in any language is a defect
+whatever its tag.
 
 **Plan (when `plan.md` exists).** Run the **Headings** and **Trace** commands from
 `$CLAUDE_SKILL_DIR/../slice/SKILL.md` Phase 4, Self-check, exactly as written there with `{slug}`
@@ -129,7 +130,11 @@ filled in; expected no output from either.
 
 **Record only:** the reader sees the pack as `{base}` has it, so check that copy. Build this
 round's tree now (Phase 3, **Build each reader's tree**, for reader `a`), run both checks in a subshell,
-`(cd "{tree}" && …)`, and keep the tree: Phase 3 uses it rather than building another.
+`(cd "{tree}" && …)`, and keep the tree: Phase 3 uses it rather than building another. A pack
+written before `planning-skill-autonomy` ADR-001 has a `### Verify` heading after Stop conditions,
+which was valid when it was published: a **Headings** line that reads
+`… headings Outcome|Acceptance|Contracts|Stop conditions|Verify|Pattern to follow|Suggested path|Files`
+is that layout, not a finding.
 
 Every finding is a blocking item, recorded in the coming round's Questions table as an author
 finding, Id `A1`, `A2` …, so the round shows it. Fix it now, unless the mode is Record only or the
@@ -188,7 +193,7 @@ Spot-check at least 8 citations (a path:line, or a path and a symbol) against th
 
 Any code in the pack is a blocking defect: a fence holding any programming language, whatever its
 tag, or a fence with no tag. Report each one as a blocking question. Shell commands in a bash or
-sh fence under a Verify heading are allowed, and are not code.
+sh fence are allowed, and are not code.
 
 Your report has these sections, in this order:
 

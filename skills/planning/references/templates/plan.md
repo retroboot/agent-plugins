@@ -2,8 +2,8 @@
 
 _Guidance: size M and larger. At size S this file is absent and the README's **Slice** section is
 the plan. Each slice is one issue and one PR, independently mergeable. The mandatory headings are
-Outcome, Acceptance, Contracts, Stop conditions and Verify; Pattern to follow, Suggested path and
-Files are guide. A slice missing a mandatory heading is not ready for the checkpoint._
+Outcome, Acceptance, Contracts and Stop conditions; Pattern to follow, Suggested path and Files are
+guide. A slice missing a mandatory heading is not ready for the checkpoint._
 
 ## Dependency graph
 
@@ -35,8 +35,9 @@ _Mandatory. Guidance: one or two sentences describing the observable result._
 ### Acceptance
 
 _Mandatory. Guidance: the PRD criterion IDs this slice satisfies, then local criteria `1.k`. A
-behavioural local criterion uses Given/When/Then; a structural one may be a plain statement whose
-proof is a Verify command. The example rows under each listed PRD criterion are proven too._
+behavioural local criterion uses Given/When/Then; a structural one may be a plain statement.
+Neither names a command: each criterion, and each example row under a listed PRD criterion, is
+shown by a test or check that runs in CI or the factory's checks._
 
 - **S-01.1**
 - **1.1** Given <state>, when <action>, then <result>.
@@ -53,11 +54,6 @@ _Mandatory._
 
 - Stop if a contract this slice depends on has drifted from `context.md` (preflight).
 - _Guidance: one "Stop if …" bullet per situation the executor must not improvise through._
-
-### Verify
-
-_Mandatory. Guidance: exact commands in a `bash` fence, each with its expected output, then the
-dry-run scenarios for behavioural criteria._
 
 ### Pattern to follow
 

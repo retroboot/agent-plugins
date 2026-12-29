@@ -22,7 +22,8 @@ Rules that hold in every phase:
 
 - **No code.** No file this skill writes contains implementation code. Contracts are tables,
   behaviour is prose or Given/When/Then, and every fence is tagged `bash`, `sh`, `mermaid` or
-  `text` (`pack-format.md` §6). Shell commands belong only in Verify.
+  `text` (`pack-format.md` §6). No file holds a command for a slice to run: CI and the factory's
+  checks prove a slice.
 - **Templates.** Write each file from its template, keeping the template's section order. Delete a
   section whose trigger does not apply, never leave one empty, and remove every `_Guidance:` line
   the content replaced.
@@ -140,7 +141,8 @@ Otherwise no Scout is dispatched. Whoever drafts it follows these rules and `tem
   unsupported.
 - §2 tables each file the work changes, with its lines, current behaviour and fate.
 - §3, Shared mechanics, is one bullet per item, each ending with its `path:line`.
-- §4 gives the exact verify commands and their expected output, as found in the repo.
+- §4 names what CI and the factory's checks run on a pull request and where each is defined, as
+  found in the repo.
 - §5, Glossary, holds every domain term the pack will use, with one meaning each.
 - **Greenfield:** there is no code yet, so context records the chosen stack and conventions, as a
   seed for the new `CLAUDE.md`. Cite each choice to its source: a file in the repo if one exists,
@@ -324,8 +326,7 @@ what each must state, including the `ux.md` that `ui` at size M+ writes, and its
 
 Complete the Slice section from Phase 3: **Contracts** (tables, or "None new."), **Stop
 conditions** (keep the template's preflight bullet, and add one per situation the executor must not
-improvise through), **Verify** (exact commands in a `bash` fence with expected output, taken from
-the repo, then the dry-run scenarios), **Pattern to follow** (`path:line` from Phase 2),
+improvise through), **Pattern to follow** (`path:line` from Phase 2),
 **Suggested path** (opening with the template's line) and **Files**.
 
 ### Self-check
@@ -334,8 +335,8 @@ Before the checkpoint, check every file this run wrote or extended:
 
 - every fence is tagged `bash`, `sh`, `mermaid` or `text`, and holds no code;
 - no section is empty, and no `_Guidance:` line is left;
-- at size S, the Slice has all eight headings — Outcome, Acceptance, Contracts, Stop conditions,
-  Verify, Pattern to follow, Suggested path, Files — each with content;
+- at size S, the Slice has all seven headings — Outcome, Acceptance, Contracts, Stop conditions,
+  Pattern to follow, Suggested path, Files — each with content;
 - every file created is in the README Read order.
 
 Fix anything that fails before showing it.

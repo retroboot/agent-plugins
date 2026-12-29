@@ -17,8 +17,8 @@ review
 Check that the pack says each thing once, or says it the same way everywhere: every rule, limit,
 criterion, contract, Files list and ADR agrees with its restatements, and each artifact is made by
 one slice before any slice uses it. On a re-check, find every restatement a fix diff left
-unchanged. Do not check claims against the repository (the Fact-checker) or whether a Verify
-command proves its criterion (the Test engineer).
+unchanged. Do not check claims against the repository (the Fact-checker) or whether a criterion
+can be shown by a test or check in CI (the Test engineer).
 
 ## Inputs
 

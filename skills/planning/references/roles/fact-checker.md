@@ -17,8 +17,8 @@ review
 Prove or disprove every claim the pack makes about the repository and its tools: citations, named
 things, what existing code does, library and platform behaviour, values treated as fixed, and
 counts. Use read-only commands and quote what they show. Do not judge whether the pack's wording
-agrees with itself (the Editor) or whether its Verify commands prove its criteria (the Test
-engineer).
+agrees with itself (the Editor) or whether its criteria can be shown by tests or checks in CI
+(the Test engineer).
 
 ## Inputs
 
@@ -63,6 +63,6 @@ evidence. A `false` probe is also a finding. Then **Probes**, as a third section
 ## Blocking test
 
 A finding is blocking when an executor following the pack would build the slice wrongly, or could
-not build it, because the claim is false: a Contract, Stop condition or Verify command rests on it,
+not build it, because the claim is false: a Contract or Stop condition rests on it,
 or a slice would edit the wrong place. A drifted citation whose section still reads the same is not
 blocking; report it as non-blocking with the line it moved to.
