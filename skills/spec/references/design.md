@@ -16,8 +16,8 @@ not. Beyond those triggers:
 - **State machines:** list every illegal transition, including each move back to an earlier state
   that the lifecycle forbids.
 - **Test strategy:** name the level each example row in the prd is proven at. A check only a person
-  or a live system can show gets its own line, `Human step: {what} (owner: {who})`, which `slice`
-  carries into `plan.md`'s **Human steps**; it is never a level or a criterion.
+  or a live system can show gets its own `Human step:` line (`SKILL.md` Phase 7 **Human steps**);
+  it is never a level or a criterion.
 - **Pre-mortem:** "It is six months later and this failed. Why?" Each item maps to a mitigation, a
   risk row, or a stop condition. Slices do not exist yet, so name the slice by what it does — "stop
   condition in the slice that runs the migration" — for `slice` to carry into that slice.

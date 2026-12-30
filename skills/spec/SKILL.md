@@ -202,9 +202,7 @@ For each story (or each preservation or regression area):
   reason under the rule and list it under `Decided:` at the checkpoint; otherwise it is an item in
   the Phase 4 batch.
 - **A check only a person or a live system can show is not a criterion** (a deploy, a visual
-  check, a credential, a live test, a person's read). At size M or larger, name it in `design.md`'s
-  Test strategy as a `Human step: {what} (owner: {who})` line, for `slice` to carry into **Human
-  steps**. At size S, keep it for the README **Human steps** in Phase 7.
+  check, a credential, a live test, a person's read). Keep it for Phase 7 **Human steps**.
 
 ### README Slice, at size S
 
@@ -350,9 +348,18 @@ conditions** (keep the template's preflight bullet, and add one per situation th
 improvise through), **Pattern to follow** (`path:line` from Phase 2),
 **Suggested path** (opening with the template's line) and **Files**.
 
-Then write the README **Human steps** section, after the Slice and any modifier sections and before
-Route, shaped as `pack-format.md` §4 **Human steps** says: one entry per check Phase 3 kept for it,
-with **Covers** `Slice 1`, or "None.".
+### Human steps
+
+Write down every step in the pack that needs a person or a live system: each check Phase 3 kept,
+and each deploy, rollout, cutover or other live action this phase's design or modifier sections
+name. None of them is a criterion or a step inside the Slice.
+
+- **Size M or larger:** one `Human step: {what} (owner: {who})` line each, in `design.md`'s Test
+  strategy, or under `prd.md`'s **Success measures** when the route writes no `design.md`. `slice`
+  carries each into `plan.md`'s **Human steps**.
+- **Size S:** the README **Human steps** section, after the Slice and any modifier sections and
+  before Route, shaped as `pack-format.md` §4 **Human steps** says, each entry with **Covers**
+  `Slice 1`; or "None.".
 
 ### Self-check
 

@@ -289,4 +289,4 @@ screenshot or proof record. Anything found is a new issue against the skill that
 **Filing:** whoever files this pack's slice issues files H1 at the same time, labelled
 `verification`, never `factory`, with no `Plan:` or `Depends on` line, and writes its reference on
 the `Issue:` line above. If it is left unfiled, the first `planning docs/plans/planning-skill-autonomy`
-run after Slice 4 merges files it through Slice 4's Resume retry (Status `executing`).
+run after Slice 4 merges files it through Slice 4's Resume retry (Status `executing`, or `done` once the pack closes).

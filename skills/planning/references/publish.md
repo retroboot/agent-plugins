@@ -1,7 +1,7 @@
 # Publish
 
 `planning` Phase 8. It runs only at Status `approved`, except **File the Human steps** (Step 1),
-which `planning` Resume also runs at `published` and `executing`. It runs on the issue list Phase 7
+which `planning` Resume also runs at `published`, `executing` and `done`. It runs on the issue list Phase 7
 displayed and approved: the issue titles, labels and, when one applies, the epic. Run the five
 steps in this order. Every provider command comes from the reference `session` loaded (**Create**,
 **Edit**, the sub-issue commands), and every board command from **Board operations** in
@@ -85,8 +85,9 @@ are already recorded in the pack, so a resume skips them. Say what failed and
 
 Once every slice issue and dependency edit exists, file each `### H<n>` entry under `## Human
 steps` (`plan.md`, or the README at size S; `pack-format.md` §4) whose `Issue:` line is a bare
-`Issue: #`, in H order. An entry that already carries a reference was filed earlier: skip it. A
-section that is absent or reads `None.` files nothing and displays nothing.
+`Issue: #`, in H order, and finishes each one whose line ends ` (label pending)` (Linear, below).
+An entry that already carries a reference otherwise was filed earlier: skip it. A section that is
+absent or reads `None.` files nothing and displays nothing.
 
 **Tracker.** The one this step created the slice issues in, so the Covers references resolve.
 
@@ -94,9 +95,11 @@ section that is absent or reads `None.` files nothing and displays nothing.
   `verification`, create it first:
   `gh label create "verification" --repo {OWNER}/{REPO} --color "fbca04" --description "Done by a person, not the factory" --force`.
 - **GitLab:** pass the label on **Create**; there is no label command.
-- **Linear:** **Create**, then the **Label** command. A Label that fails after a successful Create
-  still records the reference, and warns
-  `Human step H{n} ({name}) filed as {ref} without label verification: {error}`.
+- **Linear:** **Create**, then the **Label** command. When Label fails after a successful Create,
+  record the reference as `Issue: {ref} (label pending)` and warn
+  `Human step H{n} ({name}) filed as {ref} without label verification: {error}`. A later run
+  finishes a `(label pending)` entry by running Label alone, and drops the suffix when it succeeds;
+  it never creates that issue again.
 
 Never run a `gh` command against a tracker that is not GitHub.
 

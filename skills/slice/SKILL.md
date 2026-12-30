@@ -150,9 +150,10 @@ Split along an observable result, so each part still has an Outcome of its own. 
   steps and deploy order, an `infra` rollout order — one change per slice where they must ship
   apart. Only an independently buildable change ships as its own slice; a deploy-order or rollout
   step that a person or a live system performs is a Human steps entry.
-- **Human steps:** each `Human step:` line in `design.md`'s Test strategy, and any other step that
-  needs a person or a live system, becomes an entry under **Human steps**, shaped as
-  `pack-format.md` §4 **Human steps** says — never a slice, and never a criterion inside one.
+- **Human steps:** each `Human step:` line in `design.md`'s Test strategy or `prd.md`'s Success
+  measures, and any other step that needs a person or a live system, becomes an entry under
+  **Human steps**, shaped as `pack-format.md` §4 **Human steps** says — never a slice, and never a
+  criterion inside one.
 - **Test strategy:** each slice's criteria and their example rows are shown by tests or checks in
   CI or the factory's checks, at the level `design.md` names for each row.
 - **Inventory (Migration):** every usage site is covered by a slice.
