@@ -58,7 +58,7 @@ When the input is a path under `docs/plans/`, read `{path}/README.md`.
   - Status `discovered`: this is a saved brainstorm. Phase 3 re-opens the conversation from it.
   - Status `routed`, `specified`, `sliced`, `reviewed` or `approved`: the pack has moved past
     discovery but is not yet published. Say
-    `Pack is at Status {status}; brainstorm will revise Brief, Ruled out, Key insights and Open questions in place, list each revision under Open questions until it is approved, and leave Status and Route as they are.`
+    `Pack is at Status {status}; brainstorm will revise Brief, Ruled out, Key insights and Open questions in place, list each revision under Open questions until planning next shows them, and leave Status and Route as they are.`
     Then continue. No skill ever lowers Status.
   - Status `published`, `executing` or `done`: the pack is fixed; its issues exist and executors
     rely on it. Say
@@ -252,8 +252,10 @@ rewrite a section wholesale — revise what the conversation changed and keep th
 - Status `discovered`: also revise the header Type, Size and Modifiers rows and the **Route**
   section from the new proposal. Status stays `discovered`.
 - Status `routed` to `approved`: leave the header, **Route** and Status as they are. Add one line
-  per revised section to **Open questions** — `Revised by brainstorm on {date}: {section}.` — so it
-  stays visible at the next checkpoint.
+  per revised section to **Open questions** — `Revised by brainstorm on {date}: {section}.`
+  `planning` shows that section and removes the line at its next checkpoint: Approve, or for a
+  Spike closed without a re-route its close, or for an XL parent its **Child packs** display or
+  the Publish that stages it with its first child (`planning` Phase 7, **Brainstorm revisions**).
 - Status `published`, `executing` or `done` never reaches this phase (Phase 6).
 - Leave every other section untouched.
 
