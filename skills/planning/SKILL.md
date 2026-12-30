@@ -33,7 +33,10 @@ Rules that hold in every phase:
   gives it: the Discover-skip README, the decided Type, Size, Modifiers and **Route**, the Bug's
   **Repro and root cause**, an XL parent's **Child packs**, the `progress/` Read order entry at size
   S, the Issues row, the Status values for Route, a skipped phase, Approve and Publish, and an XL
-  parent's closed-child mark, Retro and `done` at **XL close** (`pack-format.md` §3).
+  parent's closed-child mark, Retro and `done` at **XL close** (`pack-format.md` §3), and the
+  removal from **Open questions** of the tracking lines its own phases clear (`Spec pending`,
+  `Re-slice pending`, `Cold read pending`, `Revised by brainstorm`), with the "None." left when the
+  list empties. It makes no other edit to **Open questions**.
 - **No skill lowers Status.** The wrapper sets a Status only when the current one is immediately
   before it. The one exception is a Spike re-route, `specified` back to `routed` (Phase 4).
 - **A skipped phase still passes through its Status.** When the route skips a phase, the wrapper
@@ -120,7 +123,8 @@ Read `{path}/README.md`.
   Route; one past it goes on as `references/reroute.md` **Re-route** step 2.
 - **XL parent:** when the Size row starts with `XL` and Status is `routed` or later, show **Child
   packs** with each child's Status (from its README, `closed` for a row marked
-  `(closed, not planned)`, or `not started`). This comes before the table, so a pack re-routed to XL
+  `(closed, not planned)`, or `not started`), then run Phase 7 **Brainstorm revisions** on the
+  parent README. This comes before the table, so a pack re-routed to XL
   past `routed` never reaches `slice`. At `routed`, when every child is `done` or `closed`, ask
   **Close the parent?** On yes, run **XL close** (`pack-format.md` §3): write the **Retro** rolled up
   from the children's, set Status `done`, and display
@@ -130,7 +134,11 @@ Read `{path}/README.md`.
   show **Child packs** again.
 - **Rework in progress** (`reroute.md`, **Pending lines**), before the table; the first match wins:
   a `Spec pending …` line resumes at Phase 4, passing its request; a `Revised by spec …` line at
-  Phase 4; a `Revised by slice …` or `Re-slice pending …` line at Phase 5. Then run on as usual.
+  Phase 4; a `Revised by slice …` or `Re-slice pending …` line at Phase 5; a `Revised by
+  brainstorm …` line at Phase 7, through the Phase 6 gate, but only at Status `approved`, which
+  would otherwise go straight to Publish. At an earlier Status a `Revised by brainstorm …` line
+  triggers no resume: the table reaches Phase 7, or the Spike close, on its own. Then run on as
+  usual.
 - Otherwise read the header **Status**, **Type** and **Size**, and resume at the phase after the
   Status, without repeating a finished phase and without asking about the route (S-02.2):
 
@@ -340,7 +348,8 @@ A Spike skips Slice, Cold read, Approve and Publish for itself (S-03.5).
    - **Re-route:** run Phase 3 for the new type, then set Status `routed` (the one
      lowering allowed). The Question section and the ADR stay, the ADR unedited (`pack-format.md`
      §1, Lifecycle). Continue at Phase 4.
-   - **No re-route:** set Status `done` and display the outcome ADR. The pack is not published; say
+   - **No re-route:** run Phase 7 **Brainstorm revisions** on the README, then set Status `done`
+     and display the outcome ADR. The pack is not published; say
      `Spike closed: docs/plans/{slug} is untracked — commit it through a PR to keep it.` Stop.
 
 ---
@@ -415,8 +424,29 @@ Creating {n} issue(s){ + 1 epic}{ + h human-step issue(s)} in {tracker}, then th
 
 Display it, and ask nothing: every not-obvious choice was answered at its own checkpoint
 (`references/gates.md` **Obvious and not obvious**), and the Phase 6 gate has run. At `reviewed`,
-set Status `approved`; at `approved` (a re-read), leave it. Go to Phase 8. The pack PR is where the
-person who reviews plans reads it.
+set Status `approved`; at `approved` (a re-read), leave it. Then run **Brainstorm revisions** (below)
+on the README, and, for the first child of an XL parent (its Brief links `../{parent}/README.md`)
+when that parent README is untracked or changed (`publish.md` step 4.3), on the parent README too,
+so it ships clean in this pack PR. Go to Phase 8. The pack PR is where the person who reviews plans
+reads it.
+
+**Brainstorm revisions.** `brainstorm` revises a pack past `discovered` in place and writes
+`Revised by brainstorm on {date}: {section}.` to **Open questions** for each section it revised.
+This block is where those lines are shown and removed; Approve, the Spike's **No re-route** close
+(Phase 4) and the **XL parent** display (Phase 1, Resume) run it on a README:
+
+- Collect every line in that README's **Open questions** that starts with `Revised by brainstorm`.
+  When there is none, show nothing and write nothing.
+- For each distinct section the lines name (Brief, Ruled out, Key insights or Open questions), show
+  `Revised by brainstorm: {section}`, then that section's current text, once however many lines
+  name it. Show **Open questions** without its tracking lines (`Revised by …`, `Spec pending …`,
+  `Cold read pending …` and the like): they are not questions. A section with no heading in the
+  README shows as `Revised by brainstorm: {section} (no such section)`.
+- Then remove every `Revised by brainstorm …` line from **Open questions**, leaving every other
+  line as it is; write "None." if the list is then empty. Change nothing else in the README.
+- A run that stops before the point that runs this block (a gate or `handoff.md` refusal, a
+  declined offer, a session that ends) leaves the lines in place, and the next run shows them.
+- It displays and asks nothing.
 
 ---
 

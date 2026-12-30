@@ -21,7 +21,8 @@ On a resume, do not offer one. The developer may still ask for one by name, as
 `{step} is not available: the pack is at Status {status}.` and resume as usual. When a `Spec
 pending`, `Re-slice pending`, `Revised by spec …` or `Revised by slice …` line is already in **Open
 questions**, an earlier rework is unfinished (a `Cold read pending` line alone does not count: any
-rework rewrites it and ends with a cold read): say `A rework is still in progress; finishing it first. Ask for {step} again
+rework rewrites it and ends with a cold read; nor does a `Revised by brainstorm …` line, which is
+not rework): say `A rework is still in progress; finishing it first. Ask for {step} again
 after it.` and resume instead.
 
 When the developer declines an offer, the result that led to it stands: after a `COLD READ BLOCKED`,
@@ -50,6 +51,9 @@ Together with the `Revised by spec …` and `Revised by slice …` lines that `s
 and remove at their checkpoints, these lines are what **Resume** reads, in this order: `Spec
 pending`, then `Revised by spec`, then `Revised by slice` or `Re-slice pending`. The cold-read line
 is read by the Phase 6 gate. A re-route to XL writes none of them: it stops at **Child packs**.
+A `Revised by brainstorm …` line, which `brainstorm` writes and `SKILL.md` Phase 7 **Brainstorm
+revisions** removes, is not a rework line; it is read after all of these, as `SKILL.md` Phase 1
+**Resume** says.
 
 ---
 

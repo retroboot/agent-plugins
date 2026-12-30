@@ -246,7 +246,8 @@ Display each: `Linear: {identifier} — {title}`.
    The untracked pack folder carries across the branch switch unchanged. When `plan/{slug}` already
    exists (a resumed step 4), switch to it instead with `git switch plan/{slug}`.
 3. Stage every file in the pack by name — list them with `find docs/plans/{slug} -type f` — and,
-   for the first child of an XL parent, the parent's `README.md` when it is untracked or changed.
+   for the first child of an XL parent, the parent's `README.md` when it is untracked or changed
+   (Approve has already run **Brainstorm revisions** on it, `SKILL.md` Phase 7).
    Follow **Staging** in the `core` skill: `git status --short` must show nothing staged that this
    run did not write.
 4. Commit `docs(plans): add {slug} plan pack` through a file, as **Commit** in the `core` skill shows,
