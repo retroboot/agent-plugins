@@ -239,8 +239,10 @@ settles it (`references/gates.md` **Obvious and not obvious**). Display
 
 When the input does not state all three, load `brainstorm` below; it asks what is missing.
 
-**Brainstorm.** Load the `brainstorm` skill with the topic, and the fetched issue text when there is
-some. It holds its own conversation and asks keep or discard. Read its result (above):
+**Brainstorm.** Load the `brainstorm` skill as planning's discovery step, with the topic, and the
+fetched issue text when there is some. It holds its own conversation and, for routed work, writes
+the README unless the developer asks to throw it away. It asks nothing at the end. Read its result
+(above):
 
 - `BRAINSTORM COMPLETE` with `pack_status` `discovered`: go to Phase 3 with `pack` and `route`.
 - `BRAINSTORM DISCARDED` with `pack` `null`: the developer threw the thinking away. Say
