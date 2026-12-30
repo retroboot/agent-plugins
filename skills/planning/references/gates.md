@@ -179,9 +179,10 @@ pending, and it is never the place for an answer, a fix or a deferral, which go 
 - **Resume.** A run that finds a Gate pending entry for a file dispatches no drafter for it: it
   re-runs only that file's gate, on the file as it stands, keeping the entry's Ids and held items,
   and the re-run is the check of any `Fix not re-checked`. For `design.md`, an ADR and Route, which
-  have no gate, it goes straight to the design checkpoint (`spec` Phase 8, which shows the file as
-  it stands and the entry's held items with their Ids, and is never skipped while the entry
-  exists), the `spec` ADR checkpoint or `planning` Phase 3 with the entry's lines and items.
+  have no gate, it goes straight to the design checkpoint (`spec` Phase 8, which shows the whole
+  file as it stands, in a re-route too, and the entry's held items with their Ids, and is never
+  skipped while the entry exists), the `spec` ADR checkpoint or `planning` Phase 3 with the entry's
+  lines and items.
 - **Spec pending: {Id}**, written by a `slice` spec-change stop (**Answer**): the item's Id, its
   file and section, the answer and the date. `planning` Resume reads `handoff.md` before the README
   pending lines and resumes this entry at Phase 4, Specify, passing the answer as `spec`'s request.

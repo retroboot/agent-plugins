@@ -382,9 +382,10 @@ Fix anything that fails before showing it.
 Show `design.md` with its drafting line, `ux.md`, `inventory.md`, the README modifier sections and,
 at size S, the rest of the Slice — each that the pack holds, as it stands. Also show each prd
 criterion Phase 6 added, with its story, since the acceptance checkpoint never saw it. In a
-re-route, show only what it added or revised: each revised section and its Open questions line.
-Then the batch (`gates.md` **Checkpoint batch**): the Architect's held open points, each classified
-by **Held**, obvious ones as `Decided:` lines. Resuming a design.md **Gate pending** entry, those
+re-route, show only what it added or revised: each revised section and its Open questions line,
+except that a design.md with a **Gate pending** entry is shown whole, as it stands, since its held
+items are answered against the whole file. Then the batch (`gates.md` **Checkpoint batch**): the
+Architect's held open points, each classified by **Held**, obvious ones as `Decided:` lines. Resuming a design.md **Gate pending** entry, those
 points are the entry's held rows, each keeping its Id, and the drafting and trust lines are the
 entry's.
 
