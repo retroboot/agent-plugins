@@ -48,7 +48,7 @@
     },
     {
       "name": "planner",
-      "description": "Planning and brainstorming \u2014 open-ended thinking sessions through to committed plan packs with the PRD, design and slices its route needs, proven by a cold read and published as one issue per slice and one per human step",
+      "description": "Planning and brainstorming \u2014 open-ended thinking sessions, each kept as a plan pack README by default, through to committed plan packs with the PRD, design and slices its route needs, proven by a cold read and published as one issue per slice and one per human step",
       "source": "./",
       "strict": true,
       "skills": [

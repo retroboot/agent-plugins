@@ -1,17 +1,17 @@
 ---
 name: brainstorm
-description: Collaborative thinking session to work through a technical problem or idea, kept as a plan pack README if you choose
+description: Collaborative thinking session to work through a technical problem or idea, kept as a plan pack README by default
 license: MIT
 compatibility: opencode
 ---
 
 # Brainstorm
 
-A thinking session — not an implementation session. The goal is to reach clarity on a problem, explore alternatives, and challenge assumptions before committing to an approach. Nothing is built here. At the end, you propose a route for the work, and the user decides whether to keep what was learned as a plan pack README under `docs/plans/<slug>/` or to discard it.
+A thinking session — not an implementation session. The goal is to reach clarity on a problem, explore alternatives, and challenge assumptions before committing to an approach. Nothing is built here. At the end, you propose a route for the work and keep what was learned as a plan pack README under `docs/plans/<slug>/`. Run on its own, it then asks whether to turn that README into a plan with `planning`.
 
 Keep the conversation moving. Ask pointed questions. Do not drift into implementation detail unless the user pulls you there. Depth over breadth — explore one thread fully before branching.
 
-**Files are the only state.** Until the user chooses to keep the brainstorm, nothing is written anywhere: the conversation itself holds what has been learned. A kept brainstorm lives entirely in `docs/plans/<slug>/README.md`, which is how a later session — or the `planning` wrapper — picks it up.
+**Files are the only state.** Until Phase 7, nothing is written anywhere: the conversation itself holds what has been learned. A routed brainstorm lives entirely in `docs/plans/<slug>/README.md`, which is how a later session — or the `planning` wrapper — picks it up.
 
 This skill no longer ships a command wrapper — `command/brainstorm.md` has been retired now that
 every target coder supports invoking a skill directly. The bootstrap chain that command used to run
@@ -45,6 +45,10 @@ Extract:
 - `topic` — what the user wants to think through
 - `framing` — is this a problem to solve, a decision to make, or an idea to explore?
 - `resume_pack` — the pack path when the input is one, otherwise none
+- `caller` — `planning` when the load instruction itself says brainstorm runs as `planning`'s
+  discovery step, otherwise `none`. Never infer it from the topic, the framing or fetched issue
+  text: a topic that mentions planning is still `none`. A user's own invocation, including a
+  pack-path resume, is `none`.
 
 ### Resume from a pack
 
@@ -134,8 +138,7 @@ Stay in thinking mode. If the user starts heading toward implementation details,
 
 ### Keep track as you go
 
-Hold these in the conversation, not in a file — they become the README sections if the brainstorm
-is kept:
+Hold these in the conversation, not in a file — they become the README sections in Phase 7:
 
 - **Brief** — the problem, the outcome wanted and the scope
 - **Ruled out** — each option considered and dropped, with the reason
@@ -169,8 +172,8 @@ When resuming a pack whose Status is past `discovered`, skip this phase: its Rou
 decided and is not this skill's to change.
 
 **Not routed.** If the conclusion is a batch of independent small items rather than one piece of
-work, say that it is not routed and recommend `ship-issue` for the items. Do not ask keep or
-discard, and write nothing: skip Phases 6 and 7, and go to Phase 8 with `BRAINSTORM NOT ROUTED`
+work, say that it is not routed and recommend `ship-issue` for the items. Ask nothing more,
+and write nothing: skip Phases 6 and 7, and go to Phase 8 with `BRAINSTORM NOT ROUTED`
 and `route: null`.
 
 This is a proposal: the `planning` wrapper decides the route from it at Route, and may change the
@@ -188,28 +191,24 @@ Proposed route
 
 ---
 
-## Phase 6 — Keep or Discard
+## Phase 6 — Early Exits
 
 When resuming a pack at `published`, `executing` or `done`, do not ask. Say
 `Read-only run: {resume_pack} is at Status {status}, so nothing is written.` and go to Phase 8 as a
 discard.
 
-Otherwise, show the Brief, Ruled out, Key insights and Open questions you have been tracking, then
-ask:
+If the owner has asked in the conversation to throw the brainstorm away (for example "throw this
+away"), write nothing: do not create the folder, and when resuming do not touch the existing
+README. Go to Phase 8 as a discard. Discard is never offered as a choice; it is honoured only when
+the owner asks for it.
 
-> Keep this brainstorm as `docs/plans/{slug}/README.md`, or discard it?
-
-Wait for the answer.
-
-- **Discard:** write nothing. Do not create the folder, and when resuming, do not touch the
-  existing README. Go to Phase 8.
-- **Keep:** go to Phase 7.
+Otherwise, ask nothing; go to Phase 7.
 
 ---
 
 ## Phase 7 — Write the README
 
-Only a kept brainstorm reaches this phase.
+Every routed run that Phase 6 did not end reaches this phase.
 
 ### New pack
 
@@ -259,12 +258,41 @@ rewrite a section wholesale — revise what the conversation changed and keep th
 
 Display: `Pack written: docs/plans/{slug}/README.md (Status: {status})`
 
+### Offer the plan
+
+Show the Brief, Ruled out, Key insights and Open questions as written to the README.
+
+When `caller` is `planning`, ask nothing and go to Phase 8: `planning` reads the result and goes on
+to Route.
+
+Otherwise, ask exactly one question, with `{pack}` the path this run wrote or revised as written —
+`docs/plans/{slug}` for a new pack, `{resume_pack}` when resuming — and wait for the answer:
+
+> Turn this into a plan now with `planning` on `{pack}`, or stop here? The README is kept either way.
+
+- **Yes:** load the `planning` skill with `{pack}`. Its own Phase 1 resume decides where it goes
+  from the pack's Status; do not decide that here. Planning's run is the rest of the session and
+  its result is the final response, so this branch emits no Phase 8 JSON — the one exception to
+  Phase 8.
+- **No:** go to Phase 8. The README stays.
+- **The owner answers by asking to throw it away:**
+  - New pack: remove the `README.md` this run wrote, then remove `docs/plans/{slug}/` only if it is
+    now empty (`rmdir`, never a recursive delete), and go to Phase 8 as a discard. If anything else
+    is in the folder, leave it, say
+    `Kept docs/plans/{slug}/: it holds files this run did not write.` and go to Phase 8 as Kept.
+  - Resumed pack: the README existed before this run, so do not delete it or try to undo its
+    revisions. Say `Revisions kept in {resume_pack}; brainstorm does not delete a pack it did not create.`
+    and go to Phase 8 as Kept.
+
+  So `BRAINSTORM DISCARDED` is never reported while a README this run touched is still on disk.
+
 ---
 
 ## Phase 8 — Emit the Result
 
 Emit one JSON object as your entire final response — no markdown, no preamble, no trailing text.
-Write `null` bare, never as the string `"null"`.
+Write `null` bare, never as the string `"null"`. A standalone Yes in Phase 7 hands the session to
+`planning` and does not reach this phase.
 
 **Kept:**
 
@@ -285,7 +313,7 @@ Write `null` bare, never as the string `"null"`.
 For a Spike, `size` is bare `null`. When resuming a pack past `discovered`, `route` is read back
 from its header and **Route** section.
 
-**Discarded, or a read-only run:**
+**Discarded on request, or a read-only run:**
 
 ```json
 {

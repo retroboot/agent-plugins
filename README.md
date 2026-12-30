@@ -59,7 +59,7 @@ The plugin is split into focused packages:
 | `init` | Shared setup skill — see `dev` |
 | `session` | Shared setup skill — see `dev` |
 | `core` | Shared setup skill — see `dev` |
-| `brainstorm` | Collaborative thinking session on a technical problem, kept as a plan pack README if you choose, so a fresh session can resume it |
+| `brainstorm` | Collaborative thinking session on a technical problem, kept as a plan pack README by default, so a fresh session can resume it |
 | `spec` | Write a plan pack's PRD, context, decisions and design for its route, each behind a checkpoint |
 | `slice` | Split a specified plan pack into PR-sized slices in `plan.md`, with a traceability table, behind a checkpoint |
 | `cold-read` | Prove a plan pack complete with a cold read by the smallest available model, fixing it until no blocking questions remain |
