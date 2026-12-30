@@ -56,8 +56,9 @@ rest is the request. Read `{path}/README.md`.
 - **`handoff.md`**, if present (`$CLAUDE_SKILL_DIR/../planning/references/gates.md` **Handoff**): a
   **Gate pending** entry skips its file's drafter and re-runs only its gate, and one for a
   `proposed` ADR goes straight to the Phase 5 **ADR checkpoint** with the entry's rows, then on to
-  Phase 6; a **Spec pending** entry is removed when the checkpoint that shows its revised file
-  passes.
+  Phase 6; one for `design.md`, which has no gate, takes the run from the end of this phase
+  straight to the Phase 8 **Design Checkpoint** with the entry's lines and rows; a **Spec pending**
+  entry is removed when the checkpoint that shows its revised file passes.
 
 Read `pack-format.md` §2 (routing matrix, size, modifiers, content sections, re-routing) and §3
 (README contract and Status).
@@ -379,10 +380,13 @@ Fix anything that fails before showing it.
 ## Phase 8 — Design Checkpoint
 
 Show `design.md` with its drafting line, `ux.md`, `inventory.md`, the README modifier sections and,
-at size S, the rest of the Slice — whichever were written. Also show each prd criterion Phase 6
-added, with its story, since the acceptance checkpoint never saw it. In a re-route, show each
-revised section and its Open questions line. Then the `Decided:` lines and the Architect's held
-open points as the batch (`gates.md` **Checkpoint batch**).
+at size S, the rest of the Slice — each that the pack holds, as it stands. Also show each prd
+criterion Phase 6 added, with its story, since the acceptance checkpoint never saw it. In a
+re-route, show only what it added or revised: each revised section and its Open questions line.
+Then the batch (`gates.md` **Checkpoint batch**): the Architect's held open points, each classified
+by **Held**, obvious ones as `Decided:` lines. Resuming a design.md **Gate pending** entry, those
+points are the entry's held rows, each keeping its Id, and the drafting and trust lines are the
+entry's.
 
 When the checkpoint passes (no item, or every item answered): write the answers and the author's
 deferral lines, re-run the Phase 7 self-check on any file an answer changed, remove the design.md
@@ -392,8 +396,11 @@ Open questions. Go to Phase 9.
 On a stop: go to Phase 10. Status is unchanged, and the Gate pending entry keeps every unanswered
 item.
 
-If this run wrote nothing for this checkpoint (for example a Bug at size M with no design.md, its
-`Not written:` line in the Route section), go straight to Phase 9.
+If the pack holds none of this checkpoint's content above and `handoff.md` has no design.md
+**Gate pending** entry (for example a Bug at size M with no design.md, its `Not written:` line in
+the Route section), go straight to Phase 9. Writing nothing this run is no reason to skip: saved
+content or a pending entry opens the checkpoint, and with no item left it displays and passes
+(`gates.md` **Checkpoint batch**).
 
 ---
 
