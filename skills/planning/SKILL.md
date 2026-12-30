@@ -163,8 +163,8 @@ restate. A Human steps entry never holds the close, so this runs at `done` too.
   **Git Safety**). A reference counts as recorded when either remote holds it.
   1. `git fetch origin {integration}`, and `git fetch origin plan/{slug}-human-steps`, which fails
      harmlessly when that branch does not exist.
-  2. **Push what only this checkout holds.** When a local branch `plan/{slug}-human-steps` has commits
-     that neither `origin/{integration}` nor `origin/plan/{slug}-human-steps` has
+  2. **Push what only this checkout holds.** When a local branch `plan/{slug}-human-steps` has
+     commits that neither `origin/{integration}` nor `origin/plan/{slug}-human-steps` has
      (`git log plan/{slug}-human-steps --not origin/{integration} origin/plan/{slug}-human-steps`,
      without the second ref when it does not exist), push them with
      `git push -u origin plan/{slug}-human-steps` and fetch again. When that push is refused, file
