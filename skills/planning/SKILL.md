@@ -173,12 +173,24 @@ restate. A Human steps entry never holds the close, so this runs at `done` too.
      from `origin/{integration}` and from `{retry}`, never from the working tree. An entry needs
      filing when neither holds a reference for it, or when every reference they hold for it ends
      `(label pending)`.
-  4. **When one needs filing:** `git switch -C plan/{slug}-human-steps --no-track {retry}` (step 2
-     left nothing that only the local branch held), and run the procedure there on the entries
-     step 3 found needing filing. When it changed an entry's `Issue:` line, stage the pack file by name (`core` **Staging**), commit
+  4. **When one needs filing,** rebuild the branch, with no merge commit (step 2 left nothing that
+     only the local branch held):
+     - when `origin/plan/{slug}-human-steps` holds an `Issue:` reference `origin/{integration}`
+       lacks, and holds every entry step 3 selected:
+       `git switch -C plan/{slug}-human-steps --no-track origin/plan/{slug}-human-steps`;
+     - otherwise `git switch -C plan/{slug}-human-steps --no-track origin/{integration}`, then copy
+       onto the same entries only the `Issue:` lines that the retry branch holds and integration
+       lacks.
+
+     Run the procedure there on the entries step 3 selected. When an entry's `Issue:` line changed
+     (filed or copied), stage the pack file by name (`core` **Staging**), commit
      `docs(plans): file human steps for {slug}` through a file with `Refs {ref}` for each one, and
-     push with `git push -u origin plan/{slug}-human-steps`. When it changed nothing, the branch is
-     still `{retry}`: no commit and no push. Switch back to the branch the developer was on.
+     push with `git push -u origin plan/{slug}-human-steps`. A branch rebuilt from integration over
+     an existing remote branch replaces it, so push it with
+     `--force-with-lease=plan/{slug}-human-steps:{sha}` (`{sha}` the fetched
+     `origin/plan/{slug}-human-steps`); nothing is lost, since that branch's references are on
+     integration or copied. When no line changed: no commit and no push. Switch back to the branch
+     the developer was on.
   5. **When `origin/plan/{slug}-human-steps` holds a reference `origin/{integration}` lacks**, open
      a PR from it with `--base {integration}` unless one is open for that head, and display it.
      This is the only test for a PR, so a branch pushed by an earlier run that stopped before its
