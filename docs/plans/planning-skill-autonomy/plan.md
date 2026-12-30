@@ -22,7 +22,7 @@ Human step H1 covers Slices 2 to 4 and proves no criterion on its own.
 
 ## Slice 1 — work-issue runs a pack with or without Verify
 
-Issue: # · Kind: build · Depends on: none · Stories: S-01
+Issue: #317 · Kind: build · Depends on: none · Stories: S-01
 
 ### Outcome
 
@@ -69,7 +69,7 @@ slice, Proofs, Pack files).
 
 ## Slice 2 — The plan format drops Verify, dry runs and proof records
 
-Issue: # · Kind: build · Depends on: Slice 1 · Stories: S-02
+Issue: #318 · Kind: build · Depends on: Slice 1 · Stories: S-02
 
 ### Outcome
 
@@ -128,7 +128,7 @@ context, its README rules say CI and the factory's checks are the proof, and ADR
 
 ## Slice 3 — Obvious choices are recorded; only a non-obvious one is asked
 
-Issue: # · Kind: build · Depends on: Slice 2 · Stories: S-03
+Issue: #319 · Kind: build · Depends on: Slice 2 · Stories: S-03
 
 ### Outcome
 
@@ -210,7 +210,7 @@ Slice 3 depends on Slice 2 because both rewrite `pack-format.md` §2, `spec`, `s
 
 ## Slice 4 — A human or live step is its own issue, outside the slice queue
 
-Issue: # · Kind: build · Depends on: Slice 2, Slice 3 · Stories: S-04
+Issue: #320 · Kind: build · Depends on: Slice 2, Slice 3 · Stories: S-04
 
 ### Outcome
 
@@ -289,4 +289,4 @@ screenshot or proof record. Anything found is a new issue against the skill that
 **Filing:** whoever files this pack's slice issues files H1 at the same time, labelled
 `verification`, never `factory`, with no `Plan:` or `Depends on` line, and writes its reference on
 the `Issue:` line above. If it is left unfiled, the first `planning docs/plans/planning-skill-autonomy`
-run after Slice 4 merges files it through Slice 4's Resume retry (Status `executing`).
+run after Slice 4 merges files it through Slice 4's Resume retry (Status `executing`, or `done` once the pack closes).

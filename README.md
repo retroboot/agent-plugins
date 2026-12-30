@@ -15,7 +15,7 @@ The plugin is split into focused packages:
 |--------|---------|
 | `dev` | Implementation and code review — issues, PRs, waves, merges, and promotions |
 | `auditor` | Code audit skills — security, accessibility, performance, and tech debt |
-| `planner` | Planning and brainstorming — thinking sessions, then plan packs that are specified, sliced, cold-read and published as one issue per slice |
+| `planner` | Planning and brainstorming — thinking sessions, then plan packs that are specified, sliced, cold-read and published as one issue per slice and one per human step |
 | `data-platform` | Full data platform skills — the complete stack from ingestion and pipelines to ML, LLMs, dashboards, and database administration |
 
 `init` and `session` are shared setup skills included by `dev`, `planner` and `auditor`, and `core` is shared by the same three. Every command loads them before its main skill.
@@ -63,7 +63,7 @@ The plugin is split into focused packages:
 | `spec` | Write a plan pack's PRD, context, decisions and design for its route, each behind a checkpoint |
 | `slice` | Split a specified plan pack into PR-sized slices in `plan.md`, with a traceability table, behind a checkpoint |
 | `cold-read` | Prove a plan pack complete with a cold read by the smallest available model, fixing it until no blocking questions remain |
-| `planning` | Guided wrapper — runs `brainstorm`, `spec`, `slice` and `cold-read` for a plan pack's route, then publishes one issue per slice and a pack PR, resuming from the pack's README Status |
+| `planning` | Guided wrapper — runs `brainstorm`, `spec`, `slice` and `cold-read` for a plan pack's route, then publishes one issue per slice, one per human step and a pack PR, resuming from the pack's README Status |
 
 ### `data-platform`
 

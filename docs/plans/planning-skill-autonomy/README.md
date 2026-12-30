@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Status** | proposed |
+| **Status** | done |
 | **Type** | Refactor |
 | **Size** | M — 4 build slices, 1 human step |
 | **Modifiers** | none |
-| **Issues** | not yet published |
+| **Issues** | #317–#320 (Slices 1–4) |
 | **Opened** | 2026-12-29 |
 
 ## Brief
@@ -88,3 +88,16 @@ the proof. Slice 1 runs under them before the skills it changes do.
 A **Human steps** entry is done by a person, alongside the build: it is not a slice, is never
 queued, and never blocks a slice or a merge. This pack has one, H1 in `plan.md`: its own issue,
 labelled `verification` and never `factory`, with no `Plan:` or `Depends on` line.
+
+## Retro
+
+No `cold-read.md` is tracked for this pack, so there is no cold-read prediction to compare against;
+the rows compare the plan with what the progress files recorded.
+
+| Cold read predicted | What diverged | Slice | Lesson for the next pack |
+|---|---|---|---|
+| none tracked | Line numbers `context.md` §1 cited for `pack-mode.md` drifted once Slice 1 added text | 1 | Cite a section by name, not a line, when an earlier slice edits the same file |
+| none tracked | Most deviations were files outside **Files** that still taught the old rule (`cold-read` Phase 3's reader prompt, `templates/prd.md`, `reroute.md`, `reslice.md`, `handoff.md`) | 2, 3 | A rule change needs a repo-wide grep for the old rule at slice time, not only the files the plan names |
+| none tracked | A Record-only cold-read of a published pack would have flagged every old slice's `### Verify` | 2 | Each format change needs its compatibility path stated for the readers of old packs, not only the executors |
+| none tracked | Slice 4's contract said the retry "commits it to the integration branch"; it goes through a PR | 4 | Check a contract's git steps against `core` **Git Safety** when it is written |
+| none tracked | This pack's issues were filed by the factory, not `planning` Publish, so Status stayed `proposed` and its own H1 was never filed | 4 | A pack published outside Publish needs its Issues row and `Issue:` lines written by hand (Slice 4 wrote them); its Human steps are then filed by the `planning` retry |

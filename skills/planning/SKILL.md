@@ -142,15 +142,60 @@ Read `{path}/README.md`.
 | `sliced` | Phase 6, Cold read |
 | `reviewed` | Phase 7, Approve, through the cold-read gate (Phase 6) |
 | `approved` | Phase 8, Publish, through the same gate |
-| `published` | Pack on `{integration}`: Phase 9, display the Next line, then stop. Not there: offer `publish.md` step 4 again |
-| `executing` | Phase 9: display each slice's progress status (below), then the same Next line, then stop |
-| `done` | Phase 9: display the README **Retro** (a Spike: its outcome ADR), then stop |
+| `published` | **Human steps retry** (below), then: Pack on `{integration}`: Phase 9, display the Next line, then stop. Not there: offer `publish.md` step 4 again |
+| `executing` | **Human steps retry** (below), then Phase 9: display each slice's progress status (below), then the same Next line, then stop |
+| `done` | **Human steps retry** (below), then Phase 9: display the README **Retro** (a Spike: its outcome ADR), then stop |
 
 Any other Status: stop with `Unknown Status {status} in {path}/README.md`.
 
 **Pack on `{integration}`** means `git ls-tree origin/{integration} -- docs/plans/{slug}/README.md`
 prints a line, after `git fetch origin {integration}`. At `published` without it, the commit, push or
 pack PR never finished; say so and offer to run step 4 again, which skips what is done.
+
+**Human steps retry.** Files each Human steps entry still on a bare `Issue: #`, and finishes each
+`(label pending)` one, by running `publish.md` **File the Human steps**, whose rules it does not
+restate. A Human steps entry never holds the close, so this runs at `done` too.
+
+- **`published`, pack not on `{integration}`:** run it on the working-tree pack Resume read. The
+  step 4 offer that follows commits the new references.
+- **Otherwise** (the pack on `{integration}`, at `published`, `executing` or `done`): a reference
+  reaches `{integration}` through a PR from `plan/{slug}-human-steps`, never a commit to it (`core`
+  **Git Safety**). Below, `{retry}` is `origin/plan/{slug}-human-steps` when it exists, else
+  `origin/{integration}`.
+  1. `git fetch origin {integration}`, and `git fetch origin plan/{slug}-human-steps`, which fails
+     harmlessly when that branch does not exist.
+  2. **Push what only this checkout holds.** When a local `plan/{slug}-human-steps` has commits
+     `{retry}` lacks (`git log {retry}..plan/{slug}-human-steps`), push them with
+     `git push -u origin plan/{slug}-human-steps` and fetch again. When that push is refused, say
+     `Human steps retry stopped: plan/{slug}-human-steps has commits its remote does not; reconcile it, then rerun.`
+     and go on as the row says.
+  3. **Read the entries** with `git show {ref}:docs/plans/{slug}/plan.md` (the README at size S),
+     from `origin/{integration}` and from `{retry}`, never from the working tree. An entry needs
+     filing when neither holds a reference for it, or when every reference they hold for it ends
+     `(label pending)`.
+  4. **When one needs filing,** rebuild the branch, with no merge commit (step 2 left nothing that
+     only the local branch held):
+     - when `origin/plan/{slug}-human-steps` holds an `Issue:` reference `origin/{integration}`
+       lacks, and holds every entry step 3 selected:
+       `git switch -C plan/{slug}-human-steps --no-track origin/plan/{slug}-human-steps`;
+     - otherwise `git switch -C plan/{slug}-human-steps --no-track origin/{integration}`, then copy
+       onto the same entries only the `Issue:` lines that the retry branch holds and integration
+       lacks.
+
+     Run the procedure there on the entries step 3 selected. When an entry's `Issue:` line changed
+     (filed or copied), stage the pack file by name (`core` **Staging**), commit
+     `docs(plans): file human steps for {slug}` through a file with `Refs {ref}` for each one, and
+     push with `git push -u origin plan/{slug}-human-steps`. A branch rebuilt from integration over
+     an existing remote branch replaces it, so push it with
+     `--force-with-lease=plan/{slug}-human-steps:{sha}` (`{sha}` the fetched
+     `origin/plan/{slug}-human-steps`); nothing is lost, since that branch's references are on
+     integration or copied. When no line changed: no commit and no push. Switch back to the branch
+     the developer was on.
+  5. **When `origin/plan/{slug}-human-steps` holds a reference `origin/{integration}` lacks**, open
+     a PR from it with `--base {integration}` unless one is open for that head, and display it.
+     This is the only test for a PR, so a branch pushed by an earlier run that stopped before its
+     PR gets one now, and a run that recorded nothing opens none.
+  6. Go on as the row says.
 
 **Progress status at `executing`.** Resolve `{integration}` as Phase 8 does, run
 `git fetch origin {integration}`, and for each slice in `plan.md` (at size S, Slice 1) read the
@@ -344,14 +389,16 @@ refuse each of them, naming every entry:
 ## Phase 7 — Approve
 
 **Held here.** Publish needs Status `reviewed` (or `approved` after a re-read) and the Phase 6
-gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README **Slice**, and show:
+gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README **Slice** and
+**Human steps**, and show:
 
 ```text
 Approve for publish: docs/plans/{slug}
   {Epic: {title} — labels {labels}}          (only when an epic applies; publish.md)
   1. {issue title} — labels {labels} — depends on: none
   2. {issue title} — labels {labels} — depends on: Slice 1
-Creating {n} issue(s){ + 1 epic} in {tracker}, then the pack PR.
+  H1. {human-step title} — labels verification, {type}, {priority} — not a slice
+Creating {n} issue(s){ + 1 epic}{ + h human-step issue(s)} in {tracker}, then the pack PR.
 ```
 
 - **Issue title:** `{pack title} — Slice {N}: {slice name}`; at size S, the pack title. Drop any
@@ -360,9 +407,11 @@ Creating {n} issue(s){ + 1 epic} in {tracker}, then the pack PR.
   the quoting. The session references state the same rule for every title.
 - **Labels:** from `$CLAUDE_SKILL_DIR/../init/references/labels.md`: one type label that fits the
   route (`feature`, `bug`, `refactor`, `enhancement`, `chore`, `documentation`, `security`), a
-  priority `P0`–`P3`, and the slice's size label `size:xs`–`size:l` (as estimated by `slice`; no
-  slice is larger).
+  priority `P0`–`P3`, and, for a slice only, its size label `size:xs`–`size:l` (as estimated by
+  `slice`; no slice is larger).
 - **Epic:** as `publish.md` **Epic** says.
+- **Human steps:** one `H{n}` line per entry, with the title and labels `publish.md` **File the
+  Human steps** gives it; none when the section is absent or reads `None.`.
 
 Display it, and ask nothing: every not-obvious choice was answered at its own checkpoint
 (`references/gates.md` **Obvious and not obvious**), and the Phase 6 gate has run. At `reviewed`,
@@ -374,9 +423,9 @@ person who reviews plans reads it.
 ## Phase 8 — Publish
 
 Follow `$CLAUDE_SKILL_DIR/references/publish.md`, its five steps in order (6.1): one issue per
-slice with its marker, then its `Depends on #N` lines; the issue numbers written into the pack; the
-epic, hierarchy, board and Linear behaviours (6.2); Status `published` and the pack PR from
-`plan/{slug}`; then `ship-pr` offered on that PR.
+slice with its marker, then its `Depends on #N` lines, then one issue per Human steps entry; the
+issue numbers written into the pack; the epic, hierarchy, board and Linear behaviours (6.2); Status
+`published` and the pack PR from `plan/{slug}`; then `ship-pr` offered on that PR.
 
 **Integration branch.** `branches.integration` from `.agent-plugins.json`, then the repository default
 branch, then `origin/HEAD`, then `main`.
@@ -398,6 +447,7 @@ Issues:   {#N — title, one per line | none created}
 Epic:     #{epic} — {n}/{total} children attached | not applicable
 Linear:   {identifiers | not configured}
 Board:    {n}/{total} added as Todo | not configured
+Human steps: {ref — title, one per line | H{n} not filed: run planning docs/plans/{slug} to retry | none}
 Pack PR:  {url | none}
 
 Next: ship-issue docs/plans/{slug}

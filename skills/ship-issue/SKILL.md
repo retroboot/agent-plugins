@@ -91,6 +91,9 @@ anywhere else.
    that text (`#214`, `ENG-123`), and the plain number or identifier is what is passed on.
    If a slice has no issue reference to read, stop before any slice starts:
    `pack docs/plans/{pack_slug}: Slice {N} has no issue — publish the pack first`.
+   Only `## Slice N — …` headings, and Slice 1 at size S, are slices. A `### H<n>` entry under
+   `## Human steps`, in `plan.md` or the README, is never a slice: it is never in the queue and
+   never a prerequisite, and nothing here reads its issue.
 4. Drop every slice whose `progress/slice-NN.md` (`NN` zero-padded to two digits) on
    `origin/{integration}` has Status `done`. A missing file, `in-progress` or `blocked` keeps the
    slice, because it is unfinished. A prerequisite that was dropped counts as satisfied.

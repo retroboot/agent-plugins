@@ -130,12 +130,14 @@ Before staging, write the pack files below, then add each one you wrote to the l
    Phase 6. Omit **Blocked on**.
 2. **README Status.** If it is `published`, set it to `executing`.
 3. **Last slice.** Read `progress/slice-NN.md` with `git show origin/{integration}:…` for every
-   other slice listed in `plan.md`. If all of them say `done`, this is the last slice; at size S
-   there is no other slice, so the single slice is always the last. Any other slice whose file is
-   missing or says `in-progress` or `blocked` means this is not the last slice, whatever its number:
-   write no Retro. For the last slice, replace the README's **Retro** placeholder with a Retro that
+   other `## Slice N` heading in `plan.md`. If all of them say `done`, this is the last slice; at
+   size S there is no other slice, so the single slice is always the last. Any other slice whose
+   file is missing or says `in-progress` or `blocked` means this is not the last slice, whatever its
+   number: write no Retro. For the last slice, replace the README's **Retro** placeholder with a Retro that
    compares `cold-read.md` with the deviations recorded across every progress file, this one
    included: what the cold read predicted, and what really diverged. Then set README Status `done`.
+   A Human steps entry is not a slice: an open one, filed or not, does not hold the Retro or
+   Status `done`.
 
 ## Blocked path
 

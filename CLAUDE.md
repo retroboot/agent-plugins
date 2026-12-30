@@ -120,7 +120,7 @@ Code audit — security, accessibility, performance, and tech debt.
 ---
 
 ### `planner`
-Planning and brainstorming — open-ended thinking sessions through to committed plan packs with the PRD, design and slices its route needs, proven by a cold read and published as one issue per slice.
+Planning and brainstorming — open-ended thinking sessions through to committed plan packs with the PRD, design and slices its route needs, proven by a cold read and published as one issue per slice and one per human step.
 
 **Skills:** `init`, `session`, `core`, `brainstorm`, `spec`, `slice`, `cold-read`, `planning`
 

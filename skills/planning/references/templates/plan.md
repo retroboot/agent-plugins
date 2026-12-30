@@ -71,3 +71,21 @@ _Guide. Guidance: expected create, modify and delete list._
 
 - Create: `<path>`
 - Modify: `<path>`
+
+---
+
+## Human steps
+
+_Guidance: shaped as `pack-format.md` §4 **Human steps** says. A step that needs a person or a live
+system is an entry here, never a slice or inside one, and no slice depends on it. Write "None." when
+there is none._
+
+### H1 — <name>
+
+Issue: #
+
+**Owner:** <who does it>
+
+**What to check:** <what the person checks or runs, and what counts as done>
+
+**Covers:** Slice <N>

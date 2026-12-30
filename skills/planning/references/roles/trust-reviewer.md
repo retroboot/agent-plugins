@@ -18,7 +18,7 @@ List every outside party and outside input the pack relies on (a service, signer
 clock, network or upload) and what happens when each one is bad, missing or late, then gather every
 open trust decision into one questionnaire. Do not decide those questions; give the options the
 pack leaves open, with your recommended one first. Do not check repository facts (the
-Fact-checker) or test commands (the Test engineer).
+Fact-checker) or the tests and checks that prove a slice (the Test engineer).
 
 ## Inputs
 
@@ -45,9 +45,14 @@ Fact-checker) or test commands (the Test engineer).
 - **T4** For every outside dependency, name the test stand-in and the build or config gate that
   keeps the stand-in out of release. Evidence: the lines that name each, or "none stated".
   _Example: stand-in trust variables reaching release builds._
-- **T5** List every operator or developer step. Check that no slice marked done depends on it and
-  that each has a named owner. Evidence: the step quoted with `path:line`, and the slice that needs
-  it. _Example: an operator-only proof that no done slice can hold._
+- **T5** List every operator or developer step: a deploy, a live cutover, a visual check, a
+  credential, a live test, a person's review. Flag each one that is not a **Human steps** entry
+  (`pack-format.md` §4) with a named **Owner** — one written into a slice's acceptance, stop
+  conditions or path, and an entry with no owner — and any slice whose `Depends on:`, acceptance or
+  stop conditions needs an entry done. At the spec acceptance gate the section is not written yet,
+  so there the finding is a person-run step written as a criterion. Evidence: the step quoted with
+  `path:line`, and the slice that needs it. _Example: a slice whose acceptance waits on a person's
+  visual check._
 - **T6** Put every open item from T1 to T5 in the **Questionnaire**, one row each, with the options
   the pack leaves open and whether it blocks. Evidence: the questionnaire itself. _Example: four
   trust families asked across up to seven rounds._
@@ -71,4 +76,5 @@ A finding is blocking when an executor would have to choose a trust behaviour th
 give: a key source, a signer, a failure outcome, a stand-in or its gate, or an owner for a step.
 A blocking row stays blocking until it is resolved. Give it a recommended option; whether it goes to
 the developer is decided at triage (`gates.md` **Obvious and not obvious**). A dependency the pack
-fully specifies is not a finding.
+fully specifies is not a finding, except that a slice depending on a Human steps entry is a finding
+even when the entry is fully specified.
