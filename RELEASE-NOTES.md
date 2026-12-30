@@ -1,5 +1,34 @@
 # Agent Plugins Release Notes
 
+## v2.2.0 (2026-12-30)
+
+### Plans that an agent can finish alone
+
+From the `planning-skill-autonomy` plan pack (#316).
+
+- **No hand-run proof in a slice (#317, #318).** The plan format drops `### Verify`, dry runs and
+  proof records. CI and the review on the PR are the proof. `work-issue` runs a pack slice with or
+  without a `### Verify` heading: a slice that has one still runs it exactly as before, so packs
+  published earlier keep working.
+- **The planner decides obvious choices (#319).** `spec` and `slice` record a choice that follows
+  from the brief or the codebase as decided, and ask only what is not obvious.
+- **Human and live steps are their own issues (#320).** A step that needs a person or a live system
+  goes under a new **Human steps** section, never in a slice. `planning` Publish files each one as
+  an issue labelled `verification`, with no plan marker and no dependency, and `ship-issue` never
+  lets one hold a slice, a merge or the pack's close. The Trust reviewer's T5 flags any that are
+  not.
+
+### Fixes and smaller changes
+
+- **`brainstorm` keeps its README by default (#332).** It no longer asks keep-or-discard. At the
+  end it asks whether to turn the brainstorm into a plan now; the file stays either way. Say so in
+  the conversation to discard it.
+- **`Revised by brainstorm` Open questions lines are shown and cleared (#329).**
+- **`spec` resuming a `design.md` Gate pending entry opens the design checkpoint (#328)** instead of
+  skipping it.
+
+Update with `/plugin marketplace update agent-plugins`, then update `dev` and `planner`.
+
 ## v2.1.0 (2026-11-26)
 
 ### Every skill's bootstrap names a skill its plugin ships
