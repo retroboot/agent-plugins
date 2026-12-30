@@ -36,6 +36,7 @@ entry out of its queue; both already read only `## Slice N` headings, and now sa
 | Files: not `publish.md` Step 3 and Step 4 | Board and the Linear mirror are scoped to slice issues and the epic; Step 4's rerun commits pack changes made since its first commit | With a second issue class, "each created issue" took in human-step issues; and the rerun skip would have dropped references a retry wrote | n |
 | Contracts: the retry runs "at Status `published` or `executing`" | It also runs at `done` | An entry never holds the close, so a pack can reach `done` with one unfiled, as this pack did; without it nothing could file H1 | n |
 | Contracts: the label applied at filing | On Linear, a Label that fails after Create records `Issue: {ref} (label pending)`, which a later run finishes with Label alone | Linear creates and labels in two calls; a bare reference would have left the issue unlabelled for good | n |
+| README Issues row and `plan.md` slice `Issue:` lines bare ("not yet published") | Written as #317 to #320, the issues each progress file records | Publish names each covered slice's issue in a human-step body; with bare lines H1 could not link Slices 2 to 4 | n |
 | `plan.md` H1 **Filing**: the retry runs at "Status `executing`" | Now reads "Status `executing`, or `done` once the pack closes" | This slice closes the pack, so the sentence was false as written | n |
 | Files: not `.claude-plugin/marketplace.json`, `CLAUDE.md`, `README.md` | The `planner` description and both README rows now say Publish files one issue per human step too | Publish files a second class of issue; the descriptions said only slices | n |
 | Files: `skills/spec/SKILL.md` (size-S Slice) | Also `spec` Phase 3's rules, a Phase 7 **Human steps** subsection, and `spec/references/design.md`'s Test strategy bullet. At size M+ they write a `Human step:` line for `slice` to carry, in `design.md`'s Test strategy, or in `prd.md`'s Success measures when the route has no `design.md` | At M+ `spec` writes no Human steps section, and an M+ Bug may have no `design.md`; Phase 7 also collects live actions its modifier sections name | n |
@@ -48,7 +49,10 @@ entry out of its queue; both already read only `## Slice N` headings, and now sa
 - **Whether an entry is filed has one source:** its `Issue:` line. Before the pack is on
   `{integration}` that is the working tree; after, it is filed when either `origin/{integration}`
   or `origin/plan/{slug}-human-steps` holds a reference. A local retry branch is pushed first and
-  then rebuilt from those remotes, never read on its own. No tracker search is a second source.
+  then rebuilt from the remote retry branch (or `origin/{integration}` when there is none), with no
+  merge, so a run that files nothing leaves no commit. A retry PR is opened whenever the remote
+  retry branch holds a reference integration lacks, whichever run pushed it. No tracker search is a
+  second source.
 - **No `factory` on a human-step issue, and no `Plan:` or `Depends on` in its body:** copied entry
   text is `> `-quoted and `Depends on` becomes `needs`, so neither the executors' marker match nor
   legacy `Depends on #N` ordering can see it.
@@ -58,7 +62,8 @@ entry out of its queue; both already read only `## Slice N` headings, and now sa
 
 - This pack's README Status was `proposed`, not `published` or `executing`: its slice issues were
   filed by the factory, not by `planning` Publish, so its Issues row and `plan.md` `Issue:` lines
-  were never written.
+  were never written. This slice writes them (#317 to #320, from the progress files), so H1's
+  Covers resolve to real issues when the retry files it.
 - **H1 is unfiled.** The next `planning docs/plans/planning-skill-autonomy` run after this PR merges
   files it, through the **Human steps retry** at Status `done`; the `verification` label already
   exists in this repository.

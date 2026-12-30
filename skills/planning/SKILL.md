@@ -159,36 +159,31 @@ restate. A Human steps entry never holds the close, so this runs at `done` too.
 - **`published`, pack not on `{integration}`:** run it on the working-tree pack Resume read. The
   step 4 offer that follows commits the new references.
 - **Otherwise** (the pack on `{integration}`, at `published`, `executing` or `done`): a reference
-  reaches `{integration}` through a PR on `plan/{slug}-human-steps`, never a commit to it (`core`
-  **Git Safety**). A reference counts as recorded when either remote holds it.
+  reaches `{integration}` through a PR from `plan/{slug}-human-steps`, never a commit to it (`core`
+  **Git Safety**). Below, `{retry}` is `origin/plan/{slug}-human-steps` when it exists, else
+  `origin/{integration}`.
   1. `git fetch origin {integration}`, and `git fetch origin plan/{slug}-human-steps`, which fails
      harmlessly when that branch does not exist.
-  2. **Push what only this checkout holds.** When a local branch `plan/{slug}-human-steps` has
-     commits that neither `origin/{integration}` nor `origin/plan/{slug}-human-steps` has
-     (`git log plan/{slug}-human-steps --not origin/{integration} origin/plan/{slug}-human-steps`,
-     without the second ref when it does not exist), push them with
-     `git push -u origin plan/{slug}-human-steps` and fetch again. When that push is refused, file
-     nothing: say `Human steps retry stopped: plan/{slug}-human-steps has commits its remote does not; reconcile it, then rerun.`
+  2. **Push what only this checkout holds.** When a local `plan/{slug}-human-steps` has commits
+     `{retry}` lacks (`git log {retry}..plan/{slug}-human-steps`), push them with
+     `git push -u origin plan/{slug}-human-steps` and fetch again. When that push is refused, say
+     `Human steps retry stopped: plan/{slug}-human-steps has commits its remote does not; reconcile it, then rerun.`
      and go on as the row says.
-  3. **Read the entries from both remotes** with `git show {ref}:docs/plans/{slug}/plan.md` (the
-     README at size S) for `origin/{integration}` and, when it exists,
-     `origin/plan/{slug}-human-steps`; never from the working tree or a local branch. An entry needs
-     work when neither holds a reference for it, or when every reference they hold for it ends
-     `(label pending)`. When
-     none needs work, go on as the row says, displaying the retry PR when one is open.
-  4. **Rebuild the branch from the remotes:**
-     `git switch -C plan/{slug}-human-steps --no-track origin/plan/{slug}-human-steps`, then
-     `git merge --no-edit origin/{integration}`; or, with no such remote branch,
-     `git switch -C plan/{slug}-human-steps --no-track origin/{integration}`. Step 2 left nothing
-     that only the local branch held, so this loses nothing. A merge that conflicts: run
-     `git merge --abort`, switch back, file nothing, say so, and go on as the row says.
-  5. Run the procedure on that branch.
-  6. When it changed an entry's `Issue:` line, stage the pack file by name (`core` **Staging**), commit
-     `docs(plans): file human steps for {slug}` through a file with `Refs {ref}` for each one,
-     push with `git push -u origin plan/{slug}-human-steps`, and open a PR with
-     `--base {integration}` unless one is open for that head; display it. When it changed nothing
-     (every filing failed), make no commit, push or PR.
-  7. Switch back to the branch the developer was on, and go on as the row says.
+  3. **Read the entries** with `git show {ref}:docs/plans/{slug}/plan.md` (the README at size S),
+     from `origin/{integration}` and from `{retry}`, never from the working tree. An entry needs
+     filing when neither holds a reference for it, or when every reference they hold for it ends
+     `(label pending)`.
+  4. **When one needs filing:** `git switch -C plan/{slug}-human-steps --no-track {retry}` (step 2
+     left nothing that only the local branch held), and run the procedure there on the entries
+     step 3 found needing filing. When it changed an entry's `Issue:` line, stage the pack file by name (`core` **Staging**), commit
+     `docs(plans): file human steps for {slug}` through a file with `Refs {ref}` for each one, and
+     push with `git push -u origin plan/{slug}-human-steps`. When it changed nothing, the branch is
+     still `{retry}`: no commit and no push. Switch back to the branch the developer was on.
+  5. **When `origin/plan/{slug}-human-steps` holds a reference `origin/{integration}` lacks**, open
+     a PR from it with `--base {integration}` unless one is open for that head, and display it.
+     This is the only test for a PR, so a branch pushed by an earlier run that stopped before its
+     PR gets one now, and a run that recorded nothing opens none.
+  6. Go on as the row says.
 
 **Progress status at `executing`.** Resolve `{integration}` as Phase 8 does, run
 `git fetch origin {integration}`, and for each slice in `plan.md` (at size S, Slice 1) read the

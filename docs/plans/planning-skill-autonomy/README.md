@@ -6,7 +6,7 @@
 | **Type** | Refactor |
 | **Size** | M — 4 build slices, 1 human step |
 | **Modifiers** | none |
-| **Issues** | not yet published |
+| **Issues** | #317–#320 (Slices 1–4) |
 | **Opened** | 2026-12-29 |
 
 ## Brief
@@ -100,4 +100,4 @@ the rows compare the plan with what the progress files recorded.
 | none tracked | Most deviations were files outside **Files** that still taught the old rule (`cold-read` Phase 3's reader prompt, `templates/prd.md`, `reroute.md`, `reslice.md`, `handoff.md`) | 2, 3 | A rule change needs a repo-wide grep for the old rule at slice time, not only the files the plan names |
 | none tracked | A Record-only cold-read of a published pack would have flagged every old slice's `### Verify` | 2 | Each format change needs its compatibility path stated for the readers of old packs, not only the executors |
 | none tracked | Slice 4's contract said the retry "commits it to the integration branch"; it goes through a PR | 4 | Check a contract's git steps against `core` **Git Safety** when it is written |
-| none tracked | This pack's issues were filed by the factory, not `planning` Publish, so Status stayed `proposed` and its own H1 was never filed | 4 | A pack published outside Publish needs its Issues row, `Issue:` lines and Human steps filed by hand |
+| none tracked | This pack's issues were filed by the factory, not `planning` Publish, so Status stayed `proposed` and its own H1 was never filed | 4 | A pack published outside Publish needs its Issues row and `Issue:` lines written by hand (Slice 4 wrote them); its Human steps are then filed by the `planning` retry |

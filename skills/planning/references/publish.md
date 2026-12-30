@@ -132,9 +132,11 @@ This is not a slice: no slice or merge waits on it, and the person who does it c
 **Record each one at once.** Write the reference on that entry's `Issue:` line, in the **Issue
 references** form, before filing the next.
 
-**A filing fails** (the label or the issue create): warn
+**A filing fails** (the GitHub label create, or a **Create** that returns no issue): warn
 `Human step H{n} ({name}) not filed: {error}`, leave `Issue: #`, and go on to the next entry and
-then to Step 2. It never stops Publish or the pack PR; a `planning` resume files it later.
+then to Step 2. It never stops Publish or the pack PR; a `planning` resume files it later. Once
+**Create** has returned an issue, its reference is always recorded: a Linear **Label** that fails
+after it is the `(label pending)` case above, never a bare `Issue: #`.
 
 Display `Created: {ref} — {title} (human step)` for each.
 
