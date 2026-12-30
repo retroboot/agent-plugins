@@ -20,7 +20,8 @@ A change that touches any of these is asked about, whatever else holds:
 
 - `.github/workflows/` (CI is the proof; a change to it changes what proves everything else)
 - `.archon/` (the factory's own settings and policies)
-- `.claude-plugin/` (the marketplace file holds the release version, which is the owner's)
+- Any `version` field in `.claude-plugin/marketplace.json` (the release version is the
+  owner's). Other edits to that file, such as a plugin's description, are not protected.
 
 ## How it merges
 
