@@ -98,6 +98,21 @@ Default route. You may deviate if every mandatory item still holds; record why.
 
 _Guide. Guidance: expected create, modify and delete list._
 
+## Human steps
+
+_Size S only; delete at M and larger, where `plan.md` holds it. `spec` writes this section, shaped
+as `pack-format.md` §4 **Human steps** says. Write "None." when there is none._
+
+### H1 — <name>
+
+Issue: #
+
+**Owner:** <who does it>
+
+**What to check:** <what the person checks or runs, and what counts as done>
+
+**Covers:** Slice 1
+
 ## Route
 
 - **<Type>:** _<one-line reason>_
@@ -158,6 +173,11 @@ folder and the repository.
    If this README's Status is `published`, change it to `executing` in the same commit.
 8. **Close the pack when you finish the last slice.** If every other slice's progress file says
    `done`, add a **Retro** section to this README in the same PR and set **Status** to `done`.
+   An open Human steps entry does not hold this.
+
+A **Human steps** entry (in `plan.md`, or this README at size S) is done by a person, alongside the
+build: it is not a slice, is never queued, and never blocks a slice or a merge. Publish files it as
+its own issue, labelled `verification` and never `factory`, with no `Plan:` or `Depends on` line.
 
 ## Open questions
 

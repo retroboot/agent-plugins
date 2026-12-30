@@ -144,9 +144,9 @@ the same contract as `project`, and for the same reason: most repos will not ado
 announcing that on every invocation is noise.
 
 `epicThreshold` is the slice count at or above which `planning` proposes a parent epic. A plan pack
-publishes one issue per slice, so this is also the issue count; a pack of Size L gets an epic
-whatever its slice count (see `skills/planning/references/publish.md`, **Epic**). Below it,
-planning emits a flat set — a parent wrapping two issues is bookkeeping with no board benefit.
+publishes one issue per slice, so this is also the count of slice issues, the only children an epic
+has (a Human steps issue is never one); a pack of Size L gets an epic whatever its slice count
+(see `skills/planning/references/publish.md`, **Epic**). Below it, planning emits a flat set — a parent wrapping two issues is bookkeeping with no board benefit.
 
 **`hierarchy` is GitHub-only.** GitLab has no equivalent outside Premium epics and Linear has its
 own native parent/sub-issue model that does not route through these commands. When the resolved

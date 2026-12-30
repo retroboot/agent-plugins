@@ -1,9 +1,10 @@
 # Publish
 
-`planning` Phase 8. It runs only at Status `approved`, on the issue list Phase 7 displayed and
-approved: the issue titles, labels and, when one applies, the epic. Run the five steps in this
-order. Every provider command comes from the reference `session` loaded (**Create**, **Edit**, the
-sub-issue commands), and every board command from **Board operations** in
+`planning` Phase 8. It runs only at Status `approved`, except **File the Human steps** (Step 1),
+which `planning` Resume also runs at `published` and `executing`. It runs on the issue list Phase 7
+displayed and approved: the issue titles, labels and, when one applies, the epic. Run the five
+steps in this order. Every provider command comes from the reference `session` loaded (**Create**,
+**Edit**, the sub-issue commands), and every board command from **Board operations** in
 `$CLAUDE_SKILL_DIR/../init/references/config.md`.
 
 Display each line as it happens. Keep the counts for the Phase 9 summary.
@@ -76,15 +77,70 @@ one `Depends on` line per prerequisite slice, so legacy ordering by `Depends on 
 slice with `Depends on: none` gets no section. With Linear as the tracker, write the identifier in
 place of `#{number}`.
 
-**A create or edit fails:** stop Publish and leave Status `approved`. The issues that exist are
-already recorded in the pack, so a resume skips them. Say what failed and
+**A slice create or edit fails:** stop Publish and leave Status `approved`. The issues that exist
+are already recorded in the pack, so a resume skips them. Say what failed and
 `Resume: planning docs/plans/{slug}`.
+
+### File the Human steps
+
+Once every slice issue and dependency edit exists, file each `### H<n>` entry under `## Human
+steps` (`plan.md`, or the README at size S; `pack-format.md` §4) whose `Issue:` line is a bare
+`Issue: #`, in H order. An entry that already carries a reference was filed earlier: skip it. A
+section that is absent or reads `None.` files nothing and displays nothing.
+
+**Tracker.** The one this step created the slice issues in, so the Covers references resolve.
+
+- **GitHub:** when `gh label list --repo {OWNER}/{REPO} --search verification --json name` shows no
+  `verification`, create it first:
+  `gh label create "verification" --repo {OWNER}/{REPO} --color "fbca04" --description "Done by a person, not the factory" --force`.
+- **GitLab:** pass the label on **Create**; there is no label command.
+- **Linear:** **Create**, then the **Label** command. A Label that fails after a successful Create
+  still records the reference, and warns
+  `Human step H{n} ({name}) filed as {ref} without label verification: {error}`.
+
+Never run a `gh` command against a tracker that is not GitHub.
+
+**Title:** `{pack title} — Human step: {name}`, dropping the characters `SKILL.md` Phase 7 drops
+from every title.
+
+**Labels:** `verification`, plus the type and priority labels of the entry's first covered slice —
+the ones Phase 7 approved, or on a Resume retry, read from that slice's issue with the **Get**
+command; when that read fails, file with `verification` alone and say so. Never `factory`, and no
+size label.
+
+**Body**, through a file. Every line copied from the entry is quoted with `> `, and inside copied
+text `Depends on` is written `needs`, so no line of the body starts with `Plan:` (the executors'
+marker) and no `Depends on` appears (legacy ordering):
+
+```text
+Human step H{n} of the plan pack at `docs/plans/{slug}/`.
+
+**Owner:**
+> {the entry's Owner}
+
+**What to check:**
+> {the entry's What to check, each line quoted}
+
+**Covers:** Slice {N} ({ref}), Slice {M} ({ref})
+
+This is not a slice: no slice or merge waits on it, and the person who does it closes it.
+```
+
+**Record each one at once.** Write the reference on that entry's `Issue:` line, in the **Issue
+references** form, before filing the next.
+
+**A filing fails** (the label or the issue create): warn
+`Human step H{n} ({name}) not filed: {error}`, leave `Issue: #`, and go on to the next entry and
+then to Step 2. It never stops Publish or the pack PR; a `planning` resume files it later.
+
+Display `Created: {ref} — {title} (human step)` for each.
 
 ---
 
 ## Step 2 — Write the issue numbers into the pack
 
 - Confirm every slice's header line carries its reference (step 1 wrote each as it was created).
+  The Issues row below lists slice issues only, never a human-step issue.
 - The README header **Issues** row:
   - **Size S:** `#{number}`, the slice's issue alone. This is the form `ship-issue` reads for a
     pack without `plan.md`.
@@ -122,8 +178,8 @@ With an approved epic:
 1. **Already created** when the README Issues row ends ` · epic #{epic}`: use that number.
    Otherwise create it with the **Create** command, body through a file, and append
    ` · epic #{number}` to the Issues row at once. Display `Created: #{number} — {title} (epic)`.
-2. For each slice issue, run step 1 of **Link a child to a parent** — check-then-add, not blind-add.
-   A child that already reports the intended parent is skipped silently.
+2. For each slice issue (not a human-step issue), run step 1 of **Link a child to a parent** —
+   check-then-add, not blind-add. A child that already reports the intended parent is skipped silently.
 3. **Resolve node IDs** for the epic and every child still to link, in **one** aliased query.
 4. **Link** each such child with one mutation.
 
@@ -132,8 +188,8 @@ Display `Hierarchy: {n}/{total} children attached to #{epic}`, or nothing when n
 ### Board
 
 Read `project` from `.agent-plugins.json`. **When `project` is absent, skip this silently** — most repos
-have no board. For each created issue, **including the epic**, which must reach the board beside its
-children or the rollup that motivates it has nothing to display:
+have no board. For each slice issue and the epic, which must reach the board beside its children or
+the rollup that motivates it has nothing to display (a human-step issue is not added):
 
 1. Add it: `gh project item-add {project.number} --owner {project.owner} --url {issue_url}`.
 2. Resolve its item ID.
@@ -148,9 +204,9 @@ Skip when `ISSUE_TRACKER` is not `linear`. **Legacy fallback:** when `ISSUE_TRAC
 as `linear`.
 
 - When Linear was the tracker step 1 created the issues in, there is nothing more to do here.
-- When step 1 created them in the repo provider, also create a matching Linear issue for each with
-  the **Create** command from the linear reference: the same title, the same body with the repo
-  issue number linked in it, and story points from the size label: `size:xs`=1, `size:s`=2,
+- When step 1 created them in the repo provider, also create a matching Linear issue for each slice
+  issue with the **Create** command from the linear reference: the same title, the same body with
+  the repo issue number linked in it, and story points from the size label: `size:xs`=1, `size:s`=2,
   `size:m`=3, `size:l`=5. Record each at once on the slice's header line, after the repo number:
   `Issue: #{number} (Linear {identifier})`. A slice whose line already names a Linear identifier is
   skipped. The executors read only the `#{number}`.
@@ -200,9 +256,12 @@ Display `Pack PR: {url} (base: {integration})`.
 A failure here leaves the issues created and Status `published` in the working copy. Say what
 failed and `Resume: planning docs/plans/{slug}`: a resume at `published` whose pack is not on
 `{integration}` offers this step again (`SKILL.md` Phase 1). On that rerun, skip what is already
-done: a commit already on `plan/{slug}` (`git log origin/{integration}..plan/{slug} -- docs/plans/{slug}`),
-a branch already pushed, and a PR already open (`gh pr list --head plan/{slug}` or the provider's
-equivalent), which is shown rather than created again.
+done: a commit already on `plan/{slug}` (`git log origin/{integration}..plan/{slug} -- docs/plans/{slug}`)
+is not made again — but when `git status --short -- docs/plans/{slug}` still shows changes (a
+Human steps reference written since), stage those pack files by name and commit
+`docs(plans): record human step issues for {slug}`. Push whenever `plan/{slug}` has commits not on
+`origin/plan/{slug}`, and reuse a PR already open (`gh pr list --head plan/{slug}` or the
+provider's equivalent), which is shown rather than created again.
 
 ---
 

@@ -24,7 +24,7 @@ docs/plans/<slug>/
   decisions/ADR-NNN-<kebab>.md
   inventory.md     Migration: usages and breaking changes; Rewrite: behaviour inventory and parity
   ux.md            ui modifier at size M+: screens, flow, wireframes, states
-  plan.md          slices
+  plan.md          slices, then Human steps
   progress/slice-NN.md   written by executors
   cold-read.md     written by cold-read
   handoff.md       transient: work in flight between runs, only while an entry is pending
@@ -178,13 +178,14 @@ Sections, in order:
    conditions (mandatory), then Pattern to follow, Suggested path and Files (guide), with the same
    meaning as in §4. `spec` writes it, for every type at size
    S, Change included.
-5. **Route**: type, size and modifiers, each with its one-line reason. `brainstorm` writes a
+5. **Human steps**, at size S only, after the Slice and any modifier sections: see §4.
+6. **Route**: type, size and modifiers, each with its one-line reason. `brainstorm` writes a
    proposed Route; the wrapper rewrites it as decided at Route.
-6. **Read order.** Whichever skill adds a file to the pack also adds it here.
-7. **How to execute this pack**, copied verbatim from the template, with `<slug>` filled in. It
+7. **Read order.** Whichever skill adds a file to the pack also adds it here.
+8. **How to execute this pack**, copied verbatim from the template, with `<slug>` filled in. It
    includes the progress-file format, so a `dev`-only install needs nothing from `planner`.
-8. **Open questions.**
-9. **Retro.**
+9. **Open questions.**
+10. **Retro.**
 
 `brainstorm` adds **Ruled out** and **Key insights** after Brief. An XL parent adds **Child packs**
 after Brief and has no Slice section. A child the developer closes without planning it keeps its
@@ -196,7 +197,8 @@ row: its Pack cell gains `(closed, not planned)` after the path, its Covers cell
 | Owner (`git config user.name`), Opened (today) | Whichever writes the README first: `brainstorm` or the wrapper's Discover skip |
 | Type, Size and Modifiers rows, and the **Route** section | Proposed by `brainstorm`; decided and rewritten by the wrapper at Route |
 | **Slice** (size S) | `spec` |
-| Issues row | The wrapper, at Publish |
+| **Human steps** (size S) | `spec` |
+| Issues row | The wrapper, at Publish, and each Human steps entry's `Issue:` line |
 | Status `executing`, Retro, Status `done` | `work-issue`, per rules 7 and 8 |
 | An XL parent's closed-child mark, Retro and Status `done` | The wrapper, at **XL close** |
 
@@ -281,6 +283,30 @@ slice:
 Mandatory items must hold. Guide items are a default route the executor may leave, recording why.
 A slice carries no command to run, no expected output and no dry run: CI and the factory's checks
 on its PR prove it, and merge waits on them.
+
+### Human steps
+
+A step that needs a person or a live system has its own section, outside every slice. This
+subsection owns its shape; the templates and skills follow it.
+
+- **Where.** `## Human steps` sits in `plan.md` after the last slice, separated from it by `---`. At
+  size S it sits in the README instead (§3, item 5). A pack has the section in exactly one file, the
+  one its Size names.
+- **Entries.** Each entry is a `### H<n> — <name>` heading (`n` from 1, unique in the pack), then
+  the line `Issue: #`, then **Owner**, **What to check** and **Covers**. Covers names the slices the
+  step checks, written `Slice N` or `Slices N and M`.
+- **None.** When the pack has no human step, the section's only content is `None.`.
+- **What goes here.** Any step that needs a person or a live system is an entry, never a slice and
+  never inside one: running a deploy or a cutover against a live environment, a visual check, a
+  credential, a live test, a person's read. A slice that builds a change a person later runs (a
+  cutover switch, a rollout script) is still a slice; running it is the entry.
+- **Never a dependency.** No slice's `Depends on:`, Acceptance or Stop conditions names an entry or
+  needs one done. An entry is never queued, never a prerequisite, and never holds a merge or the
+  pack's close.
+- **Filing.** Publish files each entry as its own issue (`publish.md` **File the Human steps**) and
+  writes its reference on the entry's `Issue:` line.
+- A pack without the section, which is every pack published before it existed, has no entries.
+  Entries do not count toward a Size's slice range.
 
 ---
 

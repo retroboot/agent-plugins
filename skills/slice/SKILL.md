@@ -147,7 +147,12 @@ Split along an observable result, so each part still has an Outcome of its own. 
 - **Pre-mortem:** each item in `design.md` that maps to "stop condition in the slice that …"
   becomes a "Stop if …" bullet in the slice that does that thing.
 - **Modifiers:** follow the order the modifier sections set — a `data` change's expand/contract
-  steps and deploy order, an `infra` rollout order — one step per slice where they must ship apart.
+  steps and deploy order, an `infra` rollout order — one change per slice where they must ship
+  apart. Only an independently buildable change ships as its own slice; a deploy-order or rollout
+  step that a person or a live system performs is a Human steps entry.
+- **Human steps:** each `Human step:` line in `design.md`'s Test strategy, and any other step that
+  needs a person or a live system, becomes an entry under **Human steps**, shaped as
+  `pack-format.md` §4 **Human steps** says — never a slice, and never a criterion inside one.
 - **Test strategy:** each slice's criteria and their example rows are shown by tests or checks in
   CI or the factory's checks, at the level `design.md` names for each row.
 - **Inventory (Migration):** every usage site is covered by a slice.
@@ -161,7 +166,8 @@ Split along an observable result, so each part still has an Outcome of its own. 
   on its PR. Every later slice depends on it.
 - **Migration and Rewrite:** every slice's Contracts ends with a **Rollback:** line saying how that
   slice is undone, following the rollback approach in `design.md`. A Rewrite's cutover, from
-  `design.md`'s **Cutover**, is its own slice, after the slices that reach parity.
+  `design.md`'s **Cutover**, is its own slice, after the slices that reach parity. That slice
+  builds the switch; flipping it in a live environment is a Human steps entry.
 
 ### Each slice holds
 
@@ -190,7 +196,7 @@ The slice contract, `pack-format.md` §4, with the seven headings in order:
 **More than 12 slices is a hard stop**, counting the draft's `## Slice N` headings. Do not write
 `plan.md`, or any change to an existing one. Say
 `XL: split into child packs — the draft has {n} slices, over the 12 a pack holds. Re-route to XL with planning.`
-and go to Phase 7 (S-09.4).
+and go to Phase 7 (S-09.4). Human steps entries are not counted.
 
 When the count is outside the Size row's range (M is 2–6, L is 7–12), keep it for the Phase 5
 checkpoint as a size mismatch.
@@ -204,7 +210,7 @@ Slice 1 depends on none. Prefer an order that delivers an observable result earl
 independent slices independent rather than chaining them for tidiness.
 
 - Each `Depends on:` names only earlier slices, and only real dependencies: a slice needs the other
-  merged first to build or verify.
+  merged first to build or verify. It never names a Human steps entry.
 - **Dependency graph:** a Mermaid `flowchart` with one node per slice and one edge per dependency.
   Required at size L. At size M, write it when the order is not a single chain; otherwise delete it.
 - When independent slices edit the same lines (a shared registry, a shared list), add a line under
@@ -223,8 +229,11 @@ its **Gate pending** entry in `handoff.md`:
    `Example rows (S-NN.k.eN) follow their criterion's slices.`
 3. **Shared contract**, or delete the section.
 4. One section per slice, in order, separated by `---`.
+5. **Human steps**, after the last slice and a `---`, or "None.".
 
 Add the Read order entries (`plan.md`, then `progress/`) if they are missing.
+
+In a Re-slice, update every Human steps **Covers** that names a renumbered slice.
 
 **Migration:** fill the Slice column of `inventory.md` **Usage sites**, replacing each `pending`
 with the slice number that covers that site. In a Re-slice, update the numbers that changed.
@@ -318,6 +327,9 @@ Without a Story map, no header has `Map:`.
 - **Dependencies:** each names only earlier slices; the graph matches the header lines.
 - **Pre-mortem:** each item mapped to a stop condition is a "Stop if …" in a slice.
 - **Inventory:** no `pending` is left in a Migration's Slice column.
+- **Human steps:** one `## Human steps` section, after the last slice; each entry's `H<n>` is
+  unique and its **Covers** names only existing slices; no slice's header, Acceptance or Stop
+  conditions names an entry.
 - No section is empty, no `_Guidance:` line is left, and `plan.md` and `progress/` are in Read order.
 
 ### Slice gate

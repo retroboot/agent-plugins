@@ -142,8 +142,8 @@ Read `{path}/README.md`.
 | `sliced` | Phase 6, Cold read |
 | `reviewed` | Phase 7, Approve, through the cold-read gate (Phase 6) |
 | `approved` | Phase 8, Publish, through the same gate |
-| `published` | Pack on `{integration}`: Phase 9, display the Next line, then stop. Not there: offer `publish.md` step 4 again |
-| `executing` | Phase 9: display each slice's progress status (below), then the same Next line, then stop |
+| `published` | **Human steps retry** (below), then: Pack on `{integration}`: Phase 9, display the Next line, then stop. Not there: offer `publish.md` step 4 again |
+| `executing` | **Human steps retry** (below), then Phase 9: display each slice's progress status (below), then the same Next line, then stop |
 | `done` | Phase 9: display the README **Retro** (a Spike: its outcome ADR), then stop |
 
 Any other Status: stop with `Unknown Status {status} in {path}/README.md`.
@@ -151,6 +151,32 @@ Any other Status: stop with `Unknown Status {status} in {path}/README.md`.
 **Pack on `{integration}`** means `git ls-tree origin/{integration} -- docs/plans/{slug}/README.md`
 prints a line, after `git fetch origin {integration}`. At `published` without it, the commit, push or
 pack PR never finished; say so and offer to run step 4 again, which skips what is done.
+
+**Human steps retry.** Files each Human steps entry still on a bare `Issue: #` by running
+`publish.md` **File the Human steps**, whose rules it does not restate. It does nothing for a pack
+with no entry, or with every entry filed and nothing pending below.
+
+- **`published`, pack not on `{integration}`:** run it on the working-tree pack Resume read. The
+  step 4 offer that follows commits the new references.
+- **`published` with the pack on `{integration}`, or `executing`:** the reference has to reach
+  `{integration}` through a PR, never a commit to it (`core` **Git Safety**).
+  1. `git fetch origin {integration}`, and `git fetch origin plan/{slug}-human-steps`, which fails
+     harmlessly when that branch does not exist.
+  2. Read the entries from the first of: the local branch `plan/{slug}-human-steps` (it may hold an
+     unpushed commit), `origin/plan/{slug}-human-steps`, `origin/{integration}` — with
+     `git show {ref}:docs/plans/{slug}/plan.md` (the README at size S), never the working tree. A
+     retry PR still open is read first, so its entries are never filed twice.
+  3. When no entry is bare and that branch has nothing unpushed and no missing PR, go on as the row
+     says.
+  4. Otherwise switch to `plan/{slug}-human-steps`, creating it when absent with
+     `git switch -c plan/{slug}-human-steps --no-track origin/{integration}`, and run the procedure
+     there.
+  5. When it wrote a reference, stage the pack file by name (`core` **Staging**) and commit
+     `docs(plans): file human steps for {slug}` through a file, with `Refs {ref}` for each one.
+     When every filing failed, make no commit.
+  6. Push whenever the branch has commits not on its remote, open a PR with `--base {integration}`
+     unless one is open for that head, and display it.
+  7. Switch back to the branch the developer was on, and go on as the row says.
 
 **Progress status at `executing`.** Resolve `{integration}` as Phase 8 does, run
 `git fetch origin {integration}`, and for each slice in `plan.md` (at size S, Slice 1) read the
@@ -344,14 +370,16 @@ refuse each of them, naming every entry:
 ## Phase 7 — Approve
 
 **Held here.** Publish needs Status `reviewed` (or `approved` after a re-read) and the Phase 6
-gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README **Slice**, and show:
+gate; never approve a pack at `sliced`. Read `plan.md`, or at size S the README **Slice** and
+**Human steps**, and show:
 
 ```text
 Approve for publish: docs/plans/{slug}
   {Epic: {title} — labels {labels}}          (only when an epic applies; publish.md)
   1. {issue title} — labels {labels} — depends on: none
   2. {issue title} — labels {labels} — depends on: Slice 1
-Creating {n} issue(s){ + 1 epic} in {tracker}, then the pack PR.
+  H1. {human-step title} — labels verification, {type}, {priority} — not a slice
+Creating {n} issue(s){ + 1 epic}{ + h human-step issue(s)} in {tracker}, then the pack PR.
 ```
 
 - **Issue title:** `{pack title} — Slice {N}: {slice name}`; at size S, the pack title. Drop any
@@ -360,9 +388,11 @@ Creating {n} issue(s){ + 1 epic} in {tracker}, then the pack PR.
   the quoting. The session references state the same rule for every title.
 - **Labels:** from `$CLAUDE_SKILL_DIR/../init/references/labels.md`: one type label that fits the
   route (`feature`, `bug`, `refactor`, `enhancement`, `chore`, `documentation`, `security`), a
-  priority `P0`–`P3`, and the slice's size label `size:xs`–`size:l` (as estimated by `slice`; no
-  slice is larger).
+  priority `P0`–`P3`, and, for a slice only, its size label `size:xs`–`size:l` (as estimated by
+  `slice`; no slice is larger).
 - **Epic:** as `publish.md` **Epic** says.
+- **Human steps:** one `H{n}` line per entry, with the title and labels `publish.md` **File the
+  Human steps** gives it; none when the section is absent or reads `None.`.
 
 Display it, and ask nothing: every not-obvious choice was answered at its own checkpoint
 (`references/gates.md` **Obvious and not obvious**), and the Phase 6 gate has run. At `reviewed`,
@@ -374,9 +404,9 @@ person who reviews plans reads it.
 ## Phase 8 — Publish
 
 Follow `$CLAUDE_SKILL_DIR/references/publish.md`, its five steps in order (6.1): one issue per
-slice with its marker, then its `Depends on #N` lines; the issue numbers written into the pack; the
-epic, hierarchy, board and Linear behaviours (6.2); Status `published` and the pack PR from
-`plan/{slug}`; then `ship-pr` offered on that PR.
+slice with its marker, then its `Depends on #N` lines, then one issue per Human steps entry; the
+issue numbers written into the pack; the epic, hierarchy, board and Linear behaviours (6.2); Status
+`published` and the pack PR from `plan/{slug}`; then `ship-pr` offered on that PR.
 
 **Integration branch.** `branches.integration` from `.agent-plugins.json`, then the repository default
 branch, then `origin/HEAD`, then `main`.
@@ -398,6 +428,7 @@ Issues:   {#N — title, one per line | none created}
 Epic:     #{epic} — {n}/{total} children attached | not applicable
 Linear:   {identifiers | not configured}
 Board:    {n}/{total} added as Todo | not configured
+Human steps: {ref — title, one per line | H{n} not filed: run planning docs/plans/{slug} to retry | none}
 Pack PR:  {url | none}
 
 Next: ship-issue docs/plans/{slug}

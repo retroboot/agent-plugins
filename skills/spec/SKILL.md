@@ -201,6 +201,10 @@ For each story (or each preservation or regression area):
   invent one. When why none applies is obvious (`gates.md` **Obvious and not obvious**), record the
   reason under the rule and list it under `Decided:` at the checkpoint; otherwise it is an item in
   the Phase 4 batch.
+- **A check only a person or a live system can show is not a criterion** (a deploy, a visual
+  check, a credential, a live test, a person's read). At size M or larger, name it in `design.md`'s
+  Test strategy as a `Human step: {what} (owner: {who})` line, for `slice` to carry into **Human
+  steps**. At size S, keep it for the README **Human steps** in Phase 7.
 
 ### README Slice, at size S
 
@@ -346,6 +350,10 @@ conditions** (keep the template's preflight bullet, and add one per situation th
 improvise through), **Pattern to follow** (`path:line` from Phase 2),
 **Suggested path** (opening with the template's line) and **Files**.
 
+Then write the README **Human steps** section, after the Slice and any modifier sections and before
+Route, shaped as `pack-format.md` §4 **Human steps** says: one entry per check Phase 3 kept for it,
+with **Covers** `Slice 1`, or "None.".
+
 ### Self-check
 
 Before the checkpoint, check every file this run wrote or extended:
@@ -353,7 +361,8 @@ Before the checkpoint, check every file this run wrote or extended:
 - every fence is tagged `bash`, `sh`, `mermaid` or `text`, and holds no code;
 - no section is empty, and no `_Guidance:` line is left;
 - at size S, the Slice has all seven headings — Outcome, Acceptance, Contracts, Stop conditions,
-  Pattern to follow, Suggested path, Files — each with content;
+  Pattern to follow, Suggested path, Files — each with content, and the Human steps section
+  exists;
 - every file created is in the README Read order.
 
 Fix anything that fails before showing it.
