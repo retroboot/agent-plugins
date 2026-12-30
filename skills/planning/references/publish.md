@@ -85,7 +85,7 @@ are already recorded in the pack, so a resume skips them. Say what failed and
 
 Once every slice issue and dependency edit exists, file each `### H<n>` entry under `## Human
 steps` (`plan.md`, or the README at size S; `pack-format.md` §4) whose `Issue:` line is a bare
-`Issue: #`, in H order, and finishes each one whose line ends ` (label pending)` (Linear, below).
+`Issue: #`, in H order, and finish each one whose line ends ` (label pending)` (Linear, below).
 An entry that already carries a reference otherwise was filed earlier: skip it. A section that is
 absent or reads `None.` files nothing and displays nothing.
 

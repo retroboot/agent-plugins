@@ -183,10 +183,10 @@ restate. A Human steps entry never holds the close, so this runs at `done` too.
      that only the local branch held, so this loses nothing. A merge that conflicts: run
      `git merge --abort`, switch back, file nothing, say so, and go on as the row says.
   5. Run the procedure on that branch.
-  6. When it wrote a reference, stage the pack file by name (`core` **Staging**), commit
+  6. When it changed an entry's `Issue:` line, stage the pack file by name (`core` **Staging**), commit
      `docs(plans): file human steps for {slug}` through a file with `Refs {ref}` for each one,
      push with `git push -u origin plan/{slug}-human-steps`, and open a PR with
-     `--base {integration}` unless one is open for that head; display it. When it wrote nothing
+     `--base {integration}` unless one is open for that head; display it. When it changed nothing
      (every filing failed), make no commit, push or PR.
   7. Switch back to the branch the developer was on, and go on as the row says.
 
