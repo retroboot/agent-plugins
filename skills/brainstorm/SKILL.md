@@ -56,9 +56,10 @@ When the input is a path under `docs/plans/`, read `{path}/README.md`.
 
 - **No README there:** say `No pack at {path}`, then ask what the user wants to think through and
   continue as a new brainstorm.
-- **README found:** read its header **Status**, and its **Brief**, **Ruled out**, **Key insights**,
-  **Open questions** and **Route** sections. Take `topic` and `framing` from the Brief. Set
-  `resume_pack` to the path.
+- **README found:** read it in full and keep that text — Phase 7 writes it back if the owner
+  throws this run away. Note its header **Status**, and its **Brief**, **Ruled out**, **Key
+  insights**, **Open questions** and **Route** sections. Take `topic` and `framing` from the
+  Brief. Set `resume_pack` to the path.
   - Status `discovered`: this is a saved brainstorm. Phase 3 re-opens the conversation from it.
   - Status `routed`, `specified`, `sliced`, `reviewed` or `approved`: the pack has moved past
     discovery but is not yet published. Say
@@ -275,16 +276,13 @@ Otherwise, ask exactly one question, with `{pack}` the path this run wrote or re
   its result is the final response, so this branch emits no Phase 8 JSON — the one exception to
   Phase 8.
 - **No:** go to Phase 8. The README stays.
-- **The owner answers by asking to throw it away:**
-  - New pack: remove the `README.md` this run wrote, then remove `docs/plans/{slug}/` only if it is
-    now empty (`rmdir`, never a recursive delete), and go to Phase 8 as a discard. If anything else
-    is in the folder, leave it, say
-    `Kept docs/plans/{slug}/: it holds files this run did not write.` and go to Phase 8 as Kept.
-  - Resumed pack: the README existed before this run, so do not delete it or try to undo its
-    revisions. Say `Revisions kept in {resume_pack}; brainstorm does not delete a pack it did not create.`
-    and go to Phase 8 as Kept.
-
-  So `BRAINSTORM DISCARDED` is never reported while a README this run touched is still on disk.
+- **The owner answers by asking to throw it away:** undo this run's write, then go to Phase 8 as a
+  discard.
+  - New pack: remove the `README.md` this run wrote, then remove `docs/plans/{slug}/` if it is now
+    empty (`rmdir`, never a recursive delete). Files this run did not write stay, and the run is
+    still a discard.
+  - Resumed pack: write `{resume_pack}/README.md` back exactly as Phase 1 read it, so the pack is
+    as it was before this run.
 
 ---
 
