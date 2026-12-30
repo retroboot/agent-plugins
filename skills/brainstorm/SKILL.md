@@ -254,8 +254,8 @@ rewrite a section wholesale — revise what the conversation changed and keep th
 - Status `routed` to `approved`: leave the header, **Route** and Status as they are. Add one line
   per revised section to **Open questions** — `Revised by brainstorm on {date}: {section}.`
   `planning` shows that section and removes the line at its next checkpoint: Approve, or for a
-  Spike closed without a re-route its close, or for an XL parent its **Child packs** display
-  (`planning` Phase 7, **Brainstorm revisions**).
+  Spike closed without a re-route its close, or for an XL parent its **Child packs** display or
+  the Publish that stages it with its first child (`planning` Phase 7, **Brainstorm revisions**).
 - Status `published`, `executing` or `done` never reaches this phase (Phase 6).
 - Leave every other section untouched.
 

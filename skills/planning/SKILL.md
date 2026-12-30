@@ -425,15 +425,14 @@ Creating {n} issue(s){ + 1 epic}{ + h human-step issue(s)} in {tracker}, then th
 Display it, and ask nothing: every not-obvious choice was answered at its own checkpoint
 (`references/gates.md` **Obvious and not obvious**), and the Phase 6 gate has run. At `reviewed`,
 set Status `approved`; at `approved` (a re-read), leave it. Then run **Brainstorm revisions** (below)
-on the README, and, for the first child of an XL parent (its Brief links `../{parent}/README.md`)
-when that parent README is untracked or changed (`publish.md` step 4.3), on the parent README too,
-so it ships clean in this pack PR. Go to Phase 8. The pack PR is where the person who reviews plans
+on the README. Go to Phase 8. The pack PR is where the person who reviews plans
 reads it.
 
 **Brainstorm revisions.** `brainstorm` revises a pack past `discovered` in place and writes
 `Revised by brainstorm on {date}: {section}.` to **Open questions** for each section it revised.
 This block is where those lines are shown and removed; Approve, the Spike's **No re-route** close
-(Phase 4) and the **XL parent** display (Phase 1, Resume) run it on a README:
+(Phase 4), the **XL parent** display (Phase 1, Resume) and, for an XL parent README a first child
+stages, `publish.md` step 4.3 run it on a README:
 
 - Collect every line in that README's **Open questions** that starts with `Revised by brainstorm`.
   When there is none, show nothing and write nothing.
